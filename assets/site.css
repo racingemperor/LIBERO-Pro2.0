@@ -75,7 +75,10 @@ html{scroll-behavior:auto}.section{scroll-margin-top:0}.news-section{padding:25p
 .capability-data thead th{font-weight:600;background:#f8fafc}
 .capability-data .table-scroll{margin-top:10px}
 
-body[data-page=leaderboard] .page-head{border-bottom:0}
+/* Keep only the footer divider on the Leaderboard. */
+body[data-page=leaderboard] :is(.page-head,.section,.capability-foot,.capability-preview dl,.table-scroll,.leaderboard-table th,.leaderboard-table td,.capability-data th,.capability-data td){border:0}
+body[data-page=leaderboard] :is(.leaderboard-table .model-cell,.perturbation-table .model-column){box-shadow:none}
+body[data-page=leaderboard] .toc a:not(.active){border-left-color:transparent}
 
 /* Keep all Leaderboard tables dense without shrinking the score text. */
 body[data-page=leaderboard] #perturbation-rankings{border-bottom:0}
@@ -275,6 +278,11 @@ body[data-page=index] #app{width:100%}
 .paper-meta dd>a:is(.paper-report-link,.paper-leaderboard-link){display:inline-flex;align-items:center;gap:8px}
 .paper-report-link img{flex:none;width:20px;height:20px}
 .paper-leaderboard-link svg{flex:none;width:20px;height:20px}
+.paper-community{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px}
+.paper-community a{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--muted);font-size:16px;white-space:nowrap}
+.paper-community a:not(:last-child):after{content:'';position:absolute;right:-12px;width:1px;height:16px;background:var(--line)}
+.paper-community a:hover{color:var(--blue)}
+.paper-community-icon{flex:none;width:20px;height:20px;background:currentColor;mask:var(--community-icon) center/contain no-repeat}
 .repository-links{display:flex;flex-wrap:wrap;gap:8px 20px}
 .repository-link{display:inline-flex;align-items:center;gap:8px;min-height:40px;max-width:100%;color:var(--blue);padding:4px 0}
 .repository-link img{flex:none;width:20px;height:20px}
@@ -480,6 +488,8 @@ a.doc-perturbation-chip:focus-visible{outline:2px solid #215e52;outline-offset:3
   .paper-meta-repositories{grid-template-columns:1fr;gap:2px}
   .paper-meta-authors,.paper-meta-affiliations{grid-template-columns:1fr;gap:6px}
   .paper-meta-contact{padding-top:18px;grid-template-columns:1fr;gap:2px}
+  .paper-meta-community{grid-template-columns:1fr;gap:2px}
+  .paper-community a:after{display:none}
   .paper-meta-contact dd{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px}
   .institution-logos{gap:6px 16px}
   .institution-logos img{height:30px}
