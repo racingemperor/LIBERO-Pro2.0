@@ -43,4 +43,4 @@ Asset sources and licenses: [icons](assets/icons/README.md), [institution marks]
 
 ## Deployment
 
-GitHub Pages serves the repository root from `site-framework-experiment`.
+GitHub Pages serves the repository root from `main`.
