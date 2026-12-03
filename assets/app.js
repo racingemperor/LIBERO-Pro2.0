@@ -628,8 +628,9 @@ function bindInteractions() {
 }
 
 const dataCache=new Map();
+const dataVersion=new URL(import.meta.url).search;
 function loadData(name) {
-  if(!dataCache.has(name))dataCache.set(name,fetch(`data/${name}.json`).then(response=>{
+  if(!dataCache.has(name))dataCache.set(name,fetch(`data/${name}.json${dataVersion}`).then(response=>{
     if(!response.ok)throw new Error(`Unable to load ${name}`);
     return response.json();
   }).catch(error=>{dataCache.delete(name);throw error;}));
