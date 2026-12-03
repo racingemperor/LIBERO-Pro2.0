@@ -1,6 +1,14 @@
 {
   "entries": [
     {
+      "date": "2026-12-03",
+      "text": "We now support Noe-0-Preview.",
+      "link": {
+        "label": "Explore Noe-0-Preview",
+        "url": "https://racingemperor.github.io/LIBERO-Pro2.0/model.html?id=noe-0-preview"
+      }
+    },
+    {
       "date": "2026-11-24",
       "text": "We now support ParaVLA.",
       "link": {

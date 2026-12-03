@@ -87,5 +87,9 @@
   "paravla": {
     "description": "DINOv2-Large + T5-Large + action expert.",
     "source": "https://github.com/AutoLab-SAI-SJTU/GSR-ParaVLA"
+  },
+  "noe-0-preview": {
+    "description": "Noe-0-Preview is a world action model (WAM) developed by Noematrix on the Wan 14B backbone.",
+    "source": "https://huggingface.co/NoematrixTeam/Noe-0-Preview-RoboTwin2.0/blob/ab85ad43fa28a189445c96a11eef6147c6223838/README.md"
   }
 }

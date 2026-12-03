@@ -4,9 +4,9 @@ import {homeShowcase, homeGallery, homeModels, homeNews, homeFilm, perturbationC
 import {taxonomyFigure, bindTaxonomy} from './taxonomy.js';
 import {updateView} from './navigation.js';
 import {createSiteRouter,siteRoute,isSiteLink} from './site-router.js';
-import {createCapabilities} from './capabilities.js';
+import {createCapabilities} from './capabilities.js?v=20261203-noe';
 import {bindRolloutPlayers} from './rollout-players.js';
-import {rolloutMediaPaths} from './rollout-media.js';
+import {rolloutMediaPaths} from './rollout-media.js?v=20261203-noe';
 import {trainingGallery,bindTrainingGallery} from './training-media.js';
 
 const app = document.querySelector('#app');
