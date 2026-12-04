@@ -2,13 +2,19 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {rolloutMediaPaths,hfMediaRoot,cloudroboMediaRoot,pi0MediaRoot,light3MediaRoot,paravlaMediaRoot,noeMediaRoot} from '../assets/rollout-media.js';
+import {rolloutMediaPaths,hfMediaRoot,cloudroboMediaRoot,pi0MediaRoot,light3MediaRoot,paravlaMediaRoot,noeMediaRoot,retestMediaRoot} from '../assets/rollout-media.js';
 import {trainingMediaPaths} from '../assets/training-media.js';
 import {baseScore, summaryScore, deltaScore} from '../assets/scores.js';
 const read = name => JSON.parse(fs.readFileSync(new URL('../data/'+name+'.json',import.meta.url),'utf8'));
 const {categories,perturbations}=read('catalogue');
 const {models}=read('results');
+const evaluationUpdates=JSON.parse(fs.readFileSync(new URL('./evaluation-updates.json',import.meta.url),'utf8'));
 const {tasks}=read('tasks');
+const retestedTask=(model,task,direction)=>rolloutMediaPaths(model,task,direction)?.src.startsWith(retestMediaRoot);
+const retestedCell=(model,suite,direction)=>{
+  const suiteTasks=tasks.filter(task=>task.suite===suite);
+  return suiteTasks.length>0&&suiteTasks.every(task=>retestedTask(model,task.id,direction));
+};
 const training=read('training-tasks');
 const trainingMedia=read('training-media');
 const assets=read('model-assets');
@@ -79,7 +85,7 @@ assert.deepEqual(Object.keys(trainingMedia).sort(),['base','perturbations']);
 assert.deepEqual(Object.keys(trainingMedia.base).sort(),training.tasks.map(t=>t.id).sort());
 assert.deepEqual(Object.keys(trainingMedia.perturbations).sort(),perturbations.map(p=>p.id).sort());
 const verifyHfMedia=file=>{
-  const root=[hfMediaRoot,cloudroboMediaRoot,pi0MediaRoot,light3MediaRoot,paravlaMediaRoot,noeMediaRoot].find(root=>file.startsWith(root));
+  const root=[hfMediaRoot,cloudroboMediaRoot,pi0MediaRoot,light3MediaRoot,paravlaMediaRoot,noeMediaRoot,retestMediaRoot].find(root=>file.startsWith(root));
   assert(root,'Media must use a pinned public Hugging Face revision');
   const relative=file.slice(root.length);
   assert(/^assets\/[a-zA-Z0-9_./-]+\.(mp4|webp)$/.test(relative)&&!relative.split('/').includes('..'),'Invalid media path');
@@ -167,12 +173,14 @@ for(const m of models){
     })));
     assert.equal(m.updated,m.id==='cloudrobo-wm'?'2026-11-11':m.id==='worldvla'?'2026-11-03':'2026-10-08');
     for(const c of m.taskRates){
+      if(retestedTask(m.id,c.task,c.direction))continue;
       const task=tasks.find(t=>t.id===c.task),internal=perturbations.find(p=>p.id===c.direction)?.sourceId||'BASE';
       const source=raw.cases.find(r=>r.suite===task.suite&&r.taskId===task.taskId&&r.direction===internal);
       assert(source);close(c.rate,source.successes/source.episodes);
     }
     // Independently pool original internal-ID counts and check every public cell.
     for(const cell of m.cells){
+      if(retestedCell(m.id,cell.suite,cell.direction))continue;
       const internal=perturbations.find(p=>p.id===cell.direction)?.sourceId||'BASE';
       const cases=raw.cases.filter(c=>c.suite===cell.suite&&c.direction===internal);
       close(cell.rate,cases.reduce((s,c)=>s+c.successes,0)/cases.reduce((s,c)=>s+c.episodes,0));
@@ -181,7 +189,7 @@ for(const m of models){
     assert.equal(m.taskRates.length,0,'Do not infer task rates from suite rates');
     const nominal=avg(sheet.cells.filter(c=>c.model===m.name&&c.direction==='BASE').map(c=>c.rate));
     if(nominal===null)assert.equal(m.scores.base,null);else close(m.scores.base,nominal);
-    for(const cell of m.cells){const raw=sheet.cells.find(c=>c.model===m.name&&c.suite===cell.suite&&c.direction===cell.direction);assert(raw);close(cell.rate,raw.rate);}
+    for(const cell of m.cells){if(retestedCell(m.id,cell.suite,cell.direction))continue;const raw=sheet.cells.find(c=>c.model===m.name&&c.suite===cell.suite&&c.direction===cell.direction);assert(raw);close(cell.rate,raw.rate);}
   }
 }
 // Independently transcribed active release tables; verify all 306 summary values.
@@ -197,17 +205,26 @@ for(const row of paper.rows){
   const actual={...summary.categories,average:summary.average,base:model.reportedScores.base,delta:summary.delta};
   for(const [field,value] of Object.entries(actual)){
     assert(Number.isFinite(value));
+    if(field!=='base'&&evaluationUpdates[row.id]?.reportedScores)continue;
     assert.equal((value*100).toFixed(1),row[field].toFixed(1),`${row.id}/${row.mode}/${field} differs from release paper`);
   }
 }
-const evaluationUpdates=JSON.parse(fs.readFileSync(new URL('./evaluation-updates.json',import.meta.url),'utf8'));
 for(const [id,update] of Object.entries(evaluationUpdates)){
   const model=models.find(m=>m.id===id);assert(model);
   for(const [key,value] of Object.entries(update))assert.deepEqual(model[key],value);
-  assert.deepEqual(Object.keys(model.baseEvaluation).sort(),['rate','evaluatedAt','taskCount','trialsPerTask'].sort());
-  close(baseScore(model),model.scores.base);
-  assert.equal(model.baseEvaluation.taskCount,8);
-  assert.equal(model.baseEvaluation.trialsPerTask,30);
+  if(model.baseEvaluation){
+    assert.deepEqual(Object.keys(model.baseEvaluation).sort(),['rate','evaluatedAt','taskCount','trialsPerTask'].sort());
+    close(baseScore(model),model.scores.base);
+    assert.equal(model.baseEvaluation.taskCount,8);
+    assert.equal(model.baseEvaluation.trialsPerTask,30);
+  }
+  if(update.reportedScores){
+    for(const mode of ['static','dynamic']){
+      close(summaryScore(model,mode).average,model.scores[mode].average);
+      assert.deepEqual(summaryScore(model,mode).categories,model.scores[mode].categories);
+      close(deltaScore(model,mode),model.scores[mode].average-baseScore(model));
+    }
+  }
   if(model.evaluation){
     if(id==='pi0')assert.deepEqual(model.evaluation,{evaluatedAt:'2026-11-21',plannedTrials:10170,validTrials:10169,invalidTrials:1,videoCount:339,
       exclusions:[{task:'libero_10-5',direction:'D19',validTrials:29,plannedTrials:30,reason:'Joint-limit constraint'}]});
@@ -221,7 +238,7 @@ for(const [id,update] of Object.entries(evaluationUpdates)){
       const weights=rates.map(r=>model.evaluation.exclusions.find(e=>e.task===r.task&&e.direction===r.direction)?.validTrials??30);
       close(cell.rate,rates.reduce((sum,r,i)=>sum+r.rate*weights[i],0)/weights.reduce((a,b)=>a+b,0));
     }
-  }else{
+  }else if(model.baseEvaluation){
     assert.equal(deltaScore(model,'static'),null);
     assert.equal(deltaScore(model,'dynamic'),null);
   }
@@ -239,7 +256,9 @@ for(const cell of cloud.cells){
 }
 // Independent displayed-value controls transcribed from the supplied paper table.
 for(const [name,s,d] of [['OpenVLA-OFT',58.9,64.6],['Lingbot-VA',68.7,81.8],['MolmoAct2',71.2,76.9],['Cosmos Policy',70.8,72.2],['FastWAM',55.9,70.1]]){
-  const m=models.find(m=>m.name===name);assert.equal((m.scores.static.average*100).toFixed(1),s.toFixed(1));assert.equal((m.scores.dynamic.average*100).toFixed(1),d.toFixed(1));
+  const m=models.find(m=>m.name===name);
+  if(evaluationUpdates[m.id]?.scores)continue;
+  assert.equal((m.scores.static.average*100).toFixed(1),s.toFixed(1));assert.equal((m.scores.dynamic.average*100).toFixed(1),d.toFixed(1));
 }
 for(const name of ['news','leaderboard-news']){
   const announcements=read(name).entries;

@@ -10,10 +10,18 @@ export const paravlaMediaRoot='https://huggingface.co/datasets/racingemperor/LIB
 
 export const noeMediaRoot='https://huggingface.co/datasets/racingemperor/LIBERO-Pro-Videos/resolve/8e186c0693bf74e9f66a9c3b4ad6f2b3df40865c/';
 
+export const retestMediaRoot='https://huggingface.co/datasets/racingemperor/LIBERO-Pro-Videos/resolve/214caa3efe2f6c406be32eb542040671a4533fb0/';
+const retestModels=["anchor-align","cosmos-policy","paravla","simvla","xvla","pi0","pi0-5","openvla-oft","openvla-oft-m"];
+const retestVariants={"libero_10":["D02","D03","D07","D09","D10","D11","D12","D13","D16","S06","S07","S09","S10","S15","S16","S18"],"libero_goal":["D03","D09","D10","D11","D13","D16","S06","S07","S08","S18"],"libero_object":["D03","D09","D10","D11","D13","D16","S06","S07","S10","S11","S18"],"libero_spatial":["D03","D07","D08","D09","D10","D11","D12","D13","D16","S06","S07","S08","S10","S15","S16","S18"]};
+
 export function rolloutMediaPaths(model, task, variant) {
   if(typeof model!=='string'||!/^[a-z0-9-]+$/.test(model)||
      typeof task!=='string'||!/^libero_(spatial|object|goal|10)-\d+$/.test(task)||
      typeof variant!=='string'||!/^(BASE|[SD]\d{2})$/.test(variant))return null;
+  if(retestModels.includes(model)&&retestVariants[task.replace(/-\d+$/,'')]?.includes(variant)){
+    const stem=`${retestMediaRoot}assets/rollouts/models/retest-20261204/${model}/${task}/${variant}`;
+    return {src:stem+'.mp4',poster:stem+'.webp'};
+  }
   const light3=["simvla","paravla"].includes(model);
   const directory=light3?'light3-test8-20261122/'+model:model==='pi0'?'pi0-test8-20261121':model==='pi0-5'&&variant!=='BASE'?'pi0-5-native640-20261029':model;
   const root=model==='noe-0-preview'?noeMediaRoot:model==='paravla'?paravlaMediaRoot:light3?light3MediaRoot:model==='pi0'?pi0MediaRoot:model==='cloudrobo-wm'?cloudroboMediaRoot:hfMediaRoot;

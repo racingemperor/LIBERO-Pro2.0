@@ -1,6 +1,10 @@
 {
   "entries": [
     {
+      "date": "2026-12-04",
+      "text": "We refined selected tasks to improve scene and interaction robustness. Success rates for some models have changed."
+    },
+    {
       "date": "2026-12-03",
       "text": "We now support Noe-0-Preview.",
       "link": {

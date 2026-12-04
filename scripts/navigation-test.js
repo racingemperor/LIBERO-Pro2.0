@@ -366,10 +366,11 @@ const tests = [
     await load('leaderboard.html');
     click('[data-chart-select="all"]');
     const {models}=await (await fetch('../data/results.json')).json();
+    const {baseScore,summaryScore}=await import('../assets/scores.js');
     const rows=[...doc().querySelectorAll('.capability-data tbody tr')];
     for(const m of models){
       const series=query(`[data-series="${m.id}"]`),points=[...series.querySelectorAll('[data-metric]')];
-      const expected=[m.scores.base,m.scores.overall,m.scores.dynamic.average,m.scores.static.average];
+      const expected=[baseScore(m),m.scores.overall,summaryScore(m,'dynamic').average,summaryScore(m,'static').average];
       const available=['base','overall','dynamic','static'].filter((_,i)=>Number.isFinite(expected[i]));
       assert(points.map(p=>p.dataset.metric).join(',')===available.join(','),'Wrong metric order or missing Base treated as zero');
       points.forEach((point,i)=>assert(Math.abs(Number(point.dataset.value)-expected.filter(Number.isFinite)[i])<1e-10,m.name+' chart point is wrong'));
