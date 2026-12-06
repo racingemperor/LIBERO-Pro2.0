@@ -12,7 +12,9 @@ export const noeMediaRoot='https://huggingface.co/datasets/racingemperor/LIBERO-
 
 export const retestMediaRoot='https://huggingface.co/datasets/racingemperor/LIBERO-Pro-Videos/resolve/214caa3efe2f6c406be32eb542040671a4533fb0/';
 export const oftPlusMediaRoot='https://huggingface.co/datasets/racingemperor/LIBERO-Pro-Videos/resolve/4ff41ba4aed4b0a7d3f14135a15d013d4b550137/';
-const retestModels=["anchor-align","cosmos-policy","paravla","simvla","xvla","pi0","pi0-5","openvla-oft","openvla-oft-m","openvla-oft-plus"];
+export const completedMediaRoot='https://huggingface.co/datasets/racingemperor/LIBERO-Pro-Videos/resolve/5906a7193f1d6a760cda236da154079b9909e676/';
+const completedRetestModels=["openvla-oft-w","fastwam","univla","molmoact2","pi0-fast"];
+const retestModels=["anchor-align","cosmos-policy","paravla","simvla","xvla","pi0","pi0-5","openvla-oft","openvla-oft-m","openvla-oft-plus","openvla-oft-w","fastwam","univla","molmoact2","pi0-fast"];
 const retestVariants={"libero_10":["D02","D03","D07","D09","D10","D11","D12","D13","D16","S06","S07","S09","S10","S15","S16","S18"],"libero_goal":["D03","D09","D10","D11","D13","D16","S06","S07","S08","S18"],"libero_object":["D03","D09","D10","D11","D13","D16","S06","S07","S10","S11","S18"],"libero_spatial":["D03","D07","D08","D09","D10","D11","D12","D13","D16","S06","S07","S08","S10","S15","S16","S18"]};
 
 export function rolloutMediaPaths(model, task, variant) {
@@ -20,7 +22,7 @@ export function rolloutMediaPaths(model, task, variant) {
      typeof task!=='string'||!/^libero_(spatial|object|goal|10)-\d+$/.test(task)||
      typeof variant!=='string'||!/^(BASE|[SD]\d{2})$/.test(variant))return null;
   if(retestModels.includes(model)&&retestVariants[task.replace(/-\d+$/,'')]?.includes(variant)){
-    const root=model==='openvla-oft-plus'?oftPlusMediaRoot:retestMediaRoot;
+    const root=completedRetestModels.includes(model)?completedMediaRoot:model==='openvla-oft-plus'?oftPlusMediaRoot:retestMediaRoot;
     const stem=`${root}assets/rollouts/models/retest-20261204/${model}/${task}/${variant}`;
     return {src:stem+'.mp4',poster:stem+'.webp'};
   }

@@ -6,7 +6,7 @@ import {updateView} from './navigation.js';
 import {createSiteRouter,siteRoute,isSiteLink} from './site-router.js';
 import {createCapabilities} from './capabilities.js?v=20261203-noe';
 import {bindRolloutPlayers} from './rollout-players.js';
-import {rolloutMediaPaths} from './rollout-media.js?v=20261205-oft-plus';
+import {rolloutMediaPaths} from './rollout-media.js?v=20261206-retest5';
 import {trainingGallery,bindTrainingGallery} from './training-media.js';
 
 const app = document.querySelector('#app');

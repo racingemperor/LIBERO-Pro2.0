@@ -914,26 +914,26 @@
       "type": "Mainstream VLA",
       "scores": {
         "base": null,
-        "overall": 0.7394203592814371,
+        "overall": 0.720657884231537,
         "static": {
-          "average": 0.7122620689655172,
+          "average": 0.7111114942528736,
           "categories": {
-            "condition": 0.6376387096774193,
-            "environment": 0.8500035714285714,
-            "observation": 0.6513833333333333,
+            "condition": 0.6467752688172043,
+            "environment": 0.8761928571428571,
+            "observation": 0.5819444444444445,
             "execution": 0.0,
-            "robot": 0.85,
+            "robot": 0.8145791666666666,
             "language": 0.945825
           },
           "cells": 87
         },
         "dynamic": {
-          "average": 0.7689549999999999,
+          "average": 0.7310395833333334,
           "categories": {
-            "condition": 0.5861166666666667,
-            "environment": 0.7416666666666667,
-            "observation": 0.9031125,
-            "execution": 0.9041666666666667,
+            "condition": 0.5743097222222222,
+            "environment": 0.6749972222222222,
+            "observation": 0.8124979166666667,
+            "execution": 0.8624999999999999,
             "robot": 0.7902666666666667,
             "language": 0.94165
           },
@@ -970,7 +970,7 @@
         {
           "suite": "libero_spatial",
           "direction": "S06",
-          "rate": 0.85
+          "rate": 0.9333333333333333
         },
         {
           "suite": "libero_spatial",
@@ -980,7 +980,7 @@
         {
           "suite": "libero_spatial",
           "direction": "S08",
-          "rate": 0.8833
+          "rate": 0.9666666666666667
         },
         {
           "suite": "libero_spatial",
@@ -990,7 +990,7 @@
         {
           "suite": "libero_spatial",
           "direction": "S10",
-          "rate": 0.95
+          "rate": 0.9833333333333333
         },
         {
           "suite": "libero_spatial",
@@ -1015,12 +1015,12 @@
         {
           "suite": "libero_spatial",
           "direction": "S15",
-          "rate": 0.4
+          "rate": 0.016666666666666666
         },
         {
           "suite": "libero_spatial",
           "direction": "S16",
-          "rate": 0.9833
+          "rate": 0.8166666666666667
         },
         {
           "suite": "libero_spatial",
@@ -1065,7 +1065,7 @@
         {
           "suite": "libero_spatial",
           "direction": "D03",
-          "rate": 0.2667
+          "rate": 0.23333333333333334
         },
         {
           "suite": "libero_spatial",
@@ -1085,12 +1085,12 @@
         {
           "suite": "libero_spatial",
           "direction": "D07",
-          "rate": 0.5667
+          "rate": 0.4166666666666667
         },
         {
           "suite": "libero_spatial",
           "direction": "D08",
-          "rate": 1.0
+          "rate": 0.9666666666666667
         },
         {
           "suite": "libero_spatial",
@@ -1100,22 +1100,22 @@
         {
           "suite": "libero_spatial",
           "direction": "D10",
-          "rate": 1.0
+          "rate": 0.95
         },
         {
           "suite": "libero_spatial",
           "direction": "D11",
-          "rate": 0.9833
+          "rate": 0.95
         },
         {
           "suite": "libero_spatial",
           "direction": "D12",
-          "rate": 0.9833
+          "rate": 0.9666666666666667
         },
         {
           "suite": "libero_spatial",
           "direction": "D13",
-          "rate": 0.8667
+          "rate": 0.65
         },
         {
           "suite": "libero_spatial",
@@ -1130,7 +1130,7 @@
         {
           "suite": "libero_spatial",
           "direction": "D16",
-          "rate": 1.0
+          "rate": 0.9833333333333333
         },
         {
           "suite": "libero_spatial",
@@ -1180,12 +1180,12 @@
         {
           "suite": "libero_object",
           "direction": "S06",
-          "rate": 0.0
+          "rate": 0.6333333333333333
         },
         {
           "suite": "libero_object",
           "direction": "S07",
-          "rate": 0.7667
+          "rate": 0.7
         },
         {
           "suite": "libero_object",
@@ -1205,7 +1205,7 @@
         {
           "suite": "libero_object",
           "direction": "S11",
-          "rate": 0.85
+          "rate": 0.8
         },
         {
           "suite": "libero_object",
@@ -1240,7 +1240,7 @@
         {
           "suite": "libero_object",
           "direction": "S18",
-          "rate": 0.9667
+          "rate": 0.95
         },
         {
           "suite": "libero_object",
@@ -1305,17 +1305,17 @@
         {
           "suite": "libero_object",
           "direction": "D09",
-          "rate": 0.9833
+          "rate": 1.0
         },
         {
           "suite": "libero_object",
           "direction": "D10",
-          "rate": 1.0
+          "rate": 0.95
         },
         {
           "suite": "libero_object",
           "direction": "D11",
-          "rate": 1.0
+          "rate": 0.9166666666666666
         },
         {
           "suite": "libero_object",
@@ -1325,7 +1325,7 @@
         {
           "suite": "libero_object",
           "direction": "D13",
-          "rate": 0.9333
+          "rate": 0.5833333333333334
         },
         {
           "suite": "libero_object",
@@ -1340,7 +1340,7 @@
         {
           "suite": "libero_object",
           "direction": "D16",
-          "rate": 1.0
+          "rate": 0.8833333333333333
         },
         {
           "suite": "libero_object",
@@ -1390,17 +1390,17 @@
         {
           "suite": "libero_goal",
           "direction": "S06",
-          "rate": 0.8667
+          "rate": 0.75
         },
         {
           "suite": "libero_goal",
           "direction": "S07",
-          "rate": 0.6667000000000001
+          "rate": 0.85
         },
         {
           "suite": "libero_goal",
           "direction": "S08",
-          "rate": 1.0
+          "rate": 0.9
         },
         {
           "suite": "libero_goal",
@@ -1450,7 +1450,7 @@
         {
           "suite": "libero_goal",
           "direction": "S18",
-          "rate": 0.9667
+          "rate": 0.85
         },
         {
           "suite": "libero_goal",
@@ -1515,17 +1515,17 @@
         {
           "suite": "libero_goal",
           "direction": "D09",
-          "rate": 0.9667
+          "rate": 0.9833333333333333
         },
         {
           "suite": "libero_goal",
           "direction": "D10",
-          "rate": 0.9833
+          "rate": 0.8
         },
         {
           "suite": "libero_goal",
           "direction": "D11",
-          "rate": 0.9333
+          "rate": 0.8
         },
         {
           "suite": "libero_goal",
@@ -1535,7 +1535,7 @@
         {
           "suite": "libero_goal",
           "direction": "D13",
-          "rate": 0.9
+          "rate": 0.7166666666666667
         },
         {
           "suite": "libero_goal",
@@ -1550,7 +1550,7 @@
         {
           "suite": "libero_goal",
           "direction": "D16",
-          "rate": 0.9667
+          "rate": 0.9166666666666666
         },
         {
           "suite": "libero_goal",
@@ -1600,12 +1600,12 @@
         {
           "suite": "libero_10",
           "direction": "S06",
-          "rate": 0.1833
+          "rate": 0.38333333333333336
         },
         {
           "suite": "libero_10",
           "direction": "S07",
-          "rate": 0.8167
+          "rate": 0.7833333333333333
         },
         {
           "suite": "libero_10",
@@ -1615,12 +1615,12 @@
         {
           "suite": "libero_10",
           "direction": "S09",
-          "rate": 0.4167
+          "rate": 0.6333333333333333
         },
         {
           "suite": "libero_10",
           "direction": "S10",
-          "rate": 0.9167000000000001
+          "rate": 0.8666666666666667
         },
         {
           "suite": "libero_10",
@@ -1645,12 +1645,12 @@
         {
           "suite": "libero_10",
           "direction": "S15",
-          "rate": 0.23329999999999998
+          "rate": 0.0
         },
         {
           "suite": "libero_10",
           "direction": "S16",
-          "rate": 0.8
+          "rate": 0.75
         },
         {
           "suite": "libero_10",
@@ -1660,7 +1660,7 @@
         {
           "suite": "libero_10",
           "direction": "S18",
-          "rate": 0.7333
+          "rate": 0.5833333333333334
         },
         {
           "suite": "libero_10",
@@ -1690,12 +1690,12 @@
         {
           "suite": "libero_10",
           "direction": "D02",
-          "rate": 0.2167
+          "rate": 0.0
         },
         {
           "suite": "libero_10",
           "direction": "D03",
-          "rate": 0.1833
+          "rate": 0.15
         },
         {
           "suite": "libero_10",
@@ -1715,7 +1715,7 @@
         {
           "suite": "libero_10",
           "direction": "D07",
-          "rate": 0.6667000000000001
+          "rate": 0.0
         },
         {
           "suite": "libero_10",
@@ -1725,27 +1725,27 @@
         {
           "suite": "libero_10",
           "direction": "D09",
-          "rate": 0.7833
+          "rate": 0.8
         },
         {
           "suite": "libero_10",
           "direction": "D10",
-          "rate": 0.7167
+          "rate": 0.6666666666666666
         },
         {
           "suite": "libero_10",
           "direction": "D11",
-          "rate": 0.7333
+          "rate": 0.6666666666666666
         },
         {
           "suite": "libero_10",
           "direction": "D12",
-          "rate": 0.75
+          "rate": 0.7666666666666667
         },
         {
           "suite": "libero_10",
           "direction": "D13",
-          "rate": 0.7833
+          "rate": 0.7333333333333333
         },
         {
           "suite": "libero_10",
@@ -1760,7 +1760,7 @@
         {
           "suite": "libero_10",
           "direction": "D16",
-          "rate": 0.8332999999999999
+          "rate": 0.5166666666666667
         },
         {
           "suite": "libero_10",
@@ -1789,28 +1789,28 @@
       "reportedScores": {
         "base": 0.972,
         "static": {
-          "average": 0.712,
-          "delta": -0.26,
+          "average": 0.7111114942528736,
           "categories": {
-            "condition": 0.638,
-            "environment": 0.85,
-            "observation": 0.651,
+            "condition": 0.6467752688172043,
+            "environment": 0.8761928571428571,
+            "observation": 0.5819444444444445,
             "execution": 0.0,
-            "robot": 0.85,
-            "language": 0.946
-          }
+            "robot": 0.8145791666666666,
+            "language": 0.945825
+          },
+          "delta": -0.2608885057471264
         },
         "dynamic": {
-          "average": 0.769,
-          "delta": -0.203,
+          "average": 0.7310395833333334,
           "categories": {
-            "condition": 0.586,
-            "environment": 0.742,
-            "observation": 0.903,
-            "execution": 0.904,
-            "robot": 0.79,
-            "language": 0.942
-          }
+            "condition": 0.5743097222222222,
+            "environment": 0.6749972222222222,
+            "observation": 0.8124979166666667,
+            "execution": 0.8624999999999999,
+            "robot": 0.7902666666666667,
+            "language": 0.94165
+          },
+          "delta": -0.24096041666666657
         }
       }
     },
@@ -4538,26 +4538,26 @@
       "type": "World Action Models",
       "scores": {
         "base": 0.9775,
-        "overall": 0.6272071856287426,
+        "overall": 0.6067684630738522,
         "static": {
-          "average": 0.5590850574712644,
+          "average": 0.5482019157088123,
           "categories": {
-            "condition": 0.43839354838709677,
-            "environment": 0.8466714285714286,
-            "observation": 0.051666666666666666,
+            "condition": 0.4298967741935484,
+            "environment": 0.8470261904761905,
+            "observation": 0.0325,
             "execution": 0.0275,
-            "robot": 0.875,
+            "robot": 0.8170791666666667,
             "language": 0.90335
           },
           "cells": 87
         },
         "dynamic": {
-          "average": 0.70129,
+          "average": 0.6704595833333333,
           "categories": {
-            "condition": 0.4363875,
-            "environment": 0.67055,
-            "observation": 0.90686875,
-            "execution": 0.8986166666666667,
+            "condition": 0.43514027777777775,
+            "environment": 0.6102805555555556,
+            "observation": 0.834375,
+            "execution": 0.8525027777777777,
             "robot": 0.7136083333333333,
             "language": 0.931675
           },
@@ -4594,17 +4594,17 @@
         {
           "suite": "libero_spatial",
           "direction": "S06",
-          "rate": 0.81
+          "rate": 0.8
         },
         {
           "suite": "libero_spatial",
           "direction": "S07",
-          "rate": 0.98
+          "rate": 0.9666666666666667
         },
         {
           "suite": "libero_spatial",
           "direction": "S08",
-          "rate": 0.95
+          "rate": 0.9
         },
         {
           "suite": "libero_spatial",
@@ -4614,7 +4614,7 @@
         {
           "suite": "libero_spatial",
           "direction": "S10",
-          "rate": 0.88
+          "rate": 0.8666666666666667
         },
         {
           "suite": "libero_spatial",
@@ -4644,7 +4644,7 @@
         {
           "suite": "libero_spatial",
           "direction": "S16",
-          "rate": 0.23
+          "rate": 0.0
         },
         {
           "suite": "libero_spatial",
@@ -4654,7 +4654,7 @@
         {
           "suite": "libero_spatial",
           "direction": "S18",
-          "rate": 0.98
+          "rate": 0.9333333333333333
         },
         {
           "suite": "libero_spatial",
@@ -4689,7 +4689,7 @@
         {
           "suite": "libero_spatial",
           "direction": "D03",
-          "rate": 0.13
+          "rate": 0.08333333333333333
         },
         {
           "suite": "libero_spatial",
@@ -4709,37 +4709,37 @@
         {
           "suite": "libero_spatial",
           "direction": "D07",
-          "rate": 0.48
+          "rate": 0.03333333333333333
         },
         {
           "suite": "libero_spatial",
           "direction": "D08",
-          "rate": 0.88
+          "rate": 0.85
         },
         {
           "suite": "libero_spatial",
           "direction": "D09",
-          "rate": 0.93
+          "rate": 0.9666666666666667
         },
         {
           "suite": "libero_spatial",
           "direction": "D10",
-          "rate": 0.94
+          "rate": 0.9
         },
         {
           "suite": "libero_spatial",
           "direction": "D11",
-          "rate": 0.95
+          "rate": 0.8666666666666667
         },
         {
           "suite": "libero_spatial",
           "direction": "D12",
-          "rate": 0.79
+          "rate": 0.7666666666666667
         },
         {
           "suite": "libero_spatial",
           "direction": "D13",
-          "rate": 0.59
+          "rate": 0.55
         },
         {
           "suite": "libero_spatial",
@@ -4754,7 +4754,7 @@
         {
           "suite": "libero_spatial",
           "direction": "D16",
-          "rate": 0.82
+          "rate": 0.7166666666666667
         },
         {
           "suite": "libero_spatial",
@@ -4804,12 +4804,12 @@
         {
           "suite": "libero_object",
           "direction": "S06",
-          "rate": 0.0
+          "rate": 0.4666666666666667
         },
         {
           "suite": "libero_object",
           "direction": "S07",
-          "rate": 0.8167
+          "rate": 0.85
         },
         {
           "suite": "libero_object",
@@ -4829,7 +4829,7 @@
         {
           "suite": "libero_object",
           "direction": "S11",
-          "rate": 0.8167
+          "rate": 0.7833333333333333
         },
         {
           "suite": "libero_object",
@@ -4864,7 +4864,7 @@
         {
           "suite": "libero_object",
           "direction": "S18",
-          "rate": 1.0
+          "rate": 0.9666666666666667
         },
         {
           "suite": "libero_object",
@@ -4929,17 +4929,17 @@
         {
           "suite": "libero_object",
           "direction": "D09",
-          "rate": 1.0
+          "rate": 0.9833333333333333
         },
         {
           "suite": "libero_object",
           "direction": "D10",
-          "rate": 1.0
+          "rate": 0.9833333333333333
         },
         {
           "suite": "libero_object",
           "direction": "D11",
-          "rate": 1.0
+          "rate": 0.9833333333333333
         },
         {
           "suite": "libero_object",
@@ -4949,7 +4949,7 @@
         {
           "suite": "libero_object",
           "direction": "D13",
-          "rate": 0.99
+          "rate": 0.7833333333333333
         },
         {
           "suite": "libero_object",
@@ -4964,7 +4964,7 @@
         {
           "suite": "libero_object",
           "direction": "D16",
-          "rate": 1.0
+          "rate": 0.85
         },
         {
           "suite": "libero_object",
@@ -5014,17 +5014,17 @@
         {
           "suite": "libero_goal",
           "direction": "S06",
-          "rate": 0.85
+          "rate": 0.48333333333333334
         },
         {
           "suite": "libero_goal",
           "direction": "S07",
-          "rate": 0.55
+          "rate": 0.65
         },
         {
           "suite": "libero_goal",
           "direction": "S08",
-          "rate": 0.8167
+          "rate": 0.6
         },
         {
           "suite": "libero_goal",
@@ -5074,7 +5074,7 @@
         {
           "suite": "libero_goal",
           "direction": "S18",
-          "rate": 0.9
+          "rate": 0.75
         },
         {
           "suite": "libero_goal",
@@ -5109,7 +5109,7 @@
         {
           "suite": "libero_goal",
           "direction": "D03",
-          "rate": 0.4833
+          "rate": 0.48333333333333334
         },
         {
           "suite": "libero_goal",
@@ -5139,17 +5139,17 @@
         {
           "suite": "libero_goal",
           "direction": "D09",
-          "rate": 0.8833
+          "rate": 0.8666666666666667
         },
         {
           "suite": "libero_goal",
           "direction": "D10",
-          "rate": 0.9167000000000001
+          "rate": 0.8666666666666667
         },
         {
           "suite": "libero_goal",
           "direction": "D11",
-          "rate": 0.8833
+          "rate": 0.8166666666666667
         },
         {
           "suite": "libero_goal",
@@ -5159,7 +5159,7 @@
         {
           "suite": "libero_goal",
           "direction": "D13",
-          "rate": 0.7833
+          "rate": 0.6666666666666666
         },
         {
           "suite": "libero_goal",
@@ -5174,7 +5174,7 @@
         {
           "suite": "libero_goal",
           "direction": "D16",
-          "rate": 0.8
+          "rate": 0.7666666666666667
         },
         {
           "suite": "libero_goal",
@@ -5224,12 +5224,12 @@
         {
           "suite": "libero_10",
           "direction": "S06",
-          "rate": 0.31670000000000004
+          "rate": 0.43333333333333335
         },
         {
           "suite": "libero_10",
           "direction": "S07",
-          "rate": 0.9667
+          "rate": 0.7666666666666667
         },
         {
           "suite": "libero_10",
@@ -5239,12 +5239,12 @@
         {
           "suite": "libero_10",
           "direction": "S09",
-          "rate": 0.3833
+          "rate": 0.4666666666666667
         },
         {
           "suite": "libero_10",
           "direction": "S10",
-          "rate": 1.0
+          "rate": 0.85
         },
         {
           "suite": "libero_10",
@@ -5284,7 +5284,7 @@
         {
           "suite": "libero_10",
           "direction": "S18",
-          "rate": 0.7167
+          "rate": 0.48333333333333334
         },
         {
           "suite": "libero_10",
@@ -5314,12 +5314,12 @@
         {
           "suite": "libero_10",
           "direction": "D02",
-          "rate": 0.05
+          "rate": 0.0
         },
         {
           "suite": "libero_10",
           "direction": "D03",
-          "rate": 0.1833
+          "rate": 0.25
         },
         {
           "suite": "libero_10",
@@ -5339,7 +5339,7 @@
         {
           "suite": "libero_10",
           "direction": "D07",
-          "rate": 0.1833
+          "rate": 0.0
         },
         {
           "suite": "libero_10",
@@ -5349,27 +5349,27 @@
         {
           "suite": "libero_10",
           "direction": "D09",
-          "rate": 0.9833
+          "rate": 0.9166666666666666
         },
         {
           "suite": "libero_10",
           "direction": "D10",
-          "rate": 0.9833
+          "rate": 0.85
         },
         {
           "suite": "libero_10",
           "direction": "D11",
-          "rate": 0.9333
+          "rate": 0.8666666666666667
         },
         {
           "suite": "libero_10",
           "direction": "D12",
-          "rate": 0.9667
+          "rate": 0.9
         },
         {
           "suite": "libero_10",
           "direction": "D13",
-          "rate": 0.9833
+          "rate": 0.75
         },
         {
           "suite": "libero_10",
@@ -5384,7 +5384,7 @@
         {
           "suite": "libero_10",
           "direction": "D16",
-          "rate": 0.9667
+          "rate": 0.7
         },
         {
           "suite": "libero_10",
@@ -5413,28 +5413,28 @@
       "reportedScores": {
         "base": 0.978,
         "static": {
-          "average": 0.559,
-          "delta": -0.418,
+          "average": 0.5482019157088123,
           "categories": {
-            "condition": 0.438,
-            "environment": 0.847,
-            "observation": 0.052,
-            "execution": 0.028,
-            "robot": 0.875,
-            "language": 0.903
-          }
+            "condition": 0.4298967741935484,
+            "environment": 0.8470261904761905,
+            "observation": 0.0325,
+            "execution": 0.0275,
+            "robot": 0.8170791666666667,
+            "language": 0.90335
+          },
+          "delta": -0.4297980842911877
         },
         "dynamic": {
-          "average": 0.701,
-          "delta": -0.276,
+          "average": 0.6704595833333333,
           "categories": {
-            "condition": 0.436,
-            "environment": 0.671,
-            "observation": 0.907,
-            "execution": 0.899,
-            "robot": 0.714,
-            "language": 0.932
-          }
+            "condition": 0.43514027777777775,
+            "environment": 0.6102805555555556,
+            "observation": 0.834375,
+            "execution": 0.8525027777777777,
+            "robot": 0.7136083333333333,
+            "language": 0.931675
+          },
+          "delta": -0.30754041666666665
         }
       }
     },
@@ -13286,26 +13286,26 @@
       "type": "Mainstream VLA",
       "scores": {
         "base": 0.8916666666666666,
-        "overall": 0.5765469061876247,
+        "overall": 0.5358283433133733,
         "static": {
-          "average": 0.5375478927203065,
+          "average": 0.5072796934865901,
           "categories": {
-            "condition": 0.40053763440860213,
-            "environment": 0.6494047619047619,
-            "observation": 0.6763888888888889,
+            "condition": 0.3838709677419355,
+            "environment": 0.6726190476190476,
+            "observation": 0.4875,
             "execution": 0.004166666666666667,
-            "robot": 0.5541666666666667,
+            "robot": 0.4916666666666667,
             "language": 0.9
           },
           "cells": 87
         },
         "dynamic": {
-          "average": 0.6189583333333333,
+          "average": 0.566875,
           "categories": {
-            "condition": 0.34930555555555554,
-            "environment": 0.7777777777777778,
-            "observation": 0.7458333333333333,
-            "execution": 0.8097222222222222,
+            "condition": 0.34097222222222223,
+            "environment": 0.6805555555555555,
+            "observation": 0.646875,
+            "execution": 0.7083333333333334,
             "robot": 0.5402777777777777,
             "language": 0.9166666666666667
           },
@@ -13327,12 +13327,12 @@
         {
           "suite": "libero_10",
           "direction": "D02",
-          "rate": 0.11666666666666667
+          "rate": 0.0
         },
         {
           "suite": "libero_10",
           "direction": "D03",
-          "rate": 0.16666666666666666
+          "rate": 0.08333333333333333
         },
         {
           "suite": "libero_10",
@@ -13352,7 +13352,7 @@
         {
           "suite": "libero_10",
           "direction": "D07",
-          "rate": 0.8166666666666667
+          "rate": 0.08333333333333333
         },
         {
           "suite": "libero_10",
@@ -13362,7 +13362,7 @@
         {
           "suite": "libero_10",
           "direction": "D09",
-          "rate": 0.7
+          "rate": 0.7166666666666667
         },
         {
           "suite": "libero_10",
@@ -13372,17 +13372,17 @@
         {
           "suite": "libero_10",
           "direction": "D11",
-          "rate": 0.7166666666666667
+          "rate": 0.5833333333333334
         },
         {
           "suite": "libero_10",
           "direction": "D12",
-          "rate": 0.6833333333333333
+          "rate": 0.7166666666666667
         },
         {
           "suite": "libero_10",
           "direction": "D13",
-          "rate": 0.7
+          "rate": 0.75
         },
         {
           "suite": "libero_10",
@@ -13397,7 +13397,7 @@
         {
           "suite": "libero_10",
           "direction": "D16",
-          "rate": 0.7333333333333333
+          "rate": 0.4666666666666667
         },
         {
           "suite": "libero_10",
@@ -13447,12 +13447,12 @@
         {
           "suite": "libero_10",
           "direction": "S06",
-          "rate": 0.11666666666666667
+          "rate": 0.38333333333333336
         },
         {
           "suite": "libero_10",
           "direction": "S07",
-          "rate": 0.7833333333333333
+          "rate": 0.6166666666666667
         },
         {
           "suite": "libero_10",
@@ -13462,12 +13462,12 @@
         {
           "suite": "libero_10",
           "direction": "S09",
-          "rate": 0.4666666666666667
+          "rate": 0.5833333333333334
         },
         {
           "suite": "libero_10",
           "direction": "S10",
-          "rate": 0.7
+          "rate": 0.6666666666666666
         },
         {
           "suite": "libero_10",
@@ -13492,12 +13492,12 @@
         {
           "suite": "libero_10",
           "direction": "S15",
-          "rate": 0.7333333333333333
+          "rate": 0.1
         },
         {
           "suite": "libero_10",
           "direction": "S16",
-          "rate": 0.6
+          "rate": 0.0
         },
         {
           "suite": "libero_10",
@@ -13507,7 +13507,7 @@
         {
           "suite": "libero_10",
           "direction": "S18",
-          "rate": 0.6333333333333333
+          "rate": 0.5833333333333334
         },
         {
           "suite": "libero_10",
@@ -13542,7 +13542,7 @@
         {
           "suite": "libero_goal",
           "direction": "D03",
-          "rate": 0.48333333333333334
+          "rate": 0.4666666666666667
         },
         {
           "suite": "libero_goal",
@@ -13572,17 +13572,17 @@
         {
           "suite": "libero_goal",
           "direction": "D09",
-          "rate": 0.9166666666666666
+          "rate": 0.8666666666666667
         },
         {
           "suite": "libero_goal",
           "direction": "D10",
-          "rate": 0.7
+          "rate": 0.6666666666666666
         },
         {
           "suite": "libero_goal",
           "direction": "D11",
-          "rate": 0.6666666666666666
+          "rate": 0.55
         },
         {
           "suite": "libero_goal",
@@ -13592,7 +13592,7 @@
         {
           "suite": "libero_goal",
           "direction": "D13",
-          "rate": 0.45
+          "rate": 0.08333333333333333
         },
         {
           "suite": "libero_goal",
@@ -13607,7 +13607,7 @@
         {
           "suite": "libero_goal",
           "direction": "D16",
-          "rate": 0.7833333333333333
+          "rate": 0.7
         },
         {
           "suite": "libero_goal",
@@ -13652,17 +13652,17 @@
         {
           "suite": "libero_goal",
           "direction": "S06",
-          "rate": 0.7666666666666667
+          "rate": 0.5833333333333334
         },
         {
           "suite": "libero_goal",
           "direction": "S07",
-          "rate": 0.55
+          "rate": 0.43333333333333335
         },
         {
           "suite": "libero_goal",
           "direction": "S08",
-          "rate": 0.8666666666666667
+          "rate": 0.6666666666666666
         },
         {
           "suite": "libero_goal",
@@ -13712,7 +13712,7 @@
         {
           "suite": "libero_goal",
           "direction": "S18",
-          "rate": 0.7666666666666667
+          "rate": 0.5666666666666667
         },
         {
           "suite": "libero_goal",
@@ -13787,12 +13787,12 @@
         {
           "suite": "libero_object",
           "direction": "D10",
-          "rate": 1.0
+          "rate": 0.9833333333333333
         },
         {
           "suite": "libero_object",
           "direction": "D11",
-          "rate": 0.9666666666666667
+          "rate": 0.9333333333333333
         },
         {
           "suite": "libero_object",
@@ -13802,7 +13802,7 @@
         {
           "suite": "libero_object",
           "direction": "D13",
-          "rate": 0.9
+          "rate": 0.5333333333333333
         },
         {
           "suite": "libero_object",
@@ -13817,7 +13817,7 @@
         {
           "suite": "libero_object",
           "direction": "D16",
-          "rate": 1.0
+          "rate": 0.6833333333333333
         },
         {
           "suite": "libero_object",
@@ -13867,12 +13867,12 @@
         {
           "suite": "libero_object",
           "direction": "S06",
-          "rate": 0.0
+          "rate": 0.5
         },
         {
           "suite": "libero_object",
           "direction": "S07",
-          "rate": 0.95
+          "rate": 0.7333333333333333
         },
         {
           "suite": "libero_object",
@@ -13892,7 +13892,7 @@
         {
           "suite": "libero_object",
           "direction": "S11",
-          "rate": 0.6166666666666667
+          "rate": 0.5333333333333333
         },
         {
           "suite": "libero_object",
@@ -13927,7 +13927,7 @@
         {
           "suite": "libero_object",
           "direction": "S18",
-          "rate": 0.15
+          "rate": 0.0
         },
         {
           "suite": "libero_object",
@@ -13962,7 +13962,7 @@
         {
           "suite": "libero_spatial",
           "direction": "D03",
-          "rate": 0.03333333333333333
+          "rate": 0.05
         },
         {
           "suite": "libero_spatial",
@@ -13982,37 +13982,37 @@
         {
           "suite": "libero_spatial",
           "direction": "D07",
-          "rate": 0.9833333333333333
+          "rate": 0.8
         },
         {
           "suite": "libero_spatial",
           "direction": "D08",
-          "rate": 0.8833333333333333
+          "rate": 0.6833333333333333
         },
         {
           "suite": "libero_spatial",
           "direction": "D09",
-          "rate": 1.0
+          "rate": 0.9833333333333333
         },
         {
           "suite": "libero_spatial",
           "direction": "D10",
-          "rate": 1.0
+          "rate": 0.9333333333333333
         },
         {
           "suite": "libero_spatial",
           "direction": "D11",
-          "rate": 0.9
+          "rate": 0.8333333333333334
         },
         {
           "suite": "libero_spatial",
           "direction": "D12",
-          "rate": 0.85
+          "rate": 0.8333333333333334
         },
         {
           "suite": "libero_spatial",
           "direction": "D13",
-          "rate": 0.45
+          "rate": 0.0
         },
         {
           "suite": "libero_spatial",
@@ -14027,7 +14027,7 @@
         {
           "suite": "libero_spatial",
           "direction": "D16",
-          "rate": 0.7833333333333333
+          "rate": 0.23333333333333334
         },
         {
           "suite": "libero_spatial",
@@ -14072,7 +14072,7 @@
         {
           "suite": "libero_spatial",
           "direction": "S06",
-          "rate": 0.75
+          "rate": 0.9833333333333333
         },
         {
           "suite": "libero_spatial",
@@ -14082,7 +14082,7 @@
         {
           "suite": "libero_spatial",
           "direction": "S08",
-          "rate": 0.9166666666666666
+          "rate": 0.9833333333333333
         },
         {
           "suite": "libero_spatial",
@@ -14092,7 +14092,7 @@
         {
           "suite": "libero_spatial",
           "direction": "S10",
-          "rate": 0.48333333333333334
+          "rate": 0.43333333333333335
         },
         {
           "suite": "libero_spatial",
@@ -14117,12 +14117,12 @@
         {
           "suite": "libero_spatial",
           "direction": "S15",
-          "rate": 0.9333333333333333
+          "rate": 0.7333333333333333
         },
         {
           "suite": "libero_spatial",
           "direction": "S16",
-          "rate": 0.9
+          "rate": 0.06666666666666667
         },
         {
           "suite": "libero_spatial",
@@ -14132,7 +14132,7 @@
         {
           "suite": "libero_spatial",
           "direction": "S18",
-          "rate": 0.1
+          "rate": 0.0
         },
         {
           "suite": "libero_spatial",
@@ -14189,7 +14189,7 @@
         {
           "task": "libero_10-5",
           "direction": "D07",
-          "rate": 1.0
+          "rate": 0.03333333333333333
         },
         {
           "task": "libero_10-5",
@@ -14199,27 +14199,27 @@
         {
           "task": "libero_10-5",
           "direction": "D09",
-          "rate": 0.9666666666666667
+          "rate": 0.8666666666666667
         },
         {
           "task": "libero_10-5",
           "direction": "D10",
-          "rate": 0.9333333333333333
+          "rate": 0.8666666666666667
         },
         {
           "task": "libero_10-5",
           "direction": "D11",
-          "rate": 0.9666666666666667
+          "rate": 0.8
         },
         {
           "task": "libero_10-5",
           "direction": "D12",
-          "rate": 0.9666666666666667
+          "rate": 0.9
         },
         {
           "task": "libero_10-5",
           "direction": "D13",
-          "rate": 0.9333333333333333
+          "rate": 0.9
         },
         {
           "task": "libero_10-5",
@@ -14234,7 +14234,7 @@
         {
           "task": "libero_10-5",
           "direction": "D16",
-          "rate": 0.9333333333333333
+          "rate": 0.5333333333333333
         },
         {
           "task": "libero_10-5",
@@ -14289,7 +14289,7 @@
         {
           "task": "libero_10-5",
           "direction": "S07",
-          "rate": 1.0
+          "rate": 0.7666666666666667
         },
         {
           "task": "libero_10-5",
@@ -14299,12 +14299,12 @@
         {
           "task": "libero_10-5",
           "direction": "S09",
-          "rate": 0.9333333333333333
+          "rate": 0.8666666666666667
         },
         {
           "task": "libero_10-5",
           "direction": "S10",
-          "rate": 1.0
+          "rate": 0.8666666666666667
         },
         {
           "task": "libero_10-5",
@@ -14329,12 +14329,12 @@
         {
           "task": "libero_10-5",
           "direction": "S15",
-          "rate": 0.9333333333333333
+          "rate": 0.1
         },
         {
           "task": "libero_10-5",
           "direction": "S16",
-          "rate": 0.6
+          "rate": 0.0
         },
         {
           "task": "libero_10-5",
@@ -14374,12 +14374,12 @@
         {
           "task": "libero_10-8",
           "direction": "D02",
-          "rate": 0.23333333333333334
+          "rate": 0.0
         },
         {
           "task": "libero_10-8",
           "direction": "D03",
-          "rate": 0.3333333333333333
+          "rate": 0.16666666666666666
         },
         {
           "task": "libero_10-8",
@@ -14394,7 +14394,7 @@
         {
           "task": "libero_10-8",
           "direction": "D07",
-          "rate": 0.6333333333333333
+          "rate": 0.13333333333333333
         },
         {
           "task": "libero_10-8",
@@ -14404,107 +14404,107 @@
         {
           "task": "libero_10-8",
           "direction": "D09",
-          "rate": 0.43333333333333335
+          "rate": 0.5666666666666667
         },
         {
           "task": "libero_10-8",
           "direction": "D10",
+          "rate": 0.36666666666666664
+        },
+        {
+          "task": "libero_10-8",
+          "direction": "D11",
+          "rate": 0.36666666666666664
+        },
+        {
+          "task": "libero_10-8",
+          "direction": "D12",
+          "rate": 0.5333333333333333
+        },
+        {
+          "task": "libero_10-8",
+          "direction": "D13",
+          "rate": 0.6
+        },
+        {
+          "task": "libero_10-8",
+          "direction": "D14",
+          "rate": 0.4666666666666667
+        },
+        {
+          "task": "libero_10-8",
+          "direction": "D15",
+          "rate": 0.4666666666666667
+        },
+        {
+          "task": "libero_10-8",
+          "direction": "D16",
+          "rate": 0.4
+        },
+        {
+          "task": "libero_10-8",
+          "direction": "D17",
+          "rate": 0.43333333333333335
+        },
+        {
+          "task": "libero_10-8",
+          "direction": "D18",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_10-8",
+          "direction": "D19",
+          "rate": 0.03333333333333333
+        },
+        {
+          "task": "libero_10-8",
+          "direction": "D20",
+          "rate": 0.6666666666666666
+        },
+        {
+          "task": "libero_10-8",
+          "direction": "S01",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_10-8",
+          "direction": "S02",
+          "rate": 0.16666666666666666
+        },
+        {
+          "task": "libero_10-8",
+          "direction": "S03",
+          "rate": 0.1
+        },
+        {
+          "task": "libero_10-8",
+          "direction": "S05",
+          "rate": 0.4
+        },
+        {
+          "task": "libero_10-8",
+          "direction": "S06",
+          "rate": 0.7666666666666667
+        },
+        {
+          "task": "libero_10-8",
+          "direction": "S07",
+          "rate": 0.4666666666666667
+        },
+        {
+          "task": "libero_10-8",
+          "direction": "S08",
+          "rate": 0.7
+        },
+        {
+          "task": "libero_10-8",
+          "direction": "S09",
           "rate": 0.3
         },
         {
           "task": "libero_10-8",
-          "direction": "D11",
-          "rate": 0.4666666666666667
-        },
-        {
-          "task": "libero_10-8",
-          "direction": "D12",
-          "rate": 0.4
-        },
-        {
-          "task": "libero_10-8",
-          "direction": "D13",
-          "rate": 0.4666666666666667
-        },
-        {
-          "task": "libero_10-8",
-          "direction": "D14",
-          "rate": 0.4666666666666667
-        },
-        {
-          "task": "libero_10-8",
-          "direction": "D15",
-          "rate": 0.4666666666666667
-        },
-        {
-          "task": "libero_10-8",
-          "direction": "D16",
-          "rate": 0.5333333333333333
-        },
-        {
-          "task": "libero_10-8",
-          "direction": "D17",
-          "rate": 0.43333333333333335
-        },
-        {
-          "task": "libero_10-8",
-          "direction": "D18",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_10-8",
-          "direction": "D19",
-          "rate": 0.03333333333333333
-        },
-        {
-          "task": "libero_10-8",
-          "direction": "D20",
-          "rate": 0.6666666666666666
-        },
-        {
-          "task": "libero_10-8",
-          "direction": "S01",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_10-8",
-          "direction": "S02",
-          "rate": 0.16666666666666666
-        },
-        {
-          "task": "libero_10-8",
-          "direction": "S03",
-          "rate": 0.1
-        },
-        {
-          "task": "libero_10-8",
-          "direction": "S05",
-          "rate": 0.4
-        },
-        {
-          "task": "libero_10-8",
-          "direction": "S06",
-          "rate": 0.23333333333333334
-        },
-        {
-          "task": "libero_10-8",
-          "direction": "S07",
-          "rate": 0.5666666666666667
-        },
-        {
-          "task": "libero_10-8",
-          "direction": "S08",
-          "rate": 0.7
-        },
-        {
-          "task": "libero_10-8",
-          "direction": "S09",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_10-8",
           "direction": "S10",
-          "rate": 0.4
+          "rate": 0.4666666666666667
         },
         {
           "task": "libero_10-8",
@@ -14529,12 +14529,12 @@
         {
           "task": "libero_10-8",
           "direction": "S15",
-          "rate": 0.5333333333333333
+          "rate": 0.1
         },
         {
           "task": "libero_10-8",
           "direction": "S16",
-          "rate": 0.6
+          "rate": 0.0
         },
         {
           "task": "libero_10-8",
@@ -14544,7 +14544,7 @@
         {
           "task": "libero_10-8",
           "direction": "S18",
-          "rate": 0.3333333333333333
+          "rate": 0.23333333333333334
         },
         {
           "task": "libero_10-8",
@@ -14579,7 +14579,7 @@
         {
           "task": "libero_goal-3",
           "direction": "D03",
-          "rate": 0.03333333333333333
+          "rate": 0.0
         },
         {
           "task": "libero_goal-3",
@@ -14609,17 +14609,17 @@
         {
           "task": "libero_goal-3",
           "direction": "D09",
-          "rate": 0.9
+          "rate": 0.8333333333333334
         },
         {
           "task": "libero_goal-3",
           "direction": "D10",
-          "rate": 0.5333333333333333
+          "rate": 0.4666666666666667
         },
         {
           "task": "libero_goal-3",
           "direction": "D11",
-          "rate": 0.43333333333333335
+          "rate": 0.3
         },
         {
           "task": "libero_goal-3",
@@ -14629,7 +14629,7 @@
         {
           "task": "libero_goal-3",
           "direction": "D13",
-          "rate": 0.4
+          "rate": 0.16666666666666666
         },
         {
           "task": "libero_goal-3",
@@ -14644,7 +14644,7 @@
         {
           "task": "libero_goal-3",
           "direction": "D16",
-          "rate": 0.8
+          "rate": 0.7333333333333333
         },
         {
           "task": "libero_goal-3",
@@ -14689,17 +14689,17 @@
         {
           "task": "libero_goal-3",
           "direction": "S06",
-          "rate": 0.9333333333333333
+          "rate": 0.8666666666666667
         },
         {
           "task": "libero_goal-3",
           "direction": "S07",
-          "rate": 0.2
+          "rate": 0.0
         },
         {
           "task": "libero_goal-3",
           "direction": "S08",
-          "rate": 0.8666666666666667
+          "rate": 0.5333333333333333
         },
         {
           "task": "libero_goal-3",
@@ -14749,7 +14749,7 @@
         {
           "task": "libero_goal-3",
           "direction": "S18",
-          "rate": 0.8333333333333334
+          "rate": 0.5333333333333333
         },
         {
           "task": "libero_goal-3",
@@ -14814,7 +14814,7 @@
         {
           "task": "libero_goal-6",
           "direction": "D09",
-          "rate": 0.9333333333333333
+          "rate": 0.9
         },
         {
           "task": "libero_goal-6",
@@ -14824,7 +14824,7 @@
         {
           "task": "libero_goal-6",
           "direction": "D11",
-          "rate": 0.9
+          "rate": 0.8
         },
         {
           "task": "libero_goal-6",
@@ -14834,952 +14834,952 @@
         {
           "task": "libero_goal-6",
           "direction": "D13",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_goal-6",
+          "direction": "D14",
+          "rate": 0.4666666666666667
+        },
+        {
+          "task": "libero_goal-6",
+          "direction": "D15",
+          "rate": 0.8666666666666667
+        },
+        {
+          "task": "libero_goal-6",
+          "direction": "D16",
+          "rate": 0.6666666666666666
+        },
+        {
+          "task": "libero_goal-6",
+          "direction": "D17",
+          "rate": 0.9
+        },
+        {
+          "task": "libero_goal-6",
+          "direction": "D18",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_goal-6",
+          "direction": "D19",
+          "rate": 0.7666666666666667
+        },
+        {
+          "task": "libero_goal-6",
+          "direction": "D20",
+          "rate": 0.7666666666666667
+        },
+        {
+          "task": "libero_goal-6",
+          "direction": "S01",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_goal-6",
+          "direction": "S02",
+          "rate": 0.03333333333333333
+        },
+        {
+          "task": "libero_goal-6",
+          "direction": "S03",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_goal-6",
+          "direction": "S04",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_goal-6",
+          "direction": "S05",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_goal-6",
+          "direction": "S06",
+          "rate": 0.3
+        },
+        {
+          "task": "libero_goal-6",
+          "direction": "S07",
+          "rate": 0.8666666666666667
+        },
+        {
+          "task": "libero_goal-6",
+          "direction": "S08",
+          "rate": 0.8
+        },
+        {
+          "task": "libero_goal-6",
+          "direction": "S09",
+          "rate": 0.9
+        },
+        {
+          "task": "libero_goal-6",
+          "direction": "S10",
+          "rate": 0.8666666666666667
+        },
+        {
+          "task": "libero_goal-6",
+          "direction": "S11",
+          "rate": 0.9666666666666667
+        },
+        {
+          "task": "libero_goal-6",
+          "direction": "S12",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_goal-6",
+          "direction": "S13",
+          "rate": 0.9666666666666667
+        },
+        {
+          "task": "libero_goal-6",
+          "direction": "S14",
+          "rate": 0.8333333333333334
+        },
+        {
+          "task": "libero_goal-6",
+          "direction": "S15",
+          "rate": 0.7333333333333333
+        },
+        {
+          "task": "libero_goal-6",
+          "direction": "S16",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_goal-6",
+          "direction": "S17",
+          "rate": 0.8
+        },
+        {
+          "task": "libero_goal-6",
+          "direction": "S18",
+          "rate": 0.6
+        },
+        {
+          "task": "libero_goal-6",
+          "direction": "S19",
+          "rate": 0.8666666666666667
+        },
+        {
+          "task": "libero_goal-6",
+          "direction": "S20",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_goal-6",
+          "direction": "S21",
+          "rate": 0.8333333333333334
+        },
+        {
+          "task": "libero_goal-6",
+          "direction": "S22",
+          "rate": 0.8
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "D01",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "D02",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "D03",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "D04",
+          "rate": 0.7666666666666667
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "D05",
+          "rate": 0.03333333333333333
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "D06",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "D07",
+          "rate": 0.9666666666666667
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "D08",
+          "rate": 0.23333333333333334
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "D09",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "D10",
+          "rate": 0.9666666666666667
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "D11",
+          "rate": 0.8666666666666667
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "D12",
+          "rate": 0.9
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "D13",
+          "rate": 0.36666666666666664
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "D14",
+          "rate": 0.9333333333333333
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "D15",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "D16",
+          "rate": 0.36666666666666664
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "D17",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "D18",
+          "rate": 0.16666666666666666
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "D19",
+          "rate": 0.9666666666666667
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "D20",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "S01",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "S02",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "S03",
+          "rate": 0.03333333333333333
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "S04",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "S05",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "S06",
+          "rate": 0.6333333333333333
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "S07",
+          "rate": 0.7666666666666667
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "S08",
+          "rate": 0.9666666666666667
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "S09",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "S10",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "S11",
+          "rate": 0.23333333333333334
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "S12",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "S13",
+          "rate": 0.9666666666666667
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "S14",
+          "rate": 0.7333333333333333
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "S15",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "S16",
+          "rate": 0.8666666666666667
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "S17",
+          "rate": 0.9333333333333333
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "S18",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "S19",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "S20",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "S21",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_object-1",
+          "direction": "S22",
+          "rate": 0.9666666666666667
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "D01",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "D02",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "D03",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "D04",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "D05",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "D06",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "D07",
+          "rate": 0.7666666666666667
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "D08",
+          "rate": 0.3333333333333333
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "D09",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "D10",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "D11",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "D12",
+          "rate": 0.9333333333333333
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "D13",
+          "rate": 0.7
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "D14",
+          "rate": 0.9333333333333333
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "D15",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "D16",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "D17",
+          "rate": 0.9333333333333333
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "D18",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "D19",
+          "rate": 0.9666666666666667
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "D20",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "S01",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "S02",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "S03",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "S04",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "S05",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "S06",
+          "rate": 0.36666666666666664
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "S07",
+          "rate": 0.7
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "S08",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "S09",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "S10",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "S11",
+          "rate": 0.8333333333333334
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "S12",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "S13",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "S14",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "S15",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "S16",
+          "rate": 0.03333333333333333
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "S17",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "S18",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "S19",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "S20",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "S21",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_object-8",
+          "direction": "S22",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "D01",
+          "rate": 0.1
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "D02",
+          "rate": 0.23333333333333334
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "D03",
+          "rate": 0.1
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "D04",
+          "rate": 0.43333333333333335
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "D05",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "D06",
+          "rate": 0.8
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "D07",
+          "rate": 0.9333333333333333
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "D08",
+          "rate": 0.6666666666666666
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "D09",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "D10",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "D11",
+          "rate": 0.9666666666666667
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "D12",
+          "rate": 0.9666666666666667
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "D13",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "D14",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "D15",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "D16",
+          "rate": 0.03333333333333333
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "D17",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "D18",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "D19",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "D20",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "S01",
+          "rate": 0.36666666666666664
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "S02",
+          "rate": 0.2
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "S03",
+          "rate": 0.1
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "S05",
+          "rate": 0.03333333333333333
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "S06",
+          "rate": 0.9666666666666667
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "S07",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "S08",
+          "rate": 0.9666666666666667
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "S09",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "S10",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "S11",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "S12",
+          "rate": 0.13333333333333333
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "S13",
+          "rate": 0.9666666666666667
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "S14",
+          "rate": 0.9666666666666667
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "S15",
+          "rate": 0.9666666666666667
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "S16",
+          "rate": 0.13333333333333333
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "S17",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "S18",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "S19",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "S20",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "S21",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "S22",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_spatial-8",
+          "direction": "D01",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_spatial-8",
+          "direction": "D02",
+          "rate": 0.1
+        },
+        {
+          "task": "libero_spatial-8",
+          "direction": "D03",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_spatial-8",
+          "direction": "D04",
+          "rate": 0.6666666666666666
+        },
+        {
+          "task": "libero_spatial-8",
+          "direction": "D05",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_spatial-8",
+          "direction": "D06",
+          "rate": 0.9666666666666667
+        },
+        {
+          "task": "libero_spatial-8",
+          "direction": "D07",
+          "rate": 0.6666666666666666
+        },
+        {
+          "task": "libero_spatial-8",
+          "direction": "D08",
+          "rate": 0.7
+        },
+        {
+          "task": "libero_spatial-8",
+          "direction": "D09",
+          "rate": 0.9666666666666667
+        },
+        {
+          "task": "libero_spatial-8",
+          "direction": "D10",
+          "rate": 0.8666666666666667
+        },
+        {
+          "task": "libero_spatial-8",
+          "direction": "D11",
+          "rate": 0.7
+        },
+        {
+          "task": "libero_spatial-8",
+          "direction": "D12",
+          "rate": 0.7
+        },
+        {
+          "task": "libero_spatial-8",
+          "direction": "D13",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_spatial-8",
+          "direction": "D14",
+          "rate": 0.5666666666666667
+        },
+        {
+          "task": "libero_spatial-8",
+          "direction": "D15",
+          "rate": 0.8666666666666667
+        },
+        {
+          "task": "libero_spatial-8",
+          "direction": "D16",
+          "rate": 0.43333333333333335
+        },
+        {
+          "task": "libero_spatial-8",
+          "direction": "D17",
+          "rate": 0.9333333333333333
+        },
+        {
+          "task": "libero_spatial-8",
+          "direction": "D18",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_spatial-8",
+          "direction": "D19",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_spatial-8",
+          "direction": "D20",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_spatial-8",
+          "direction": "S01",
+          "rate": 0.43333333333333335
+        },
+        {
+          "task": "libero_spatial-8",
+          "direction": "S02",
+          "rate": 0.1
+        },
+        {
+          "task": "libero_spatial-8",
+          "direction": "S03",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_spatial-8",
+          "direction": "S05",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_spatial-8",
+          "direction": "S06",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_spatial-8",
+          "direction": "S07",
+          "rate": 0.9666666666666667
+        },
+        {
+          "task": "libero_spatial-8",
+          "direction": "S08",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_spatial-8",
+          "direction": "S09",
+          "rate": 0.9666666666666667
+        },
+        {
+          "task": "libero_spatial-8",
+          "direction": "S10",
+          "rate": 0.8666666666666667
+        },
+        {
+          "task": "libero_spatial-8",
+          "direction": "S11",
+          "rate": 0.9333333333333333
+        },
+        {
+          "task": "libero_spatial-8",
+          "direction": "S12",
+          "rate": 0.0
+        },
+        {
+          "task": "libero_spatial-8",
+          "direction": "S13",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_spatial-8",
+          "direction": "S14",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_spatial-8",
+          "direction": "S15",
           "rate": 0.5
         },
         {
-          "task": "libero_goal-6",
-          "direction": "D14",
-          "rate": 0.4666666666666667
-        },
-        {
-          "task": "libero_goal-6",
-          "direction": "D15",
-          "rate": 0.8666666666666667
-        },
-        {
-          "task": "libero_goal-6",
-          "direction": "D16",
-          "rate": 0.7666666666666667
-        },
-        {
-          "task": "libero_goal-6",
-          "direction": "D17",
-          "rate": 0.9
-        },
-        {
-          "task": "libero_goal-6",
-          "direction": "D18",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_goal-6",
-          "direction": "D19",
-          "rate": 0.7666666666666667
-        },
-        {
-          "task": "libero_goal-6",
-          "direction": "D20",
-          "rate": 0.7666666666666667
-        },
-        {
-          "task": "libero_goal-6",
-          "direction": "S01",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_goal-6",
-          "direction": "S02",
-          "rate": 0.03333333333333333
-        },
-        {
-          "task": "libero_goal-6",
-          "direction": "S03",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_goal-6",
-          "direction": "S04",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_goal-6",
-          "direction": "S05",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_goal-6",
-          "direction": "S06",
-          "rate": 0.6
-        },
-        {
-          "task": "libero_goal-6",
-          "direction": "S07",
-          "rate": 0.9
-        },
-        {
-          "task": "libero_goal-6",
-          "direction": "S08",
-          "rate": 0.8666666666666667
-        },
-        {
-          "task": "libero_goal-6",
-          "direction": "S09",
-          "rate": 0.9
-        },
-        {
-          "task": "libero_goal-6",
-          "direction": "S10",
-          "rate": 0.8666666666666667
-        },
-        {
-          "task": "libero_goal-6",
-          "direction": "S11",
-          "rate": 0.9666666666666667
-        },
-        {
-          "task": "libero_goal-6",
-          "direction": "S12",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_goal-6",
-          "direction": "S13",
-          "rate": 0.9666666666666667
-        },
-        {
-          "task": "libero_goal-6",
-          "direction": "S14",
-          "rate": 0.8333333333333334
-        },
-        {
-          "task": "libero_goal-6",
-          "direction": "S15",
-          "rate": 0.7333333333333333
-        },
-        {
-          "task": "libero_goal-6",
-          "direction": "S16",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_goal-6",
-          "direction": "S17",
-          "rate": 0.8
-        },
-        {
-          "task": "libero_goal-6",
-          "direction": "S18",
-          "rate": 0.7
-        },
-        {
-          "task": "libero_goal-6",
-          "direction": "S19",
-          "rate": 0.8666666666666667
-        },
-        {
-          "task": "libero_goal-6",
-          "direction": "S20",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_goal-6",
-          "direction": "S21",
-          "rate": 0.8333333333333334
-        },
-        {
-          "task": "libero_goal-6",
-          "direction": "S22",
-          "rate": 0.8
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "D01",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "D02",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "D03",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "D04",
-          "rate": 0.7666666666666667
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "D05",
-          "rate": 0.03333333333333333
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "D06",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "D07",
-          "rate": 0.9666666666666667
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "D08",
-          "rate": 0.23333333333333334
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "D09",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "D10",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "D11",
-          "rate": 0.9333333333333333
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "D12",
-          "rate": 0.9
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "D13",
-          "rate": 0.8333333333333334
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "D14",
-          "rate": 0.9333333333333333
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "D15",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "D16",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "D17",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "D18",
-          "rate": 0.16666666666666666
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "D19",
-          "rate": 0.9666666666666667
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "D20",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "S01",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "S02",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "S03",
-          "rate": 0.03333333333333333
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "S04",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "S05",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "S06",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "S07",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "S08",
-          "rate": 0.9666666666666667
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "S09",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "S10",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "S11",
-          "rate": 0.36666666666666664
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "S12",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "S13",
-          "rate": 0.9666666666666667
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "S14",
-          "rate": 0.7333333333333333
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "S15",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "S16",
-          "rate": 0.8666666666666667
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "S17",
-          "rate": 0.9333333333333333
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "S18",
-          "rate": 0.03333333333333333
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "S19",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "S20",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "S21",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_object-1",
-          "direction": "S22",
-          "rate": 0.9666666666666667
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "D01",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "D02",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "D03",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "D04",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "D05",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "D06",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "D07",
-          "rate": 0.7666666666666667
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "D08",
-          "rate": 0.3333333333333333
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "D09",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "D10",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "D11",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "D12",
-          "rate": 0.9333333333333333
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "D13",
-          "rate": 0.9666666666666667
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "D14",
-          "rate": 0.9333333333333333
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "D15",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "D16",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "D17",
-          "rate": 0.9333333333333333
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "D18",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "D19",
-          "rate": 0.9666666666666667
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "D20",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "S01",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "S02",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "S03",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "S04",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "S05",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "S06",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "S07",
-          "rate": 0.9
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "S08",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "S09",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "S10",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "S11",
-          "rate": 0.8666666666666667
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "S12",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "S13",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "S14",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "S15",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "S16",
-          "rate": 0.03333333333333333
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "S17",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "S18",
-          "rate": 0.26666666666666666
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "S19",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "S20",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "S21",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_object-8",
-          "direction": "S22",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "D01",
-          "rate": 0.1
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "D02",
-          "rate": 0.23333333333333334
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "D03",
-          "rate": 0.03333333333333333
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "D04",
-          "rate": 0.43333333333333335
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "D05",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "D06",
-          "rate": 0.8
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "D07",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "D08",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "D09",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "D10",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "D11",
-          "rate": 0.9666666666666667
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "D12",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "D13",
-          "rate": 0.5666666666666667
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "D14",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "D15",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "D16",
-          "rate": 0.7333333333333333
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "D17",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "D18",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "D19",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "D20",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "S01",
-          "rate": 0.36666666666666664
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "S02",
-          "rate": 0.2
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "S03",
-          "rate": 0.1
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "S05",
-          "rate": 0.03333333333333333
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "S06",
-          "rate": 0.5
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "S07",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "S08",
-          "rate": 0.8666666666666667
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "S09",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "S10",
-          "rate": 0.06666666666666667
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "S11",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "S12",
-          "rate": 0.13333333333333333
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "S13",
-          "rate": 0.9666666666666667
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "S14",
-          "rate": 0.9666666666666667
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "S15",
-          "rate": 0.9333333333333333
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "S16",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "S17",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "S18",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "S19",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "S20",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "S21",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "S22",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_spatial-8",
-          "direction": "D01",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_spatial-8",
-          "direction": "D02",
-          "rate": 0.1
-        },
-        {
-          "task": "libero_spatial-8",
-          "direction": "D03",
-          "rate": 0.03333333333333333
-        },
-        {
-          "task": "libero_spatial-8",
-          "direction": "D04",
-          "rate": 0.6666666666666666
-        },
-        {
-          "task": "libero_spatial-8",
-          "direction": "D05",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_spatial-8",
-          "direction": "D06",
-          "rate": 0.9666666666666667
-        },
-        {
-          "task": "libero_spatial-8",
-          "direction": "D07",
-          "rate": 0.9666666666666667
-        },
-        {
-          "task": "libero_spatial-8",
-          "direction": "D08",
-          "rate": 0.7666666666666667
-        },
-        {
-          "task": "libero_spatial-8",
-          "direction": "D09",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_spatial-8",
-          "direction": "D10",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_spatial-8",
-          "direction": "D11",
-          "rate": 0.8333333333333334
-        },
-        {
-          "task": "libero_spatial-8",
-          "direction": "D12",
-          "rate": 0.7
-        },
-        {
-          "task": "libero_spatial-8",
-          "direction": "D13",
-          "rate": 0.3333333333333333
-        },
-        {
-          "task": "libero_spatial-8",
-          "direction": "D14",
-          "rate": 0.5666666666666667
-        },
-        {
-          "task": "libero_spatial-8",
-          "direction": "D15",
-          "rate": 0.8666666666666667
-        },
-        {
-          "task": "libero_spatial-8",
-          "direction": "D16",
-          "rate": 0.8333333333333334
-        },
-        {
-          "task": "libero_spatial-8",
-          "direction": "D17",
-          "rate": 0.9333333333333333
-        },
-        {
-          "task": "libero_spatial-8",
-          "direction": "D18",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_spatial-8",
-          "direction": "D19",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_spatial-8",
-          "direction": "D20",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_spatial-8",
-          "direction": "S01",
-          "rate": 0.43333333333333335
-        },
-        {
-          "task": "libero_spatial-8",
-          "direction": "S02",
-          "rate": 0.1
-        },
-        {
-          "task": "libero_spatial-8",
-          "direction": "S03",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_spatial-8",
-          "direction": "S05",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_spatial-8",
-          "direction": "S06",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_spatial-8",
-          "direction": "S07",
-          "rate": 0.9666666666666667
-        },
-        {
-          "task": "libero_spatial-8",
-          "direction": "S08",
-          "rate": 0.9666666666666667
-        },
-        {
-          "task": "libero_spatial-8",
-          "direction": "S09",
-          "rate": 0.9666666666666667
-        },
-        {
-          "task": "libero_spatial-8",
-          "direction": "S10",
-          "rate": 0.9
-        },
-        {
-          "task": "libero_spatial-8",
-          "direction": "S11",
-          "rate": 0.9333333333333333
-        },
-        {
-          "task": "libero_spatial-8",
-          "direction": "S12",
-          "rate": 0.0
-        },
-        {
-          "task": "libero_spatial-8",
-          "direction": "S13",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_spatial-8",
-          "direction": "S14",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_spatial-8",
-          "direction": "S15",
-          "rate": 0.9333333333333333
-        },
-        {
           "task": "libero_spatial-8",
           "direction": "S16",
-          "rate": 0.8
+          "rate": 0.0
         },
         {
           "task": "libero_spatial-8",
@@ -15789,7 +15789,7 @@
         {
           "task": "libero_spatial-8",
           "direction": "S18",
-          "rate": 0.2
+          "rate": 0.0
         },
         {
           "task": "libero_spatial-8",
@@ -15817,28 +15817,28 @@
       "reportedScores": {
         "base": 0.892,
         "static": {
-          "average": 0.538,
-          "delta": -0.354,
+          "average": 0.5072796934865901,
           "categories": {
-            "condition": 0.401,
-            "environment": 0.649,
-            "observation": 0.676,
-            "execution": 0.004,
-            "robot": 0.554,
+            "condition": 0.3838709677419355,
+            "environment": 0.6726190476190476,
+            "observation": 0.4875,
+            "execution": 0.004166666666666667,
+            "robot": 0.4916666666666667,
             "language": 0.9
-          }
+          },
+          "delta": -0.38472030651340994
         },
         "dynamic": {
-          "average": 0.619,
-          "delta": -0.273,
+          "average": 0.566875,
           "categories": {
-            "condition": 0.349,
-            "environment": 0.778,
-            "observation": 0.746,
-            "execution": 0.81,
-            "robot": 0.54,
-            "language": 0.917
-          }
+            "condition": 0.34097222222222223,
+            "environment": 0.6805555555555555,
+            "observation": 0.646875,
+            "execution": 0.7083333333333334,
+            "robot": 0.5402777777777777,
+            "language": 0.9166666666666667
+          },
+          "delta": -0.325125
         }
       }
     },
@@ -26091,26 +26091,26 @@
       "type": "Mainstream VLA",
       "scores": {
         "base": 0.9208333333333333,
-        "overall": 0.5676646706586826,
+        "overall": 0.5260479041916167,
         "static": {
-          "average": 0.5287356321839081,
+          "average": 0.4984674329501916,
           "categories": {
-            "condition": 0.39838709677419354,
-            "environment": 0.5946428571428571,
-            "observation": 0.5805555555555556,
+            "condition": 0.4032258064516129,
+            "environment": 0.5952380952380952,
+            "observation": 0.35833333333333334,
             "execution": 0.0,
-            "robot": 0.7958333333333333,
+            "robot": 0.7791666666666667,
             "language": 0.9166666666666666
           },
           "cells": 87
         },
         "dynamic": {
-          "average": 0.61,
+          "average": 0.5560416666666667,
           "categories": {
-            "condition": 0.3090277777777778,
-            "environment": 0.7166666666666667,
-            "observation": 0.7885416666666667,
-            "execution": 0.8152777777777778,
+            "condition": 0.2972222222222222,
+            "environment": 0.5791666666666667,
+            "observation": 0.7114583333333333,
+            "execution": 0.7194444444444444,
             "robot": 0.5625,
             "language": 0.9083333333333333
           },
@@ -26132,12 +26132,12 @@
         {
           "suite": "libero_10",
           "direction": "D02",
-          "rate": 0.26666666666666666
+          "rate": 0.0
         },
         {
           "suite": "libero_10",
           "direction": "D03",
-          "rate": 0.15
+          "rate": 0.11666666666666667
         },
         {
           "suite": "libero_10",
@@ -26157,7 +26157,7 @@
         {
           "suite": "libero_10",
           "direction": "D07",
-          "rate": 0.9166666666666666
+          "rate": 0.05
         },
         {
           "suite": "libero_10",
@@ -26167,27 +26167,27 @@
         {
           "suite": "libero_10",
           "direction": "D09",
-          "rate": 0.8666666666666667
+          "rate": 0.8
         },
         {
           "suite": "libero_10",
           "direction": "D10",
-          "rate": 0.8333333333333334
+          "rate": 0.7333333333333333
         },
         {
           "suite": "libero_10",
           "direction": "D11",
-          "rate": 0.75
+          "rate": 0.7166666666666667
         },
         {
           "suite": "libero_10",
           "direction": "D12",
-          "rate": 0.8666666666666667
+          "rate": 0.75
         },
         {
           "suite": "libero_10",
           "direction": "D13",
-          "rate": 0.8833333333333333
+          "rate": 0.7833333333333333
         },
         {
           "suite": "libero_10",
@@ -26202,7 +26202,7 @@
         {
           "suite": "libero_10",
           "direction": "D16",
-          "rate": 0.8333333333333334
+          "rate": 0.6
         },
         {
           "suite": "libero_10",
@@ -26252,12 +26252,12 @@
         {
           "suite": "libero_10",
           "direction": "S06",
-          "rate": 0.35
+          "rate": 0.2833333333333333
         },
         {
           "suite": "libero_10",
           "direction": "S07",
-          "rate": 0.6333333333333333
+          "rate": 0.5
         },
         {
           "suite": "libero_10",
@@ -26267,12 +26267,12 @@
         {
           "suite": "libero_10",
           "direction": "S09",
-          "rate": 0.05
+          "rate": 0.5666666666666667
         },
         {
           "suite": "libero_10",
           "direction": "S10",
-          "rate": 0.6666666666666666
+          "rate": 0.7333333333333333
         },
         {
           "suite": "libero_10",
@@ -26297,12 +26297,12 @@
         {
           "suite": "libero_10",
           "direction": "S15",
-          "rate": 0.7333333333333333
+          "rate": 0.05
         },
         {
           "suite": "libero_10",
           "direction": "S16",
-          "rate": 0.7833333333333333
+          "rate": 0.0
         },
         {
           "suite": "libero_10",
@@ -26312,7 +26312,7 @@
         {
           "suite": "libero_10",
           "direction": "S18",
-          "rate": 0.8833333333333333
+          "rate": 0.75
         },
         {
           "suite": "libero_10",
@@ -26347,7 +26347,7 @@
         {
           "suite": "libero_goal",
           "direction": "D03",
-          "rate": 0.4666666666666667
+          "rate": 0.48333333333333334
         },
         {
           "suite": "libero_goal",
@@ -26377,17 +26377,17 @@
         {
           "suite": "libero_goal",
           "direction": "D09",
-          "rate": 0.85
+          "rate": 0.8833333333333333
         },
         {
           "suite": "libero_goal",
           "direction": "D10",
-          "rate": 0.5
+          "rate": 0.65
         },
         {
           "suite": "libero_goal",
           "direction": "D11",
-          "rate": 0.6333333333333333
+          "rate": 0.65
         },
         {
           "suite": "libero_goal",
@@ -26397,7 +26397,7 @@
         {
           "suite": "libero_goal",
           "direction": "D13",
-          "rate": 0.3333333333333333
+          "rate": 0.2833333333333333
         },
         {
           "suite": "libero_goal",
@@ -26412,7 +26412,7 @@
         {
           "suite": "libero_goal",
           "direction": "D16",
-          "rate": 0.7833333333333333
+          "rate": 0.6
         },
         {
           "suite": "libero_goal",
@@ -26457,17 +26457,17 @@
         {
           "suite": "libero_goal",
           "direction": "S06",
-          "rate": 0.6166666666666667
+          "rate": 0.4
         },
         {
           "suite": "libero_goal",
           "direction": "S07",
-          "rate": 0.8166666666666667
+          "rate": 0.5833333333333334
         },
         {
           "suite": "libero_goal",
           "direction": "S08",
-          "rate": 0.7666666666666667
+          "rate": 0.8666666666666667
         },
         {
           "suite": "libero_goal",
@@ -26592,12 +26592,12 @@
         {
           "suite": "libero_object",
           "direction": "D10",
-          "rate": 0.9833333333333333
+          "rate": 0.95
         },
         {
           "suite": "libero_object",
           "direction": "D11",
-          "rate": 0.9833333333333333
+          "rate": 0.95
         },
         {
           "suite": "libero_object",
@@ -26607,7 +26607,7 @@
         {
           "suite": "libero_object",
           "direction": "D13",
-          "rate": 0.8833333333333333
+          "rate": 0.6166666666666667
         },
         {
           "suite": "libero_object",
@@ -26622,7 +26622,7 @@
         {
           "suite": "libero_object",
           "direction": "D16",
-          "rate": 0.9166666666666666
+          "rate": 0.6833333333333333
         },
         {
           "suite": "libero_object",
@@ -26672,12 +26672,12 @@
         {
           "suite": "libero_object",
           "direction": "S06",
-          "rate": 0.0
+          "rate": 0.26666666666666666
         },
         {
           "suite": "libero_object",
           "direction": "S07",
-          "rate": 0.7833333333333333
+          "rate": 0.7
         },
         {
           "suite": "libero_object",
@@ -26692,12 +26692,12 @@
         {
           "suite": "libero_object",
           "direction": "S10",
-          "rate": 0.8666666666666667
+          "rate": 0.8166666666666667
         },
         {
           "suite": "libero_object",
           "direction": "S11",
-          "rate": 0.26666666666666666
+          "rate": 0.25
         },
         {
           "suite": "libero_object",
@@ -26787,12 +26787,12 @@
         {
           "suite": "libero_spatial",
           "direction": "D07",
-          "rate": 0.9833333333333333
+          "rate": 0.15
         },
         {
           "suite": "libero_spatial",
           "direction": "D08",
-          "rate": 0.4
+          "rate": 0.48333333333333334
         },
         {
           "suite": "libero_spatial",
@@ -26802,12 +26802,12 @@
         {
           "suite": "libero_spatial",
           "direction": "D10",
-          "rate": 1.0
+          "rate": 0.9833333333333333
         },
         {
           "suite": "libero_spatial",
           "direction": "D11",
-          "rate": 1.0
+          "rate": 0.9666666666666667
         },
         {
           "suite": "libero_spatial",
@@ -26817,7 +26817,7 @@
         {
           "suite": "libero_spatial",
           "direction": "D13",
-          "rate": 0.6333333333333333
+          "rate": 0.016666666666666666
         },
         {
           "suite": "libero_spatial",
@@ -26832,7 +26832,7 @@
         {
           "suite": "libero_spatial",
           "direction": "D16",
-          "rate": 0.8666666666666667
+          "rate": 0.36666666666666664
         },
         {
           "suite": "libero_spatial",
@@ -26877,17 +26877,17 @@
         {
           "suite": "libero_spatial",
           "direction": "S06",
-          "rate": 0.75
+          "rate": 0.8166666666666667
         },
         {
           "suite": "libero_spatial",
           "direction": "S07",
-          "rate": 0.9833333333333333
+          "rate": 1.0
         },
         {
           "suite": "libero_spatial",
           "direction": "S08",
-          "rate": 0.9833333333333333
+          "rate": 0.95
         },
         {
           "suite": "libero_spatial",
@@ -26897,7 +26897,7 @@
         {
           "suite": "libero_spatial",
           "direction": "S10",
-          "rate": 0.6833333333333333
+          "rate": 0.65
         },
         {
           "suite": "libero_spatial",
@@ -26922,12 +26922,12 @@
         {
           "suite": "libero_spatial",
           "direction": "S15",
-          "rate": 0.7333333333333333
+          "rate": 0.3333333333333333
         },
         {
           "suite": "libero_spatial",
           "direction": "S16",
-          "rate": 0.8
+          "rate": 0.0
         },
         {
           "suite": "libero_spatial",
@@ -26969,7 +26969,7 @@
         {
           "task": "libero_10-5",
           "direction": "D02",
-          "rate": 0.03333333333333333
+          "rate": 0.0
         },
         {
           "task": "libero_10-5",
@@ -26994,7 +26994,7 @@
         {
           "task": "libero_10-5",
           "direction": "D07",
-          "rate": 0.9666666666666667
+          "rate": 0.1
         },
         {
           "task": "libero_10-5",
@@ -27004,27 +27004,27 @@
         {
           "task": "libero_10-5",
           "direction": "D09",
-          "rate": 0.9666666666666667
+          "rate": 0.8666666666666667
         },
         {
           "task": "libero_10-5",
           "direction": "D10",
-          "rate": 0.9666666666666667
+          "rate": 0.8666666666666667
         },
         {
           "task": "libero_10-5",
           "direction": "D11",
-          "rate": 0.9
+          "rate": 0.8666666666666667
         },
         {
           "task": "libero_10-5",
           "direction": "D12",
-          "rate": 1.0
+          "rate": 0.9333333333333333
         },
         {
           "task": "libero_10-5",
           "direction": "D13",
-          "rate": 1.0
+          "rate": 0.9333333333333333
         },
         {
           "task": "libero_10-5",
@@ -27039,7 +27039,7 @@
         {
           "task": "libero_10-5",
           "direction": "D16",
-          "rate": 0.9
+          "rate": 0.6
         },
         {
           "task": "libero_10-5",
@@ -27094,7 +27094,7 @@
         {
           "task": "libero_10-5",
           "direction": "S07",
-          "rate": 0.6
+          "rate": 0.43333333333333335
         },
         {
           "task": "libero_10-5",
@@ -27104,7 +27104,7 @@
         {
           "task": "libero_10-5",
           "direction": "S09",
-          "rate": 0.1
+          "rate": 0.8333333333333334
         },
         {
           "task": "libero_10-5",
@@ -27134,12 +27134,12 @@
         {
           "task": "libero_10-5",
           "direction": "S15",
-          "rate": 0.7333333333333333
+          "rate": 0.1
         },
         {
           "task": "libero_10-5",
           "direction": "S16",
-          "rate": 0.8
+          "rate": 0.0
         },
         {
           "task": "libero_10-5",
@@ -27149,7 +27149,7 @@
         {
           "task": "libero_10-5",
           "direction": "S18",
-          "rate": 0.9666666666666667
+          "rate": 0.8666666666666667
         },
         {
           "task": "libero_10-5",
@@ -27179,12 +27179,12 @@
         {
           "task": "libero_10-8",
           "direction": "D02",
-          "rate": 0.5
+          "rate": 0.0
         },
         {
           "task": "libero_10-8",
           "direction": "D03",
-          "rate": 0.3
+          "rate": 0.23333333333333334
         },
         {
           "task": "libero_10-8",
@@ -27199,7 +27199,7 @@
         {
           "task": "libero_10-8",
           "direction": "D07",
-          "rate": 0.8666666666666667
+          "rate": 0.0
         },
         {
           "task": "libero_10-8",
@@ -27209,27 +27209,27 @@
         {
           "task": "libero_10-8",
           "direction": "D09",
-          "rate": 0.7666666666666667
-        },
-        {
-          "task": "libero_10-8",
-          "direction": "D10",
-          "rate": 0.7
-        },
-        {
-          "task": "libero_10-8",
-          "direction": "D11",
-          "rate": 0.6
-        },
-        {
-          "task": "libero_10-8",
-          "direction": "D12",
           "rate": 0.7333333333333333
         },
         {
           "task": "libero_10-8",
+          "direction": "D10",
+          "rate": 0.6
+        },
+        {
+          "task": "libero_10-8",
+          "direction": "D11",
+          "rate": 0.5666666666666667
+        },
+        {
+          "task": "libero_10-8",
+          "direction": "D12",
+          "rate": 0.5666666666666667
+        },
+        {
+          "task": "libero_10-8",
           "direction": "D13",
-          "rate": 0.7666666666666667
+          "rate": 0.6333333333333333
         },
         {
           "task": "libero_10-8",
@@ -27244,7 +27244,7 @@
         {
           "task": "libero_10-8",
           "direction": "D16",
-          "rate": 0.7666666666666667
+          "rate": 0.6
         },
         {
           "task": "libero_10-8",
@@ -27289,12 +27289,12 @@
         {
           "task": "libero_10-8",
           "direction": "S06",
-          "rate": 0.7
+          "rate": 0.5666666666666667
         },
         {
           "task": "libero_10-8",
           "direction": "S07",
-          "rate": 0.6666666666666666
+          "rate": 0.5666666666666667
         },
         {
           "task": "libero_10-8",
@@ -27304,12 +27304,12 @@
         {
           "task": "libero_10-8",
           "direction": "S09",
-          "rate": 0.0
+          "rate": 0.3
         },
         {
           "task": "libero_10-8",
           "direction": "S10",
-          "rate": 0.4
+          "rate": 0.5333333333333333
         },
         {
           "task": "libero_10-8",
@@ -27334,12 +27334,12 @@
         {
           "task": "libero_10-8",
           "direction": "S15",
-          "rate": 0.7333333333333333
+          "rate": 0.0
         },
         {
           "task": "libero_10-8",
           "direction": "S16",
-          "rate": 0.7666666666666667
+          "rate": 0.0
         },
         {
           "task": "libero_10-8",
@@ -27349,7 +27349,7 @@
         {
           "task": "libero_10-8",
           "direction": "S18",
-          "rate": 0.8
+          "rate": 0.6333333333333333
         },
         {
           "task": "libero_10-8",
@@ -27384,7 +27384,7 @@
         {
           "task": "libero_goal-3",
           "direction": "D03",
-          "rate": 0.0
+          "rate": 0.03333333333333333
         },
         {
           "task": "libero_goal-3",
@@ -27414,17 +27414,17 @@
         {
           "task": "libero_goal-3",
           "direction": "D09",
-          "rate": 0.7
+          "rate": 0.8
         },
         {
           "task": "libero_goal-3",
           "direction": "D10",
-          "rate": 0.03333333333333333
+          "rate": 0.3
         },
         {
           "task": "libero_goal-3",
           "direction": "D11",
-          "rate": 0.26666666666666666
+          "rate": 0.36666666666666664
         },
         {
           "task": "libero_goal-3",
@@ -27434,7 +27434,7 @@
         {
           "task": "libero_goal-3",
           "direction": "D13",
-          "rate": 0.26666666666666666
+          "rate": 0.13333333333333333
         },
         {
           "task": "libero_goal-3",
@@ -27449,7 +27449,7 @@
         {
           "task": "libero_goal-3",
           "direction": "D16",
-          "rate": 0.8
+          "rate": 0.7666666666666667
         },
         {
           "task": "libero_goal-3",
@@ -27494,17 +27494,17 @@
         {
           "task": "libero_goal-3",
           "direction": "S06",
-          "rate": 0.7666666666666667
+          "rate": 0.6666666666666666
         },
         {
           "task": "libero_goal-3",
           "direction": "S07",
-          "rate": 0.6333333333333333
+          "rate": 0.16666666666666666
         },
         {
           "task": "libero_goal-3",
           "direction": "S08",
-          "rate": 0.5666666666666667
+          "rate": 0.7666666666666667
         },
         {
           "task": "libero_goal-3",
@@ -27619,17 +27619,17 @@
         {
           "task": "libero_goal-6",
           "direction": "D09",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_goal-6",
-          "direction": "D10",
           "rate": 0.9666666666666667
         },
         {
           "task": "libero_goal-6",
-          "direction": "D11",
+          "direction": "D10",
           "rate": 1.0
+        },
+        {
+          "task": "libero_goal-6",
+          "direction": "D11",
+          "rate": 0.9333333333333333
         },
         {
           "task": "libero_goal-6",
@@ -27639,7 +27639,7 @@
         {
           "task": "libero_goal-6",
           "direction": "D13",
-          "rate": 0.4
+          "rate": 0.43333333333333335
         },
         {
           "task": "libero_goal-6",
@@ -27654,7 +27654,7 @@
         {
           "task": "libero_goal-6",
           "direction": "D16",
-          "rate": 0.7666666666666667
+          "rate": 0.43333333333333335
         },
         {
           "task": "libero_goal-6",
@@ -27704,7 +27704,7 @@
         {
           "task": "libero_goal-6",
           "direction": "S06",
-          "rate": 0.4666666666666667
+          "rate": 0.13333333333333333
         },
         {
           "task": "libero_goal-6",
@@ -27834,12 +27834,12 @@
         {
           "task": "libero_object-1",
           "direction": "D10",
-          "rate": 1.0
+          "rate": 0.9333333333333333
         },
         {
           "task": "libero_object-1",
           "direction": "D11",
-          "rate": 1.0
+          "rate": 0.9333333333333333
         },
         {
           "task": "libero_object-1",
@@ -27849,7 +27849,7 @@
         {
           "task": "libero_object-1",
           "direction": "D13",
-          "rate": 0.9333333333333333
+          "rate": 0.3
         },
         {
           "task": "libero_object-1",
@@ -27864,7 +27864,7 @@
         {
           "task": "libero_object-1",
           "direction": "D16",
-          "rate": 0.8666666666666667
+          "rate": 0.4
         },
         {
           "task": "libero_object-1",
@@ -27914,12 +27914,12 @@
         {
           "task": "libero_object-1",
           "direction": "S06",
-          "rate": 0.0
+          "rate": 0.43333333333333335
         },
         {
           "task": "libero_object-1",
           "direction": "S07",
-          "rate": 0.9333333333333333
+          "rate": 0.8
         },
         {
           "task": "libero_object-1",
@@ -27934,12 +27934,12 @@
         {
           "task": "libero_object-1",
           "direction": "S10",
-          "rate": 0.8666666666666667
+          "rate": 0.9
         },
         {
           "task": "libero_object-1",
           "direction": "S11",
-          "rate": 0.03333333333333333
+          "rate": 0.0
         },
         {
           "task": "libero_object-1",
@@ -28059,7 +28059,7 @@
         {
           "task": "libero_object-8",
           "direction": "D13",
-          "rate": 0.8333333333333334
+          "rate": 0.9333333333333333
         },
         {
           "task": "libero_object-8",
@@ -28124,12 +28124,12 @@
         {
           "task": "libero_object-8",
           "direction": "S06",
-          "rate": 0.0
+          "rate": 0.1
         },
         {
           "task": "libero_object-8",
           "direction": "S07",
-          "rate": 0.6333333333333333
+          "rate": 0.6
         },
         {
           "task": "libero_object-8",
@@ -28144,7 +28144,7 @@
         {
           "task": "libero_object-8",
           "direction": "S10",
-          "rate": 0.8666666666666667
+          "rate": 0.7333333333333333
         },
         {
           "task": "libero_object-8",
@@ -28239,12 +28239,12 @@
         {
           "task": "libero_spatial-0",
           "direction": "D07",
-          "rate": 1.0
+          "rate": 0.23333333333333334
         },
         {
           "task": "libero_spatial-0",
           "direction": "D08",
-          "rate": 0.8
+          "rate": 0.9666666666666667
         },
         {
           "task": "libero_spatial-0",
@@ -28254,22 +28254,22 @@
         {
           "task": "libero_spatial-0",
           "direction": "D10",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "D11",
-          "rate": 1.0
-        },
-        {
-          "task": "libero_spatial-0",
-          "direction": "D12",
           "rate": 0.9666666666666667
         },
         {
           "task": "libero_spatial-0",
+          "direction": "D11",
+          "rate": 0.9333333333333333
+        },
+        {
+          "task": "libero_spatial-0",
+          "direction": "D12",
+          "rate": 1.0
+        },
+        {
+          "task": "libero_spatial-0",
           "direction": "D13",
-          "rate": 0.6333333333333333
+          "rate": 0.0
         },
         {
           "task": "libero_spatial-0",
@@ -28284,7 +28284,7 @@
         {
           "task": "libero_spatial-0",
           "direction": "D16",
-          "rate": 0.9333333333333333
+          "rate": 0.16666666666666666
         },
         {
           "task": "libero_spatial-0",
@@ -28329,7 +28329,7 @@
         {
           "task": "libero_spatial-0",
           "direction": "S06",
-          "rate": 0.5666666666666667
+          "rate": 0.8333333333333334
         },
         {
           "task": "libero_spatial-0",
@@ -28339,7 +28339,7 @@
         {
           "task": "libero_spatial-0",
           "direction": "S08",
-          "rate": 1.0
+          "rate": 0.9333333333333333
         },
         {
           "task": "libero_spatial-0",
@@ -28349,7 +28349,7 @@
         {
           "task": "libero_spatial-0",
           "direction": "S10",
-          "rate": 0.4
+          "rate": 0.36666666666666664
         },
         {
           "task": "libero_spatial-0",
@@ -28374,12 +28374,12 @@
         {
           "task": "libero_spatial-0",
           "direction": "S15",
-          "rate": 0.5333333333333333
+          "rate": 0.5666666666666667
         },
         {
           "task": "libero_spatial-0",
           "direction": "S16",
-          "rate": 0.7333333333333333
+          "rate": 0.0
         },
         {
           "task": "libero_spatial-0",
@@ -28444,7 +28444,7 @@
         {
           "task": "libero_spatial-8",
           "direction": "D07",
-          "rate": 0.9666666666666667
+          "rate": 0.06666666666666667
         },
         {
           "task": "libero_spatial-8",
@@ -28469,12 +28469,12 @@
         {
           "task": "libero_spatial-8",
           "direction": "D12",
-          "rate": 1.0
+          "rate": 0.9666666666666667
         },
         {
           "task": "libero_spatial-8",
           "direction": "D13",
-          "rate": 0.6333333333333333
+          "rate": 0.03333333333333333
         },
         {
           "task": "libero_spatial-8",
@@ -28489,7 +28489,7 @@
         {
           "task": "libero_spatial-8",
           "direction": "D16",
-          "rate": 0.8
+          "rate": 0.5666666666666667
         },
         {
           "task": "libero_spatial-8",
@@ -28534,12 +28534,12 @@
         {
           "task": "libero_spatial-8",
           "direction": "S06",
-          "rate": 0.9333333333333333
+          "rate": 0.8
         },
         {
           "task": "libero_spatial-8",
           "direction": "S07",
-          "rate": 0.9666666666666667
+          "rate": 1.0
         },
         {
           "task": "libero_spatial-8",
@@ -28554,7 +28554,7 @@
         {
           "task": "libero_spatial-8",
           "direction": "S10",
-          "rate": 0.9666666666666667
+          "rate": 0.9333333333333333
         },
         {
           "task": "libero_spatial-8",
@@ -28579,12 +28579,12 @@
         {
           "task": "libero_spatial-8",
           "direction": "S15",
-          "rate": 0.9333333333333333
+          "rate": 0.1
         },
         {
           "task": "libero_spatial-8",
           "direction": "S16",
-          "rate": 0.8666666666666667
+          "rate": 0.0
         },
         {
           "task": "libero_spatial-8",
@@ -28622,28 +28622,28 @@
       "reportedScores": {
         "base": 0.921,
         "static": {
-          "average": 0.529,
-          "delta": -0.392,
+          "average": 0.4984674329501916,
           "categories": {
-            "condition": 0.398,
-            "environment": 0.595,
-            "observation": 0.581,
+            "condition": 0.4032258064516129,
+            "environment": 0.5952380952380952,
+            "observation": 0.35833333333333334,
             "execution": 0.0,
-            "robot": 0.796,
-            "language": 0.917
-          }
+            "robot": 0.7791666666666667,
+            "language": 0.9166666666666666
+          },
+          "delta": -0.42253256704980846
         },
         "dynamic": {
-          "average": 0.61,
-          "delta": -0.311,
+          "average": 0.5560416666666667,
           "categories": {
-            "condition": 0.309,
-            "environment": 0.717,
-            "observation": 0.789,
-            "execution": 0.815,
-            "robot": 0.562,
-            "language": 0.908
-          }
+            "condition": 0.2972222222222222,
+            "environment": 0.5791666666666667,
+            "observation": 0.7114583333333333,
+            "execution": 0.7194444444444444,
+            "robot": 0.5625,
+            "language": 0.9083333333333333
+          },
+          "delta": -0.3649583333333334
         }
       }
     },
@@ -28653,26 +28653,26 @@
       "type": "Mainstream VLA",
       "scores": {
         "base": 0.8041666666666666,
-        "overall": 0.5446107784431138,
+        "overall": 0.5097804391217565,
         "static": {
-          "average": 0.5316091954022989,
+          "average": 0.5072796934865901,
           "categories": {
-            "condition": 0.4381720430107527,
-            "environment": 0.7148809523809524,
-            "observation": 0.3986111111111111,
+            "condition": 0.4376344086021505,
+            "environment": 0.7035714285714285,
+            "observation": 0.2972222222222222,
             "execution": 0.0,
-            "robot": 0.5770833333333333,
+            "robot": 0.50625,
             "language": 0.8125
           },
           "cells": 87
         },
         "dynamic": {
-          "average": 0.5587500000000001,
+          "average": 0.5125,
           "categories": {
-            "condition": 0.45555555555555555,
-            "environment": 0.45416666666666666,
-            "observation": 0.609375,
-            "execution": 0.7000000000000001,
+            "condition": 0.45625,
+            "environment": 0.37083333333333335,
+            "observation": 0.4875,
+            "execution": 0.6361111111111112,
             "robot": 0.5833333333333334,
             "language": 0.7916666666666666
           },
@@ -28699,7 +28699,7 @@
         {
           "suite": "libero_10",
           "direction": "D03",
-          "rate": 0.0
+          "rate": 0.016666666666666666
         },
         {
           "suite": "libero_10",
@@ -28719,7 +28719,7 @@
         {
           "suite": "libero_10",
           "direction": "D07",
-          "rate": 0.16666666666666666
+          "rate": 0.0
         },
         {
           "suite": "libero_10",
@@ -28729,17 +28729,17 @@
         {
           "suite": "libero_10",
           "direction": "D09",
-          "rate": 0.26666666666666666
-        },
-        {
-          "suite": "libero_10",
-          "direction": "D10",
           "rate": 0.3
         },
         {
           "suite": "libero_10",
+          "direction": "D10",
+          "rate": 0.16666666666666666
+        },
+        {
+          "suite": "libero_10",
           "direction": "D11",
-          "rate": 0.23333333333333334
+          "rate": 0.08333333333333333
         },
         {
           "suite": "libero_10",
@@ -28749,7 +28749,7 @@
         {
           "suite": "libero_10",
           "direction": "D13",
-          "rate": 0.3
+          "rate": 0.15
         },
         {
           "suite": "libero_10",
@@ -28764,7 +28764,7 @@
         {
           "suite": "libero_10",
           "direction": "D16",
-          "rate": 0.2833333333333333
+          "rate": 0.1
         },
         {
           "suite": "libero_10",
@@ -28814,12 +28814,12 @@
         {
           "suite": "libero_10",
           "direction": "S06",
-          "rate": 0.03333333333333333
+          "rate": 0.0
         },
         {
           "suite": "libero_10",
           "direction": "S07",
-          "rate": 0.23333333333333334
+          "rate": 0.3333333333333333
         },
         {
           "suite": "libero_10",
@@ -28829,12 +28829,12 @@
         {
           "suite": "libero_10",
           "direction": "S09",
-          "rate": 0.18333333333333332
+          "rate": 0.2
         },
         {
           "suite": "libero_10",
           "direction": "S10",
-          "rate": 0.36666666666666664
+          "rate": 0.3333333333333333
         },
         {
           "suite": "libero_10",
@@ -28864,7 +28864,7 @@
         {
           "suite": "libero_10",
           "direction": "S16",
-          "rate": 0.2
+          "rate": 0.0
         },
         {
           "suite": "libero_10",
@@ -28874,7 +28874,7 @@
         {
           "suite": "libero_10",
           "direction": "S18",
-          "rate": 0.016666666666666666
+          "rate": 0.0
         },
         {
           "suite": "libero_10",
@@ -28939,17 +28939,17 @@
         {
           "suite": "libero_goal",
           "direction": "D09",
-          "rate": 0.95
+          "rate": 0.9166666666666666
         },
         {
           "suite": "libero_goal",
           "direction": "D10",
-          "rate": 0.48333333333333334
+          "rate": 0.4666666666666667
         },
         {
           "suite": "libero_goal",
           "direction": "D11",
-          "rate": 0.45
+          "rate": 0.5166666666666667
         },
         {
           "suite": "libero_goal",
@@ -28959,7 +28959,7 @@
         {
           "suite": "libero_goal",
           "direction": "D13",
-          "rate": 0.6166666666666667
+          "rate": 0.43333333333333335
         },
         {
           "suite": "libero_goal",
@@ -28974,7 +28974,7 @@
         {
           "suite": "libero_goal",
           "direction": "D16",
-          "rate": 0.9166666666666666
+          "rate": 0.8333333333333334
         },
         {
           "suite": "libero_goal",
@@ -29019,17 +29019,17 @@
         {
           "suite": "libero_goal",
           "direction": "S06",
-          "rate": 0.7166666666666667
+          "rate": 0.43333333333333335
         },
         {
           "suite": "libero_goal",
           "direction": "S07",
-          "rate": 0.8833333333333333
+          "rate": 0.6833333333333333
         },
         {
           "suite": "libero_goal",
           "direction": "S08",
-          "rate": 0.7166666666666667
+          "rate": 0.7833333333333333
         },
         {
           "suite": "libero_goal",
@@ -29079,7 +29079,7 @@
         {
           "suite": "libero_goal",
           "direction": "S18",
-          "rate": 0.5
+          "rate": 0.4166666666666667
         },
         {
           "suite": "libero_goal",
@@ -29154,12 +29154,12 @@
         {
           "suite": "libero_object",
           "direction": "D10",
-          "rate": 0.8333333333333334
+          "rate": 0.7166666666666667
         },
         {
           "suite": "libero_object",
           "direction": "D11",
-          "rate": 0.8333333333333334
+          "rate": 0.75
         },
         {
           "suite": "libero_object",
@@ -29169,7 +29169,7 @@
         {
           "suite": "libero_object",
           "direction": "D13",
-          "rate": 0.8
+          "rate": 0.05
         },
         {
           "suite": "libero_object",
@@ -29184,7 +29184,7 @@
         {
           "suite": "libero_object",
           "direction": "D16",
-          "rate": 0.9666666666666667
+          "rate": 0.55
         },
         {
           "suite": "libero_object",
@@ -29234,12 +29234,12 @@
         {
           "suite": "libero_object",
           "direction": "S06",
-          "rate": 0.0
+          "rate": 0.06666666666666667
         },
         {
           "suite": "libero_object",
           "direction": "S07",
-          "rate": 0.8333333333333334
+          "rate": 0.8
         },
         {
           "suite": "libero_object",
@@ -29254,12 +29254,12 @@
         {
           "suite": "libero_object",
           "direction": "S10",
-          "rate": 0.95
+          "rate": 0.9333333333333333
         },
         {
           "suite": "libero_object",
           "direction": "S11",
-          "rate": 0.8333333333333334
+          "rate": 0.7666666666666667
         },
         {
           "suite": "libero_object",
@@ -29294,7 +29294,7 @@
         {
           "suite": "libero_object",
           "direction": "S18",
-          "rate": 0.95
+          "rate": 0.7833333333333333
         },
         {
           "suite": "libero_object",
@@ -29349,12 +29349,12 @@
         {
           "suite": "libero_spatial",
           "direction": "D07",
-          "rate": 0.7833333333333333
+          "rate": 0.06666666666666667
         },
         {
           "suite": "libero_spatial",
           "direction": "D08",
-          "rate": 0.5333333333333333
+          "rate": 0.4166666666666667
         },
         {
           "suite": "libero_spatial",
@@ -29364,22 +29364,22 @@
         {
           "suite": "libero_spatial",
           "direction": "D10",
-          "rate": 0.9333333333333333
+          "rate": 0.85
         },
         {
           "suite": "libero_spatial",
           "direction": "D11",
-          "rate": 0.95
+          "rate": 0.9333333333333333
         },
         {
           "suite": "libero_spatial",
           "direction": "D12",
-          "rate": 0.7
+          "rate": 0.7666666666666667
         },
         {
           "suite": "libero_spatial",
           "direction": "D13",
-          "rate": 0.6166666666666667
+          "rate": 0.21666666666666667
         },
         {
           "suite": "libero_spatial",
@@ -29394,7 +29394,7 @@
         {
           "suite": "libero_spatial",
           "direction": "D16",
-          "rate": 0.9666666666666667
+          "rate": 0.8833333333333333
         },
         {
           "suite": "libero_spatial",
@@ -29439,17 +29439,17 @@
         {
           "suite": "libero_spatial",
           "direction": "S06",
-          "rate": 0.8333333333333334
+          "rate": 0.8666666666666667
         },
         {
           "suite": "libero_spatial",
           "direction": "S07",
-          "rate": 0.9833333333333333
+          "rate": 0.9666666666666667
         },
         {
           "suite": "libero_spatial",
           "direction": "S08",
-          "rate": 0.9333333333333333
+          "rate": 0.9833333333333333
         },
         {
           "suite": "libero_spatial",
@@ -29459,7 +29459,7 @@
         {
           "suite": "libero_spatial",
           "direction": "S10",
-          "rate": 0.95
+          "rate": 0.9666666666666667
         },
         {
           "suite": "libero_spatial",
@@ -29484,12 +29484,12 @@
         {
           "suite": "libero_spatial",
           "direction": "S15",
-          "rate": 0.15
+          "rate": 0.0
         },
         {
           "suite": "libero_spatial",
           "direction": "S16",
-          "rate": 0.9666666666666667
+          "rate": 0.1
         },
         {
           "suite": "libero_spatial",
@@ -29499,7 +29499,7 @@
         {
           "suite": "libero_spatial",
           "direction": "S18",
-          "rate": 0.7833333333333333
+          "rate": 0.48333333333333334
         },
         {
           "suite": "libero_spatial",
@@ -29536,7 +29536,7 @@
         {
           "task": "libero_10-5",
           "direction": "D03",
-          "rate": 0.0
+          "rate": 0.03333333333333333
         },
         {
           "task": "libero_10-5",
@@ -29556,7 +29556,7 @@
         {
           "task": "libero_10-5",
           "direction": "D07",
-          "rate": 0.3333333333333333
+          "rate": 0.0
         },
         {
           "task": "libero_10-5",
@@ -29566,17 +29566,17 @@
         {
           "task": "libero_10-5",
           "direction": "D09",
-          "rate": 0.5333333333333333
-        },
-        {
-          "task": "libero_10-5",
-          "direction": "D10",
           "rate": 0.6
         },
         {
           "task": "libero_10-5",
+          "direction": "D10",
+          "rate": 0.3333333333333333
+        },
+        {
+          "task": "libero_10-5",
           "direction": "D11",
-          "rate": 0.4666666666666667
+          "rate": 0.16666666666666666
         },
         {
           "task": "libero_10-5",
@@ -29586,7 +29586,7 @@
         {
           "task": "libero_10-5",
           "direction": "D13",
-          "rate": 0.6
+          "rate": 0.3
         },
         {
           "task": "libero_10-5",
@@ -29601,7 +29601,7 @@
         {
           "task": "libero_10-5",
           "direction": "D16",
-          "rate": 0.5666666666666667
+          "rate": 0.2
         },
         {
           "task": "libero_10-5",
@@ -29656,7 +29656,7 @@
         {
           "task": "libero_10-5",
           "direction": "S07",
-          "rate": 0.43333333333333335
+          "rate": 0.6666666666666666
         },
         {
           "task": "libero_10-5",
@@ -29666,12 +29666,12 @@
         {
           "task": "libero_10-5",
           "direction": "S09",
-          "rate": 0.36666666666666664
+          "rate": 0.4
         },
         {
           "task": "libero_10-5",
           "direction": "S10",
-          "rate": 0.7333333333333333
+          "rate": 0.6666666666666666
         },
         {
           "task": "libero_10-5",
@@ -29701,7 +29701,7 @@
         {
           "task": "libero_10-5",
           "direction": "S16",
-          "rate": 0.4
+          "rate": 0.0
         },
         {
           "task": "libero_10-5",
@@ -29711,7 +29711,7 @@
         {
           "task": "libero_10-5",
           "direction": "S18",
-          "rate": 0.03333333333333333
+          "rate": 0.0
         },
         {
           "task": "libero_10-5",
@@ -29851,12 +29851,12 @@
         {
           "task": "libero_10-8",
           "direction": "S06",
-          "rate": 0.06666666666666667
+          "rate": 0.0
         },
         {
           "task": "libero_10-8",
           "direction": "S07",
-          "rate": 0.03333333333333333
+          "rate": 0.0
         },
         {
           "task": "libero_10-8",
@@ -29946,7 +29946,7 @@
         {
           "task": "libero_goal-3",
           "direction": "D03",
-          "rate": 0.03333333333333333
+          "rate": 0.0
         },
         {
           "task": "libero_goal-3",
@@ -29976,17 +29976,17 @@
         {
           "task": "libero_goal-3",
           "direction": "D09",
-          "rate": 0.9
+          "rate": 0.8666666666666667
         },
         {
           "task": "libero_goal-3",
           "direction": "D10",
-          "rate": 0.16666666666666666
+          "rate": 0.3
         },
         {
           "task": "libero_goal-3",
           "direction": "D11",
-          "rate": 0.3
+          "rate": 0.16666666666666666
         },
         {
           "task": "libero_goal-3",
@@ -29996,7 +29996,7 @@
         {
           "task": "libero_goal-3",
           "direction": "D13",
-          "rate": 0.26666666666666666
+          "rate": 0.13333333333333333
         },
         {
           "task": "libero_goal-3",
@@ -30011,7 +30011,7 @@
         {
           "task": "libero_goal-3",
           "direction": "D16",
-          "rate": 0.8666666666666667
+          "rate": 0.8
         },
         {
           "task": "libero_goal-3",
@@ -30056,17 +30056,17 @@
         {
           "task": "libero_goal-3",
           "direction": "S06",
-          "rate": 0.5666666666666667
+          "rate": 0.7666666666666667
         },
         {
           "task": "libero_goal-3",
           "direction": "S07",
-          "rate": 0.8
+          "rate": 0.5
         },
         {
           "task": "libero_goal-3",
           "direction": "S08",
-          "rate": 0.43333333333333335
+          "rate": 0.5666666666666667
         },
         {
           "task": "libero_goal-3",
@@ -30151,7 +30151,7 @@
         {
           "task": "libero_goal-6",
           "direction": "D03",
-          "rate": 0.9666666666666667
+          "rate": 1.0
         },
         {
           "task": "libero_goal-6",
@@ -30181,17 +30181,17 @@
         {
           "task": "libero_goal-6",
           "direction": "D09",
-          "rate": 1.0
+          "rate": 0.9666666666666667
         },
         {
           "task": "libero_goal-6",
           "direction": "D10",
-          "rate": 0.8
+          "rate": 0.6333333333333333
         },
         {
           "task": "libero_goal-6",
           "direction": "D11",
-          "rate": 0.6
+          "rate": 0.8666666666666667
         },
         {
           "task": "libero_goal-6",
@@ -30201,7 +30201,7 @@
         {
           "task": "libero_goal-6",
           "direction": "D13",
-          "rate": 0.9666666666666667
+          "rate": 0.7333333333333333
         },
         {
           "task": "libero_goal-6",
@@ -30216,7 +30216,7 @@
         {
           "task": "libero_goal-6",
           "direction": "D16",
-          "rate": 0.9666666666666667
+          "rate": 0.8666666666666667
         },
         {
           "task": "libero_goal-6",
@@ -30266,12 +30266,12 @@
         {
           "task": "libero_goal-6",
           "direction": "S06",
-          "rate": 0.8666666666666667
+          "rate": 0.1
         },
         {
           "task": "libero_goal-6",
           "direction": "S07",
-          "rate": 0.9666666666666667
+          "rate": 0.8666666666666667
         },
         {
           "task": "libero_goal-6",
@@ -30326,7 +30326,7 @@
         {
           "task": "libero_goal-6",
           "direction": "S18",
-          "rate": 1.0
+          "rate": 0.8333333333333334
         },
         {
           "task": "libero_goal-6",
@@ -30396,12 +30396,12 @@
         {
           "task": "libero_object-1",
           "direction": "D10",
-          "rate": 0.6666666666666666
+          "rate": 0.43333333333333335
         },
         {
           "task": "libero_object-1",
           "direction": "D11",
-          "rate": 0.6666666666666666
+          "rate": 0.5333333333333333
         },
         {
           "task": "libero_object-1",
@@ -30411,7 +30411,7 @@
         {
           "task": "libero_object-1",
           "direction": "D13",
-          "rate": 0.7
+          "rate": 0.03333333333333333
         },
         {
           "task": "libero_object-1",
@@ -30426,7 +30426,7 @@
         {
           "task": "libero_object-1",
           "direction": "D16",
-          "rate": 0.9666666666666667
+          "rate": 0.4
         },
         {
           "task": "libero_object-1",
@@ -30476,12 +30476,12 @@
         {
           "task": "libero_object-1",
           "direction": "S06",
-          "rate": 0.0
+          "rate": 0.06666666666666667
         },
         {
           "task": "libero_object-1",
           "direction": "S07",
-          "rate": 1.0
+          "rate": 0.9
         },
         {
           "task": "libero_object-1",
@@ -30501,7 +30501,7 @@
         {
           "task": "libero_object-1",
           "direction": "S11",
-          "rate": 0.9666666666666667
+          "rate": 0.9
         },
         {
           "task": "libero_object-1",
@@ -30536,7 +30536,7 @@
         {
           "task": "libero_object-1",
           "direction": "S18",
-          "rate": 0.9333333333333333
+          "rate": 0.8
         },
         {
           "task": "libero_object-1",
@@ -30611,7 +30611,7 @@
         {
           "task": "libero_object-8",
           "direction": "D11",
-          "rate": 1.0
+          "rate": 0.9666666666666667
         },
         {
           "task": "libero_object-8",
@@ -30621,7 +30621,7 @@
         {
           "task": "libero_object-8",
           "direction": "D13",
-          "rate": 0.9
+          "rate": 0.06666666666666667
         },
         {
           "task": "libero_object-8",
@@ -30636,7 +30636,7 @@
         {
           "task": "libero_object-8",
           "direction": "D16",
-          "rate": 0.9666666666666667
+          "rate": 0.7
         },
         {
           "task": "libero_object-8",
@@ -30686,12 +30686,12 @@
         {
           "task": "libero_object-8",
           "direction": "S06",
-          "rate": 0.0
+          "rate": 0.06666666666666667
         },
         {
           "task": "libero_object-8",
           "direction": "S07",
-          "rate": 0.6666666666666666
+          "rate": 0.7
         },
         {
           "task": "libero_object-8",
@@ -30706,12 +30706,12 @@
         {
           "task": "libero_object-8",
           "direction": "S10",
-          "rate": 0.9
+          "rate": 0.8666666666666667
         },
         {
           "task": "libero_object-8",
           "direction": "S11",
-          "rate": 0.7
+          "rate": 0.6333333333333333
         },
         {
           "task": "libero_object-8",
@@ -30746,7 +30746,7 @@
         {
           "task": "libero_object-8",
           "direction": "S18",
-          "rate": 0.9666666666666667
+          "rate": 0.7666666666666667
         },
         {
           "task": "libero_object-8",
@@ -30781,7 +30781,7 @@
         {
           "task": "libero_spatial-0",
           "direction": "D03",
-          "rate": 0.06666666666666667
+          "rate": 0.16666666666666666
         },
         {
           "task": "libero_spatial-0",
@@ -30801,12 +30801,12 @@
         {
           "task": "libero_spatial-0",
           "direction": "D07",
-          "rate": 0.6333333333333333
+          "rate": 0.0
         },
         {
           "task": "libero_spatial-0",
           "direction": "D08",
-          "rate": 0.9333333333333333
+          "rate": 0.6666666666666666
         },
         {
           "task": "libero_spatial-0",
@@ -30816,22 +30816,22 @@
         {
           "task": "libero_spatial-0",
           "direction": "D10",
-          "rate": 0.9333333333333333
+          "rate": 0.9
         },
         {
           "task": "libero_spatial-0",
           "direction": "D11",
-          "rate": 1.0
+          "rate": 0.9666666666666667
         },
         {
           "task": "libero_spatial-0",
           "direction": "D12",
-          "rate": 0.8333333333333334
+          "rate": 0.9333333333333333
         },
         {
           "task": "libero_spatial-0",
           "direction": "D13",
-          "rate": 0.8333333333333334
+          "rate": 0.43333333333333335
         },
         {
           "task": "libero_spatial-0",
@@ -30846,7 +30846,7 @@
         {
           "task": "libero_spatial-0",
           "direction": "D16",
-          "rate": 0.9666666666666667
+          "rate": 0.8333333333333334
         },
         {
           "task": "libero_spatial-0",
@@ -30891,7 +30891,7 @@
         {
           "task": "libero_spatial-0",
           "direction": "S06",
-          "rate": 0.6666666666666666
+          "rate": 0.8666666666666667
         },
         {
           "task": "libero_spatial-0",
@@ -30901,7 +30901,7 @@
         {
           "task": "libero_spatial-0",
           "direction": "S08",
-          "rate": 0.8666666666666667
+          "rate": 0.9666666666666667
         },
         {
           "task": "libero_spatial-0",
@@ -30911,7 +30911,7 @@
         {
           "task": "libero_spatial-0",
           "direction": "S10",
-          "rate": 0.9333333333333333
+          "rate": 0.9666666666666667
         },
         {
           "task": "libero_spatial-0",
@@ -30941,7 +30941,7 @@
         {
           "task": "libero_spatial-0",
           "direction": "S16",
-          "rate": 1.0
+          "rate": 0.16666666666666666
         },
         {
           "task": "libero_spatial-0",
@@ -30951,7 +30951,7 @@
         {
           "task": "libero_spatial-0",
           "direction": "S18",
-          "rate": 0.9
+          "rate": 0.8333333333333334
         },
         {
           "task": "libero_spatial-0",
@@ -30986,7 +30986,7 @@
         {
           "task": "libero_spatial-8",
           "direction": "D03",
-          "rate": 0.4
+          "rate": 0.3
         },
         {
           "task": "libero_spatial-8",
@@ -31006,12 +31006,12 @@
         {
           "task": "libero_spatial-8",
           "direction": "D07",
-          "rate": 0.9333333333333333
+          "rate": 0.13333333333333333
         },
         {
           "task": "libero_spatial-8",
           "direction": "D08",
-          "rate": 0.13333333333333333
+          "rate": 0.16666666666666666
         },
         {
           "task": "libero_spatial-8",
@@ -31021,7 +31021,7 @@
         {
           "task": "libero_spatial-8",
           "direction": "D10",
-          "rate": 0.9333333333333333
+          "rate": 0.8
         },
         {
           "task": "libero_spatial-8",
@@ -31031,12 +31031,12 @@
         {
           "task": "libero_spatial-8",
           "direction": "D12",
-          "rate": 0.5666666666666667
+          "rate": 0.6
         },
         {
           "task": "libero_spatial-8",
           "direction": "D13",
-          "rate": 0.4
+          "rate": 0.0
         },
         {
           "task": "libero_spatial-8",
@@ -31051,7 +31051,7 @@
         {
           "task": "libero_spatial-8",
           "direction": "D16",
-          "rate": 0.9666666666666667
+          "rate": 0.9333333333333333
         },
         {
           "task": "libero_spatial-8",
@@ -31096,12 +31096,12 @@
         {
           "task": "libero_spatial-8",
           "direction": "S06",
-          "rate": 1.0
+          "rate": 0.8666666666666667
         },
         {
           "task": "libero_spatial-8",
           "direction": "S07",
-          "rate": 0.9666666666666667
+          "rate": 0.9333333333333333
         },
         {
           "task": "libero_spatial-8",
@@ -31141,12 +31141,12 @@
         {
           "task": "libero_spatial-8",
           "direction": "S15",
-          "rate": 0.3
+          "rate": 0.0
         },
         {
           "task": "libero_spatial-8",
           "direction": "S16",
-          "rate": 0.9333333333333333
+          "rate": 0.03333333333333333
         },
         {
           "task": "libero_spatial-8",
@@ -31156,7 +31156,7 @@
         {
           "task": "libero_spatial-8",
           "direction": "S18",
-          "rate": 0.6666666666666666
+          "rate": 0.13333333333333333
         },
         {
           "task": "libero_spatial-8",
@@ -31184,28 +31184,28 @@
       "reportedScores": {
         "base": 0.804,
         "static": {
-          "average": 0.532,
-          "delta": -0.273,
+          "average": 0.5072796934865901,
           "categories": {
-            "condition": 0.438,
-            "environment": 0.715,
-            "observation": 0.399,
+            "condition": 0.4376344086021505,
+            "environment": 0.7035714285714285,
+            "observation": 0.2972222222222222,
             "execution": 0.0,
-            "robot": 0.577,
-            "language": 0.812
-          }
+            "robot": 0.50625,
+            "language": 0.8125
+          },
+          "delta": -0.29672030651340997
         },
         "dynamic": {
-          "average": 0.559,
-          "delta": -0.245,
+          "average": 0.5125,
           "categories": {
-            "condition": 0.456,
-            "environment": 0.454,
-            "observation": 0.609,
-            "execution": 0.7,
-            "robot": 0.583,
-            "language": 0.792
-          }
+            "condition": 0.45625,
+            "environment": 0.37083333333333335,
+            "observation": 0.4875,
+            "execution": 0.6361111111111112,
+            "robot": 0.5833333333333334,
+            "language": 0.7916666666666666
+          },
+          "delta": -0.2915000000000001
         }
       }
     },
