@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {rolloutMediaPaths,hfMediaRoot,cloudroboMediaRoot,pi0MediaRoot,light3MediaRoot,paravlaMediaRoot,noeMediaRoot,retestMediaRoot,oftPlusMediaRoot,completedMediaRoot,openvlaMediaRoot} from '../assets/rollout-media.js';
+import {rolloutMediaPaths,hfMediaRoot,cloudroboMediaRoot,pi0MediaRoot,light3MediaRoot,paravlaMediaRoot,noeMediaRoot,retestMediaRoot,oftPlusMediaRoot,completedMediaRoot,openvlaMediaRoot,noraMediaRoot} from '../assets/rollout-media.js';
 import {trainingMediaPaths} from '../assets/training-media.js';
 import {baseScore, summaryScore, deltaScore} from '../assets/scores.js';
 const read = name => JSON.parse(fs.readFileSync(new URL('../data/'+name+'.json',import.meta.url),'utf8'));
@@ -10,7 +10,7 @@ const {categories,perturbations}=read('catalogue');
 const {models}=read('results');
 const evaluationUpdates=JSON.parse(fs.readFileSync(new URL('./evaluation-updates.json',import.meta.url),'utf8'));
 const {tasks}=read('tasks');
-const retestedTask=(model,task,direction)=>[retestMediaRoot,oftPlusMediaRoot,completedMediaRoot,openvlaMediaRoot].some(root=>rolloutMediaPaths(model,task,direction)?.src.startsWith(root));
+const retestedTask=(model,task,direction)=>[retestMediaRoot,oftPlusMediaRoot,completedMediaRoot,openvlaMediaRoot,noraMediaRoot].some(root=>rolloutMediaPaths(model,task,direction)?.src.startsWith(root));
 const retestedCell=(model,suite,direction)=>{
   const suiteTasks=tasks.filter(task=>task.suite===suite);
   return suiteTasks.length>0&&suiteTasks.every(task=>retestedTask(model,task.id,direction));
@@ -85,7 +85,7 @@ assert.deepEqual(Object.keys(trainingMedia).sort(),['base','perturbations']);
 assert.deepEqual(Object.keys(trainingMedia.base).sort(),training.tasks.map(t=>t.id).sort());
 assert.deepEqual(Object.keys(trainingMedia.perturbations).sort(),perturbations.map(p=>p.id).sort());
 const verifyHfMedia=file=>{
-  const root=[hfMediaRoot,cloudroboMediaRoot,pi0MediaRoot,light3MediaRoot,paravlaMediaRoot,noeMediaRoot,retestMediaRoot,oftPlusMediaRoot,completedMediaRoot,openvlaMediaRoot].find(root=>file.startsWith(root));
+  const root=[hfMediaRoot,cloudroboMediaRoot,pi0MediaRoot,light3MediaRoot,paravlaMediaRoot,noeMediaRoot,retestMediaRoot,oftPlusMediaRoot,completedMediaRoot,openvlaMediaRoot,noraMediaRoot].find(root=>file.startsWith(root));
   assert(root,'Media must use a pinned public Hugging Face revision');
   const relative=file.slice(root.length);
   assert(/^assets\/[a-zA-Z0-9_./-]+\.(mp4|webp)$/.test(relative)&&!relative.split('/').includes('..'),'Invalid media path');
