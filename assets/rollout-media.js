@@ -15,8 +15,10 @@ export const oftPlusMediaRoot='https://huggingface.co/datasets/racingemperor/LIB
 export const completedMediaRoot='https://huggingface.co/datasets/racingemperor/LIBERO-Pro-Videos/resolve/5906a7193f1d6a760cda236da154079b9909e676/';
 export const openvlaMediaRoot='https://huggingface.co/datasets/racingemperor/LIBERO-Pro-Videos/resolve/5e2b4fceab6a257d21c32e4df8f2b3b9ba7ac433/';
 export const noraMediaRoot='https://huggingface.co/datasets/racingemperor/LIBERO-Pro-Videos/resolve/695d1a3aef004623028e86c0a1a3b43d123fc761/';
+export const worldvlaMediaRoot='https://huggingface.co/datasets/racingemperor/LIBERO-Pro-Videos/resolve/ca28caa6ef1af6c8474d7480e8920693ce627b1d/';
+export const riptVlaMediaRoot='https://huggingface.co/datasets/racingemperor/LIBERO-Pro-Videos/resolve/ca28caa6ef1af6c8474d7480e8920693ce627b1d/';
 const completedRetestModels=["openvla-oft-w","fastwam","univla","molmoact2","pi0-fast"];
-const retestModels=["anchor-align","cosmos-policy","paravla","simvla","xvla","pi0","pi0-5","openvla-oft","openvla-oft-m","openvla-oft-plus","openvla-oft-w","fastwam","univla","molmoact2","pi0-fast","openvla","nora"];
+const retestModels=["anchor-align","cosmos-policy","paravla","simvla","xvla","pi0","pi0-5","openvla-oft","openvla-oft-m","openvla-oft-plus","openvla-oft-w","fastwam","univla","molmoact2","pi0-fast","openvla","nora","worldvla","ript-vla"];
 const retestVariants={"libero_10":["D02","D03","D07","D09","D10","D11","D12","D13","D16","S06","S07","S09","S10","S15","S16","S18"],"libero_goal":["D03","D09","D10","D11","D13","D16","S06","S07","S08","S18"],"libero_object":["D03","D09","D10","D11","D13","D16","S06","S07","S10","S11","S18"],"libero_spatial":["D03","D07","D08","D09","D10","D11","D12","D13","D16","S06","S07","S08","S10","S15","S16","S18"]};
 
 export function rolloutMediaPaths(model, task, variant) {
@@ -24,7 +26,7 @@ export function rolloutMediaPaths(model, task, variant) {
      typeof task!=='string'||!/^libero_(spatial|object|goal|10)-\d+$/.test(task)||
      typeof variant!=='string'||!/^(BASE|[SD]\d{2})$/.test(variant))return null;
   if(retestModels.includes(model)&&retestVariants[task.replace(/-\d+$/,'')]?.includes(variant)){
-    const root=model==='nora'?noraMediaRoot:model==='openvla'?openvlaMediaRoot:completedRetestModels.includes(model)?completedMediaRoot:model==='openvla-oft-plus'?oftPlusMediaRoot:retestMediaRoot;
+    const root=model==='worldvla'?worldvlaMediaRoot:model==='ript-vla'?riptVlaMediaRoot:model==='nora'?noraMediaRoot:model==='openvla'?openvlaMediaRoot:completedRetestModels.includes(model)?completedMediaRoot:model==='openvla-oft-plus'?oftPlusMediaRoot:retestMediaRoot;
     const stem=`${root}assets/rollouts/models/retest-20261204/${model}/${task}/${variant}`;
     return {src:stem+'.mp4',poster:stem+'.webp'};
   }
