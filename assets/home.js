@@ -72,12 +72,12 @@ export function bindHomeNews() {
 }
 
 export function homeShowcase(catalogue) {
-  // Reuse the public, correctly oriented clips. Repeated tiles are decorative,
-  // and never represent additional tasks or demonstrations.
+  // Alternate kitchen, basket and wooden-table scenes within each column.
+  // Repeated tiles are decorative, not additional tasks or demonstrations.
   const columns = [
-    ['S01','D04','S15','D17'], ['D01','S13','D12','S22'],
-    ['S17','D07','S02','D15'], ['D18','S06','D02','S19'],
-    ['S10','D10','S18','D06'], ['D03','S16','D09','S11']
+    ['S01','S02','S04','D11'], ['D02','D01','S06','S17'],
+    ['S11','S03','S08','D13'], ['S10','S13','D18','D06'],
+    ['S07','D19','S15','D12'], ['D20','S18','D15','D03']
   ];
   const wall = columns.map((ids,index)=>`<div class="hero-wall-column" style="--column:${index}"><div class="hero-wall-track">${[0,1,2].map(()=>`<div class="hero-wall-group">${ids.map(id=>{
     const clip=homePreviewClip(id);
@@ -218,7 +218,6 @@ export function bindHomePresentation() {
 function bindHeroBackdrop(root) {
   const preference=matchMedia('(prefers-reduced-motion: reduce)');
   let reduced=preference.matches;
-  const compact=matchMedia('(max-width:760px)');
   const connection=navigator.connection;
   const controller=new AbortController();
   const options={signal:controller.signal};
@@ -227,13 +226,8 @@ function bindHeroBackdrop(root) {
   const sync=()=>{
     const moving=visible&&!document.hidden&&!reduced&&!connection?.saveData;
     root.dataset.moving=String(moving);
-    // Bound simultaneous decoders, especially on phones. Remaining tiles keep
-    // their posters while the wall moves; no extra media files are generated.
-    const playing=moving?items.filter(item=>item.visible)
-      .map(item=>({item,left:item.video.getBoundingClientRect().left}))
-      .sort((a,b)=>b.left-a.left).slice(0,compact.matches?6:12).map(entry=>entry.item):[];
     for(const item of items){
-      if(playing.includes(item)){
+      if(moving&&item.visible){
         if(item.requested)continue;
         item.requested=true;
         if(!item.video.getAttribute('src'))item.video.src=item.video.dataset.src;
@@ -248,20 +242,18 @@ function bindHeroBackdrop(root) {
   if(!('IntersectionObserver' in window))return;
   const sectionObserver=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();});
   const clipObserver=new IntersectionObserver(entries=>{
-    for(const entry of entries)items.find(item=>item.video===entry.target).visible=entry.isIntersecting&&entry.intersectionRatio>.05;
+    for(const entry of entries)items.find(item=>item.video===entry.target).visible=entry.isIntersecting;
     sync();
-  },{root,threshold:[0,.05]});
+  },{threshold:0});
   sectionObserver.observe(root);
   items.forEach(item=>clipObserver.observe(item.video));
   const onPreference=event=>{reduced=event.matches;sync();};
   document.addEventListener('visibilitychange',sync,options);
   preference.addEventListener('change',onPreference);
-  compact.addEventListener('change',sync);
   connection?.addEventListener('change',sync,options);
   return ()=>{
     controller.abort();sectionObserver.disconnect();clipObserver.disconnect();
     preference.removeEventListener('change',onPreference);
-    compact.removeEventListener('change',sync);
     root.dataset.moving='false';items.forEach(item=>item.video.pause());
   };
 }
