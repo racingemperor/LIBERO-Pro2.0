@@ -91,5 +91,9 @@
   "noe-0-preview": {
     "description": "Noe-0-Preview is a world action model (WAM) developed by Noematrix on the Wan 14B backbone.",
     "source": "https://huggingface.co/NoematrixTeam/Noe-0-Preview-RoboTwin2.0/blob/ab85ad43fa28a189445c96a11eef6147c6223838/README.md"
+  },
+  "gcwm-tcam": {
+    "description": "GCWM-TCAM is a vision-language-action model from TermiTech X-Lab, built on OpenPI’s π0.5 implementation and evaluated with relative control on LIBERO-Pro2.0.",
+    "source": "https://huggingface.co/TermiTech/GCWM-TCAM/blob/49907bc5177990ebbe19d4201eaa020b0818cada/gcwm_tcam_infer.py"
   }
 }

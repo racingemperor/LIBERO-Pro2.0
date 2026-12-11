@@ -1,6 +1,14 @@
 {
   "entries": [
     {
+      "date": "2026-12-11",
+      "text": "GCWM-TCAM from TermiTech X-Lab joins the leaderboard with 71.38% overall success across all 42 perturbation types and 339 task–case videos.",
+      "link": {
+        "label": "Explore GCWM-TCAM",
+        "url": "https://racingemperor.github.io/LIBERO-Pro2.0/model.html?id=gcwm-tcam"
+      }
+    },
+    {
       "date": "2026-12-04",
       "text": "We refined selected tasks to improve scene and interaction robustness. Success rates for some models have changed."
     },
