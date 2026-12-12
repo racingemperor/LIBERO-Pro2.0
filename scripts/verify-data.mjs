@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {rolloutMediaPaths,hfMediaRoot,cloudroboMediaRoot,pi0MediaRoot,light3MediaRoot,paravlaMediaRoot,noeMediaRoot,retestMediaRoot,oftPlusMediaRoot,completedMediaRoot,openvlaMediaRoot,noraMediaRoot,worldvlaMediaRoot,riptVlaMediaRoot,gcwmMediaRoot} from '../assets/rollout-media.js';
+import {rolloutMediaPaths,hfMediaRoot,cloudroboMediaRoot,pi0MediaRoot,light3MediaRoot,paravlaMediaRoot,noeMediaRoot,retestMediaRoot,oftPlusMediaRoot,completedMediaRoot,openvlaMediaRoot,noraMediaRoot,worldvlaMediaRoot,riptVlaMediaRoot,gcwmMediaRoot,cloudroboRetestMediaRoot} from '../assets/rollout-media.js';
 import {trainingMediaPaths} from '../assets/training-media.js';
 import {baseScore, summaryScore, deltaScore} from '../assets/scores.js';
 const read = name => JSON.parse(fs.readFileSync(new URL('../data/'+name+'.json',import.meta.url),'utf8'));
@@ -10,7 +10,7 @@ const {categories,perturbations}=read('catalogue');
 const {models}=read('results');
 const evaluationUpdates=JSON.parse(fs.readFileSync(new URL('./evaluation-updates.json',import.meta.url),'utf8'));
 const {tasks}=read('tasks');
-const retestedTask=(model,task,direction)=>[retestMediaRoot,oftPlusMediaRoot,completedMediaRoot,openvlaMediaRoot,noraMediaRoot,worldvlaMediaRoot,riptVlaMediaRoot].some(root=>rolloutMediaPaths(model,task,direction)?.src.startsWith(root));
+const retestedTask=(model,task,direction)=>[retestMediaRoot,oftPlusMediaRoot,completedMediaRoot,openvlaMediaRoot,noraMediaRoot,worldvlaMediaRoot,riptVlaMediaRoot,cloudroboRetestMediaRoot].some(root=>rolloutMediaPaths(model,task,direction)?.src.startsWith(root));
 const retestedCell=(model,suite,direction)=>{
   const suiteTasks=tasks.filter(task=>task.suite===suite);
   return suiteTasks.length>0&&suiteTasks.every(task=>retestedTask(model,task.id,direction));
@@ -85,7 +85,7 @@ assert.deepEqual(Object.keys(trainingMedia).sort(),['base','perturbations']);
 assert.deepEqual(Object.keys(trainingMedia.base).sort(),training.tasks.map(t=>t.id).sort());
 assert.deepEqual(Object.keys(trainingMedia.perturbations).sort(),perturbations.map(p=>p.id).sort());
 const verifyHfMedia=file=>{
-  const root=[hfMediaRoot,cloudroboMediaRoot,pi0MediaRoot,light3MediaRoot,paravlaMediaRoot,noeMediaRoot,retestMediaRoot,oftPlusMediaRoot,completedMediaRoot,openvlaMediaRoot,noraMediaRoot,worldvlaMediaRoot,riptVlaMediaRoot,gcwmMediaRoot].find(root=>file.startsWith(root));
+  const root=[hfMediaRoot,cloudroboMediaRoot,pi0MediaRoot,light3MediaRoot,paravlaMediaRoot,noeMediaRoot,retestMediaRoot,oftPlusMediaRoot,completedMediaRoot,openvlaMediaRoot,noraMediaRoot,worldvlaMediaRoot,riptVlaMediaRoot,gcwmMediaRoot,cloudroboRetestMediaRoot].find(root=>file.startsWith(root));
   assert(root,'Media must use a pinned public Hugging Face revision');
   const relative=file.slice(root.length);
   assert(/^assets\/[a-zA-Z0-9_./-]+\.(mp4|webp)$/.test(relative)&&!relative.split('/').includes('..'),'Invalid media path');
@@ -247,9 +247,9 @@ assert.equal(baseScore(models.find(m=>m.id==='nora')),models.find(m=>m.id==='nor
 const cloud=models.find(m=>m.id==='cloudrobo-wm');
 assert(cloud&&cloud.name==='CloudRobo-WM'&&cloud.type==='World Action Models');
 close(cloud.scores.base,239/240);
-close(cloud.scores.static.average,0.77816091954023);
-close(cloud.scores.dynamic.average,0.8597916666666666);
-close(cloud.scores.overall,0.8172654690618762);
+close(cloud.scores.static.average,0.7733716475095785);
+close(cloud.scores.dynamic.average,0.843125);
+close(cloud.scores.overall,0.8067864271457085);
 for(const cell of cloud.cells){
   const rates=cloud.taskRates.filter(r=>r.task.startsWith(cell.suite+'-')&&r.direction===cell.direction);
   assert(rates.length>0);close(cell.rate,avg(rates.map(r=>r.rate)));

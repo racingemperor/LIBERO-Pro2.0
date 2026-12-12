@@ -6,7 +6,7 @@ import {updateView} from './navigation.js';
 import {createSiteRouter,siteRoute,isSiteLink} from './site-router.js';
 import {createCapabilities} from './capabilities.js?v=20261211-gcwm-tcam';
 import {bindRolloutPlayers} from './rollout-players.js';
-import {rolloutMediaPaths} from './rollout-media.js?v=20261211-gcwm-tcam';
+import {rolloutMediaPaths} from './rollout-media.js?v=20261212-cloudrobo';
 import {trainingGallery,bindTrainingGallery} from './training-media.js';
 
 const app = document.querySelector('#app');
