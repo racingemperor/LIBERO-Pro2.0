@@ -443,6 +443,13 @@ a.home-model-chip:focus-visible{outline:2px solid #215e52;outline-offset:3px}
 @media(max-width:760px){.doc-content .text-link{white-space:normal}}
 .doc-content .task-index{min-width:0;font-size:11px;white-space:nowrap;line-height:1.6;padding-top:0}
 .doc-content .reading{max-width:none}
+/* Keep the lower section divider when a final list or table adds a second line. */
+.doc-content>.section>.doc-task-suite:last-child .base-task:last-child,
+.doc-content>.section>.doc-perturbation-index:last-child>a:last-child,
+.doc-content>.section>.design-facts:last-child>div:last-child,
+.doc-content>.section>.table-scroll:last-child,
+.doc-content>.section>.table-scroll:last-child tbody>tr:last-child>:is(td,th),
+.doc-content>.section:last-child{border-bottom:0}
 .doc-perturbation-index{margin-top:20px;border-top:1px solid var(--line)}
 .doc-perturbation-index>a{display:grid;grid-template-columns:35px minmax(0,1fr) 110px 14px;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;align-items:baseline}
 .doc-perturbation-index .id,.doc-perturbation-index .index-domain{font-size:12px;color:var(--muted)}
