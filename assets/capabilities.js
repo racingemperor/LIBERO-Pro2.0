@@ -12,7 +12,7 @@ const colors = {
   'gcwm-tcam':'#dc741a'
 };
 
-export function createCapabilities(models, assets, profiles, {esc, pct, modelUrl, updateView}) {
+export function createCapabilities(models, assets, profiles, {esc, pct, modelUrl, updateView, displayType}) {
   const ordered = [...models].sort((a,b)=>(b.scores.overall??-1)-(a.scores.overall??-1));
   const defaults = ordered.map(m=>m.id);
   let selected = new Set(defaults), width = 960, active = null, hideTimer;
@@ -50,9 +50,9 @@ export function createCapabilities(models, assets, profiles, {esc, pct, modelUrl
   function previewContent() {
     const m=ordered.find(m=>m.id===active);
     if(!m)return '';
-    return `<div class="capability-preview-head">${mark(m)}<div><strong>${esc(profiles[m.id]?.name||m.name)}</strong><span>${esc(m.type)}</span></div></div>
+    return `<div class="capability-preview-head">${mark(m)}<div><strong>${esc(profiles[m.id]?.name||m.name)}</strong><span>${esc(displayType(m.type))}</span></div></div>
       <p class="model-team"><span class="team-label">Team</span><span>${esc(profiles[m.id].team)}</span></p>
-      <p>${esc(profiles[m.id]?.description||m.type)}</p>
+      <p>${esc(profiles[m.id]?.description||displayType(m.type))}</p>
       <dl>${values(m).map((v,i)=>`<div><dt>${metrics[i]}</dt><dd>${pct(v)}</dd></div>`).join('')}</dl>`;
   }
 
