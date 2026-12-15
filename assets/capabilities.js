@@ -51,7 +51,7 @@ export function createCapabilities(models, assets, profiles, {esc, pct, modelUrl
     const m=ordered.find(m=>m.id===active);
     if(!m)return '';
     return `<div class="capability-preview-head">${mark(m)}<div><strong>${esc(profiles[m.id]?.name||m.name)}</strong><span>${esc(m.type)}</span></div></div>
-      <p class="model-contributor"><span class="contributor-label">Contributor</span><span>${esc(profiles[m.id].contributor)}</span></p>
+      <p class="model-team"><span class="team-label">Team</span><span>${esc(profiles[m.id].team)}</span></p>
       <p>${esc(profiles[m.id]?.description||m.type)}</p>
       <dl>${values(m).map((v,i)=>`<div><dt>${metrics[i]}</dt><dd>${pct(v)}</dd></div>`).join('')}</dl>`;
   }
@@ -64,7 +64,7 @@ export function createCapabilities(models, assets, profiles, {esc, pct, modelUrl
         <aside id="capability-preview" class="capability-preview" role="tooltip" aria-label="Model introduction" style="left:${position.left}px;top:${position.top}px" ${active?'':'hidden'}>${previewContent()}</aside>
       </div>
       <p class="sr-only" id="capability-help">Hover or focus a line to preview the model. Click or press Enter to open its results.</p>
-      <div class="capability-foot"><details class="capability-data"><summary>View source as a table</summary><div class="table-scroll"><table><caption class="sr-only">Selected models, success rates (%)</caption><thead><tr><th scope="col">Model</th><th scope="col" class="contributor-cell">Contributor</th>${metrics.map(t=>`<th scope="col">${t}</th>`).join('')}</tr></thead><tbody>${ordered.filter(m=>selected.has(m.id)).map(m=>`<tr><th scope="row"><a href="${modelUrl(m)}">${esc(m.name)}</a></th><td class="contributor-cell"><span>${esc(profiles[m.id].contributor)}</span></td>${values(m).map(v=>`<td>${pct(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details></div>
+      <div class="capability-foot"><details class="capability-data"><summary>View source as a table</summary><div class="table-scroll"><table><caption class="sr-only">Selected models, success rates (%)</caption><thead><tr><th scope="col">Model</th><th scope="col" class="team-cell">Team</th>${metrics.map(t=>`<th scope="col">${t}</th>`).join('')}</tr></thead><tbody>${ordered.filter(m=>selected.has(m.id)).map(m=>`<tr><th scope="row"><a href="${modelUrl(m)}">${esc(m.name)}</a></th><td class="team-cell"><span>${esc(profiles[m.id].team)}</span></td>${values(m).map(v=>`<td>${pct(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details></div>
       `;
   }
 
