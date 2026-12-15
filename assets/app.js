@@ -21,7 +21,8 @@ const mean = values => { const valid = values.filter(Number.isFinite); return va
 const modeLabel = mode => mode === 'overall' ? 'Overall' : mode === 'dynamic' ? 'Dynamic' : 'Static';
 const typeClass = type => type === 'World Action Models' ? 'wam' : type === 'Robustness-oriented' ? 'robust' : 'vla';
 const displayType = type => type === 'World Action Models' ? 'WAM' : type;
-const typeLabel = type => type === 'Mainstream VLA' ? 'VLA' : type === 'Robustness-oriented' ? 'Robustness' : displayType(type);
+const filterTypeLabel = type => type === 'Mainstream VLA' ? 'VLA' : displayType(type);
+const typeLabel = type => type === 'Robustness-oriented' ? 'Robustness' : filterTypeLabel(type);
 let catalogue, results, tasks, assets, news, leaderboardNews, designs, people, publication, upcomingModels, modelProfiles, trainingData, trainingMedia;
 let capabilities;
 let modelRollouts={models:{}};
@@ -169,7 +170,7 @@ function leaderboardPage() {
   return layout(`${head('Leaderboard')}
     ${homeNews(leaderboardNews.entries)}
     <section class="section" id="capabilities">${sectionHead('Model capabilities')}${capabilities.render(params)}</section>
-    <section class="section" id="rankings">${sectionHead('Model comparison')}<div class="controls">${tabs(mode,m=>url('leaderboard',{...Object.fromEntries(params),mode:m,type,sort,order:asc?'asc':'desc'},'rankings'),['overall','static','dynamic'])}<label class="control">Model type <select data-query="type" data-anchor="rankings"><option value="all">All models</option>${['Mainstream VLA','World Action Models','Robustness-oriented'].map(t=>`<option value="${t}" ${type===t?'selected':''}>${displayType(t)}</option>`).join('')}</select></label></div>${leaderboardTable(mode,entries,sort,asc)}</section>
+    <section class="section" id="rankings">${sectionHead('Model comparison')}<div class="controls">${tabs(mode,m=>url('leaderboard',{...Object.fromEntries(params),mode:m,type,sort,order:asc?'asc':'desc'},'rankings'),['overall','static','dynamic'])}<label class="control">Model type <select data-query="type" data-anchor="rankings"><option value="all">All models</option>${['Mainstream VLA','World Action Models','Robustness-oriented'].map(t=>`<option value="${t}" ${type===t?'selected':''}>${filterTypeLabel(t)}</option>`).join('')}</select></label></div>${leaderboardTable(mode,entries,sort,asc)}</section>
     ${perturbationRankings()}`,[['news','News'],['capabilities','Capabilities'],['rankings','Model comparison'],['perturbation-rankings','By perturbation']]);
 }
 
@@ -190,7 +191,7 @@ function perturbationRankings() {
   return `<section class="section" id="perturbation-rankings">
     ${sectionHead('Perturbation comparison')}
     <div class="controls">${tabs(mode,modeHref)}
-      <label class="control">Model type <select data-query="perturbationType" data-anchor="perturbation-rankings"><option value="all">All models</option>${types.map(t=>`<option value="${t}" ${type===t?'selected':''}>${displayType(t)}</option>`).join('')}</select></label>
+      <label class="control">Model type <select data-query="perturbationType" data-anchor="perturbation-rankings"><option value="all">All models</option>${types.map(t=>`<option value="${t}" ${type===t?'selected':''}>${filterTypeLabel(t)}</option>`).join('')}</select></label>
     </div>
     <div class="table-scroll" tabindex="0" role="region" aria-label="${modeLabel(mode)} perturbation leaderboard, horizontally scrollable"><table class="leaderboard-table perturbation-table">
       <caption class="sr-only">${modeLabel(mode)} success rates by perturbation. Sorted by ${selected?esc(selected.id+' '+selected.name):'Average'}, ${asc?'ascending':'descending'}. Select a column heading to rank models or a score to view task details.</caption>
