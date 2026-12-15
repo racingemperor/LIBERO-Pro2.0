@@ -283,7 +283,32 @@ body[data-page=index] #app{width:100%}
 .paper-meta dd>a:hover{text-decoration:underline;text-underline-offset:4px}
 .paper-meta dd>a:is(.paper-report-link,.paper-leaderboard-link){display:inline-flex;align-items:center;gap:8px}
 .paper-report-link img{flex:none;width:20px;height:20px}
-.paper-leaderboard-link svg{flex:none;width:20px;height:20px}
+.paper-leaderboard-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  color: var(--execution);
+  background: var(--static-bg);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 24%, transparent);
+}
+.paper-leaderboard-mark > span {
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  padding: 0 1px 1px;
+  border-bottom: 1px solid;
+}
+.paper-leaderboard-mark i {
+  width: 3px;
+  height: 7px;
+  border-radius: 1px 1px 0 0;
+  background: currentColor;
+}
+.paper-leaderboard-mark i:nth-child(2) { width: 4px; height: 10px; }
+.paper-leaderboard-mark i:last-child { height: 5px; }
 .paper-community{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px}
 .paper-community a{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--muted);font-size:16px;white-space:nowrap}
 .paper-community a:not(:last-child):after{content:'';position:absolute;right:-12px;width:1px;height:16px;background:var(--line)}
