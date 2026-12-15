@@ -123,6 +123,12 @@ body[data-page=leaderboard] .capability-data th a{display:inline-flex;align-item
 .capability-preview dl{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .capability-preview dt{color:var(--muted);font-size:11px}
 .capability-preview dd{margin:2px 0 0;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+.leaderboard-table .contributor-cell,.capability-data .contributor-cell{text-align:left}
+.contributor-cell>span{display:block;width:190px;white-space:normal;overflow-wrap:anywhere;line-height:1.5}
+.model-contributor{display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}
+.model-contributor .contributor-label{font-size:12px;font-weight:600;color:var(--muted)}
+.model-contributor a{font-size:15px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.model-contributor a:hover{color:var(--blue)}
 @media(max-width:760px){
   .model-chip{min-height:44px;font-size:12px;padding-right:10px;gap:6px}
   .capability-selection-head button{min-height:44px}

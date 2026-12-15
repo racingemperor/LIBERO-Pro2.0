@@ -134,6 +134,8 @@ for(const author of people.authors)for(const id of author.affiliations||[])asser
 for(const m of models){
   assert.deepEqual(Object.keys(m).sort(),['id','name','type','scores','cells','taskRates','updated','granularity',...(m.reportedScores?['reportedScores']:[]),...(m.baseEvaluation?['baseEvaluation']:[]),...(m.evaluation?['evaluation']:[])].sort(),'Unexpected public model fields');
   assert(profiles[m.id]?.description&&/^https:\/\//.test(profiles[m.id].source),`Missing sourced model introduction ${m.id}`);
+  assert(profiles[m.id].contributor?.trim(),`Missing model contributor ${m.id}`);
+  assert.equal(new URL(profiles[m.id].contributorSource).protocol,'https:',`Missing official contributor source ${m.id}`);
   assert(assets[m.id],`Missing model image ${m.id}`);
   assert(fs.existsSync(new URL('../assets/models/'+assets[m.id].asset,import.meta.url)));
   assert.equal(m.scores.static.cells,87);assert.equal(m.scores.dynamic.cells,80);
