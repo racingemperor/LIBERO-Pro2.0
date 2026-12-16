@@ -585,6 +585,30 @@ body[data-page=report],body[data-page=community]{background:#f8fafc}
 .publication-links a:first-child{padding-left:0}
 .publication-links a:last-child{border:0}
 .publication-links a:hover{color:var(--blue);text-decoration-color:var(--blue)}
+.report-jump-links{margin-top:16px;row-gap:12px}
+.report-section{padding:36px 0 0}
+.report-section h2{font-size:clamp(23px,3vw,30px);margin-bottom:10px}
+.report-section>p{max-width:76ch;font-size:15px}
+.research-controls{display:flex;flex-wrap:wrap;gap:12px 16px;margin:18px 0 8px}
+.research-controls[hidden]{display:none}
+.research-controls label{display:grid;gap:4px;font-size:14px;font-weight:600;max-width:100%}
+.research-controls input,.research-controls select{min-height:44px;background:var(--paper);color:var(--ink);border:1px solid var(--theme-border,var(--line));border-radius:5px;font:inherit}
+.research-controls input{width:min(280px,100%);padding:6px 10px}
+.research-controls select{width:100%}
+.report-section .research-status{font-size:14px;margin:12px 0}
+.report-list{list-style:none;padding:0;margin:0}
+.report-list li{border-bottom:1px solid var(--line);padding:9px 0;overflow-wrap:anywhere}
+.report-list a{font-weight:600;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.report-list a:hover{color:var(--blue);text-decoration-color:currentColor}
+.report-list p{font-size:13px;line-height:1.55}
+.report-list p a{font-weight:400}
+.research-more{margin-top:14px}
+.research-more[hidden]{display:none}
+.report-disclosure{margin-top:10px;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+.report-disclosure summary{padding:10px 14px;cursor:pointer;font-weight:600}
+.report-disclosure summary:hover{color:var(--blue)}
+.report-disclosure .report-list{padding:0 14px 6px}
+.report-disclosure .report-list li:last-child{border-bottom:0}
 .community-section{padding:12px 0 38px;scroll-margin-top:110px}
 .community-section h2{display:flex;align-items:center;gap:14px;font-size:25px;font-weight:600;letter-spacing:-.025em;margin-bottom:24px}
 .community-section h2>img{width:40px;height:40px;object-fit:contain;padding:9px;background:#eaf0fa;border-radius:10px}

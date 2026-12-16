@@ -1,6 +1,14 @@
 {
   "entries": [
     {
+      "date": "2026-12-16",
+      "text": "Explore the new LIBERO-Pro research index and December update.",
+      "link": {
+        "label": "View the research index",
+        "url": "https://racingemperor.github.io/LIBERO-Pro2.0/report.html#research-index"
+      }
+    },
+    {
       "date": "2026-12-11",
       "text": "We now support GCWM-TCAM.",
       "link": {
