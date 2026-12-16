@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="LIBERO-Pro: robot-policy robustness across 22 static and 20 dynamic perturbations. Explore success rates, models, and eight held-out tasks.">
+  <meta name="description" content="LIBERO-Pro2.0 benchmark documentation and a research index, project resources and coverage for the original LIBERO-Pro.">
   <meta name="theme-color" content="#2457c5">
   <link rel="icon" href="assets/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" sizes="any">
   <title>Documentation · LIBERO-Pro</title>
   <link rel="preload" href="assets/fonts/lato-regular.woff2" as="font" type="font/woff2" crossorigin>
   <script src="assets/theme.js"></script>
-  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/site.css?v=20261216-document-about">
   <link rel="stylesheet" href="assets/theme.css">
-  <script type="module" src="assets/app.js?v=20261215-vla-filter"></script>
+  <script type="module" src="assets/app.js?v=20261216-document-about"></script>
 </head>
 <body data-page="docs">
   <a class="skip" href="#content">Skip to content</a>
@@ -33,7 +33,274 @@
       <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
     </button>
   </header>
-  <div class="container" id="app"><main id="content"><p class="loading" role="status">Loading benchmark…</p></main></div>
+  <div class="container" id="app">
+    <main id="content"><p class="loading" role="status">Loading benchmark…</p></main>
+    <template data-about-document="research-index">
+      <section id="research-index" class="doc-about">
+        <p>As of <time datetime="2026-12-16">December 16, 2026</time>, this index tracks 138 works reporting evaluations and 33 related works. Of these, 145 contain a confirmed citation to the original LIBERO-Pro paper.</p>
+        <div class="research-controls" hidden>
+          <label>Search the index <input id="research-search" type="search" placeholder="Title or arXiv ID"></label>
+          <label>Filter by <select id="research-filter">
+            <option value="all">All works</option>
+            <option value="confirmed">Confirmed paper citations</option>
+            <option value="evaluation">Reports evaluation</option>
+            <option value="related">Related works</option>
+          </select></label>
+        </div>
+        <p class="research-status" role="status" hidden></p>
+        <ul class="doc-about-list" aria-label="Research works">
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2604.04161" target="_blank" rel="noopener">AAC / Adaptive Action Chunking</a><p>Reports evaluation · arXiv:2604.04161 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2512.07472" target="_blank" rel="noopener">AFI / Affordance Field Intervention</a><p>Reports evaluation · arXiv:2512.07472 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2610.28589" target="_blank" rel="noopener">AgenticRoboRL</a><p>Reports evaluation · arXiv:2610.28589 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation"><a href="https://arxiv.org/html/2609.34944" target="_blank" rel="noopener">AGF / Adjoint Guidance Flow</a><p>Reports evaluation · arXiv:2609.34944 · Direct use</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2611.09892" target="_blank" rel="noopener">AMP1 / On Agentic Manipulation Policies</a><p>Reports evaluation · arXiv:2611.09892 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2607.13429" target="_blank" rel="noopener">Anchor-Align VLA</a><p>Reports evaluation · arXiv:2607.13429 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation"><a href="https://huggingface.co/MultiverseComputingCAI/Ash-LIBERO/blob/main/README.md" target="_blank" rel="noopener">Ash-LIBERO / CompactifAI</a><p>Reports evaluation · Author model-card citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2607.00272" target="_blank" rel="noopener">ASPIRE / Agentic Skills Discovery</a><p>Reports evaluation · arXiv:2607.00272 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2612.22959" target="_blank" rel="noopener">AtomHarness</a><p>Reports evaluation · arXiv:2612.22959 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2603.08519" target="_blank" rel="noopener">AtomVLA</a><p>Reports evaluation · arXiv:2603.08519 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2612.22791" target="_blank" rel="noopener">Bayesian-RUA</a><p>Reports evaluation · arXiv:2612.22791 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://fleetfootwork.github.io/BCP/" target="_blank" rel="noopener">BCP / Continue or Replan?</a><p>Reports evaluation · arXiv:2608.03483 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation"><a href="https://bridgewam.github.io/Bridge-Wam-show/" target="_blank" rel="noopener">BridgeWAM</a><p>Reports evaluation · Paper citation unverified</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2611.40563" target="_blank" rel="noopener">CaAP / Code as Adaptive Policies</a><p>Reports evaluation · arXiv:2611.40563 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2611.34914" target="_blank" rel="noopener">Cairn</a><p>Reports evaluation · arXiv:2611.34914 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2611.09376" target="_blank" rel="noopener">Can LLMs Debug Robots by Editing Their Weights?</a><p>Reports evaluation · arXiv:2611.09376 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2603.22435" target="_blank" rel="noopener">CaP-X / CaP-Agent0</a><p>Reports evaluation · arXiv:2603.22435 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2610.40799" target="_blank" rel="noopener">CaPtain / Post-Training Open Robot-Use Agents with a Physics Critic</a><p>Reports evaluation · arXiv:2610.40799 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2612.05148" target="_blank" rel="noopener">CARE-VLA</a><p>Reports evaluation · arXiv:2612.05148 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2611.39249" target="_blank" rel="noopener">CDS / Unlocking Hidden Skills</a><p>Reports evaluation · arXiv:2611.39249 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2610.18874" target="_blank" rel="noopener">ChunkAct</a><p>Reports evaluation · arXiv:2610.18874 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2610.22362" target="_blank" rel="noopener">CoDA / Co-Evolution of Data Engines and Action Policies</a><p>Reports evaluation · arXiv:2610.22362 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2611.37948" target="_blank" rel="noopener">CogACT2</a><p>Reports evaluation · arXiv:2611.37948 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2611.30308" target="_blank" rel="noopener">ConsisX</a><p>Reports evaluation · arXiv:2611.30308 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2606.00229" target="_blank" rel="noopener">Continuous Reasoning (CR)</a><p>Reports evaluation · arXiv:2606.00229 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://counteralign.airoa.io/" target="_blank" rel="noopener">CounterAlign</a><p>Reports evaluation · arXiv:2608.21740 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2508.20072" target="_blank" rel="noopener">Discrete Diffusion VLA</a><p>Reports evaluation · arXiv:2508.20072 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2612.22954" target="_blank" rel="noopener">Don&#x27;t Retrain, Re-Frame</a><p>Reports evaluation · arXiv:2612.22954 · Confirmed paper citation · Ref. [47]</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2611.24178" target="_blank" rel="noopener">DUAC / Adaptive Action Horizon Selection via Flow-Field Uncertainty</a><p>Reports evaluation · arXiv:2611.24178 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2609.40306" target="_blank" rel="noopener">DynaHarness</a><p>Reports evaluation · arXiv:2609.40306 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation"><a href="https://arxiv.org/html/2611.15651" target="_blank" rel="noopener">Embodied-Corrector / Recover, Don’t Just Continue</a><p>Reports evaluation · arXiv:2611.15651 · Paper citation unverified</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/abs/2610.10498" target="_blank" rel="noopener">EmbodiedRSI</a><p>Reports evaluation · arXiv:2610.10498 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://github.com/HanZhi306/EmbodiedSkill-Bench" target="_blank" rel="noopener">EmbodiedSkillBench</a><p>Reports evaluation · arXiv:2610.16238 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation"><a href="https://arxiv.org/html/2608.29896" target="_blank" rel="noopener">EMERGE-Policy</a><p>Reports evaluation · arXiv:2608.29896 · Direct use</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://yifank.github.io/encore/" target="_blank" rel="noopener">ENCORE</a><p>Reports evaluation · arXiv:2609.37359 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation"><a href="https://openmoss.ai/OpenETA/" target="_blank" rel="noopener">ETA0-27B / OpenETA</a><p>Reports evaluation · Paper citation unverified</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2609.37771" target="_blank" rel="noopener">Faster and Better? / VLA Acceleration Benchmark Audit</a><p>Reports evaluation · arXiv:2609.37771 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://fitmac-research.pages.dev/" target="_blank" rel="noopener">FIT-MAC</a><p>Reports evaluation · arXiv:2610.28109 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://xiyuanyang45.github.io/FlashRobo/paper/FlashRobo.pdf" target="_blank" rel="noopener">FlashRobo: Your VLM is a Robot Policy via Real-Time Reasoning</a><p>Reports evaluation · Confirmed paper citation · PDF p. 13 · Ref. [6]</p></li>
+          <li data-kind="evaluation"><a href="https://arxiv.org/html/2612.13580" target="_blank" rel="noopener">FlashRUA</a><p>Reports evaluation · arXiv:2612.13580 · Paper citation unverified</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2611.08946" target="_blank" rel="noopener">Flex-RSI</a><p>Reports evaluation · arXiv:2611.08946 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://huggingface.co/gehaozhang/gam-libero-pro" target="_blank" rel="noopener">GAM / Grounded Action Model</a><p>Reports evaluation · arXiv:2609.23863 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2608.24959" target="_blank" rel="noopener">GaussVLA</a><p>Reports evaluation · arXiv:2608.24959 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2612.06958" target="_blank" rel="noopener">Genie Master-Harness</a><p>Reports evaluation · arXiv:2612.06958 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2609.20776" target="_blank" rel="noopener">GeoAAC</a><p>Reports evaluation · arXiv:2609.20776 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation"><a href="https://www.knowinai.com/en/tech.html" target="_blank" rel="noopener">GLOW（Knowin）</a><p>Reports evaluation · Direct project use</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2611.15659" target="_blank" rel="noopener">GraSLA</a><p>Reports evaluation · arXiv:2611.15659 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2612.09072" target="_blank" rel="noopener">GRIP / From Foresight to Insight</a><p>Reports evaluation · arXiv:2612.09072 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://rpent.readthedocs.io/en/latest/rst_source/leaderboard/performance.html" target="_blank" rel="noopener">Harness VLA / RPent</a><p>Reports evaluation · arXiv:2607.08448 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2609.29166" target="_blank" rel="noopener">HarnessPAI</a><p>Reports evaluation · arXiv:2609.29166 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation"><a href="https://general-exp-3-continual-learning-agent.github.io/HeXA/" target="_blank" rel="noopener">HExA / Hierarchical Experimentalist Agents</a><p>Reports evaluation · Direct project use</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://hexafuture.ai/blog/hexashell-universal/assets/HexaShell-Universal-20261104.pdf" target="_blank" rel="noopener">HexaShell-Universal</a><p>Reports evaluation · Confirmed paper citation · PDF p. 19 · Ref. [92]</p></li>
+          <li data-kind="evaluation"><a href="https://www.horizon.auto/news/technology/491" target="_blank" rel="noopener">HWM-0</a><p>Reports evaluation · arXiv:2612.24933 · Paper citation unverified</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2612.16123" target="_blank" rel="noopener">IGAC / How Far to Commit</a><p>Reports evaluation · arXiv:2612.16123 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2612.04415" target="_blank" rel="noopener">InSync</a><p>Reports evaluation · arXiv:2612.04415 · Confirmed paper citation · Ref. [60]</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2611.33141" target="_blank" rel="noopener">iWAM</a><p>Reports evaluation · arXiv:2611.33141 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2612.00657" target="_blank" rel="noopener">JAM / Reciprocal World–Action Pretraining</a><p>Reports evaluation · arXiv:2612.00657 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2612.08663v1" target="_blank" rel="noopener">K9D-v2 / One Look Is All You Need</a><p>Reports evaluation · arXiv:2612.08663 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2611.36564" target="_blank" rel="noopener">LEAP / Lean-as-Policy</a><p>Reports evaluation · arXiv:2611.36564 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2612.18627" target="_blank" rel="noopener">Lento 1.0</a><p>Reports evaluation · arXiv:2612.18627 · Confirmed paper citation · Ref. [3]</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2611.32093" target="_blank" rel="noopener">MARGIN</a><p>Reports evaluation · arXiv:2611.32093 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2610.16517" target="_blank" rel="noopener">MeRL</a><p>Reports evaluation · arXiv:2610.16517 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2611.31452" target="_blank" rel="noopener">MFM-VLA / Ground, Guide, Act</a><p>Reports evaluation · arXiv:2611.31452 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2609.38078" target="_blank" rel="noopener">MotorMind</a><p>Reports evaluation · arXiv:2609.38078 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://www.lmms-lab.com/posts/neo_vla/" target="_blank" rel="noopener">NEO-VLA</a><p>Reports evaluation · arXiv:2611.06918 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2610.02459" target="_blank" rel="noopener">OpenRUA</a><p>Reports evaluation · arXiv:2610.02459 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation"><a href="https://freemty.github.io/ora/appendix/" target="_blank" rel="noopener">ORA</a><p>Reports evaluation · Direct project use</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2609.25961" target="_blank" rel="noopener">PatchWAM</a><p>Reports evaluation · arXiv:2609.25961 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2611.18562" target="_blank" rel="noopener">PEAR / Training Reasoning Models in Simulation to Natively Use Real Robots</a><p>Reports evaluation · arXiv:2611.18562 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://openphoenix-team.github.io/Phoenix-pages/" target="_blank" rel="noopener">Phoenix</a><p>Reports evaluation · arXiv:2611.24938 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2607.21725" target="_blank" rel="noopener">Pigey / Addressing the Orchestration Gap in Generalist Robots via Physical Agency</a><p>Reports evaluation · arXiv:2607.21725 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2611.00634" target="_blank" rel="noopener">PREM</a><p>Reports evaluation · arXiv:2611.00634 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2610.26564" target="_blank" rel="noopener">PrismWAM</a><p>Reports evaluation · arXiv:2610.26564 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2610.06999" target="_blank" rel="noopener">ProactiveVLA</a><p>Reports evaluation · arXiv:2610.06999 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation"><a href="https://rhodes-team-prts.github.io/" target="_blank" rel="noopener">PRTS / Scaling Reward-Free Contrastive RL into VLA Pre-training</a><p>Reports evaluation · Direct project use</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2612.17172" target="_blank" rel="noopener">PyRUA-Coder 1.0</a><p>Reports evaluation · arXiv:2612.17172 · Confirmed paper citation · Ref. [71]</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2610.01939" target="_blank" rel="noopener">PyRUA-Lean</a><p>Reports evaluation · arXiv:2610.01939 · Confirmed paper citation · Ref. [50]</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://github.com/xwangrs/Quantile-Head-for-VLA" target="_blank" rel="noopener">Quantile Head for VLA</a><p>Reports evaluation · arXiv:2609.34061 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2605.24890" target="_blank" rel="noopener">QuoVLA</a><p>Reports evaluation · arXiv:2605.24890 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/abs/2609.29394" target="_blank" rel="noopener">RACaP</a><p>Reports evaluation · arXiv:2609.29394 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2611.23517v1" target="_blank" rel="noopener">RageVLA</a><p>Reports evaluation · arXiv:2611.23517 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2606.19419" target="_blank" rel="noopener">RATs / Playful Agentic Robot Learning</a><p>Reports evaluation · arXiv:2606.19419 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2610.22496" target="_blank" rel="noopener">RAX / Scaling Online Exploration for Robot Agents</a><p>Reports evaluation · arXiv:2610.22496 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2611.41252" target="_blank" rel="noopener">ReCal-VLA</a><p>Reports evaluation · arXiv:2611.41252 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2610.01178" target="_blank" rel="noopener">Recova</a><p>Reports evaluation · arXiv:2610.01178 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2612.01958" target="_blank" rel="noopener">RegiSteer / Steering Policies with Emergent Registers</a><p>Reports evaluation · arXiv:2612.01958 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2611.22994" target="_blank" rel="noopener">RelayWAM / Making Future-Predictive Representations Actionable</a><p>Reports evaluation · arXiv:2611.22994 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2611.31053" target="_blank" rel="noopener">ReWeave</a><p>Reports evaluation · arXiv:2611.31053 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2606.16458" target="_blank" rel="noopener">RHO / Your Coding Agent Is Secretly a Roboticist</a><p>Reports evaluation · arXiv:2606.16458 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2609.29389" target="_blank" rel="noopener">Robo-Harness K1</a><p>Reports evaluation · arXiv:2609.29389 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2611.13034" target="_blank" rel="noopener">RoboACE</a><p>Reports evaluation · arXiv:2611.13034 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2610.36533" target="_blank" rel="noopener">RoboAuto</a><p>Reports evaluation · arXiv:2610.36533 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2610.02717" target="_blank" rel="noopener">RoboBridge</a><p>Reports evaluation · arXiv:2610.02717 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2610.34108" target="_blank" rel="noopener">RoboDuo</a><p>Reports evaluation · arXiv:2610.34108 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2611.34675" target="_blank" rel="noopener">RoboEvo²</a><p>Reports evaluation · arXiv:2611.34675 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://jingsongliang.com/robofoundry/" target="_blank" rel="noopener">RoboFoundry</a><p>Reports evaluation · arXiv:2609.32862 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2603.24060" target="_blank" rel="noopener">RoboHarness</a><p>Reports evaluation · arXiv:2603.24060 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2611.32016" target="_blank" rel="noopener">RoboHarness-RL</a><p>Reports evaluation · arXiv:2611.32016 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2612.05133" target="_blank" rel="noopener">RoboIntervene</a><p>Reports evaluation · arXiv:2612.05133 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2612.15093" target="_blank" rel="noopener">RoboLive</a><p>Reports evaluation · arXiv:2612.15093 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation"><a href="https://arxiv.org/html/2610.12424" target="_blank" rel="noopener">RoboRSI（Noematrix/nssmd）</a><p>Reports evaluation · arXiv:2610.12424 · Direct use</p></li>
+          <li data-kind="evaluation"><a href="https://vlm-as-policy.github.io/RoMA/" target="_blank" rel="noopener">RoMA: VLM as Universal Robot Policy via Environment Scaling</a><p>Reports evaluation · arXiv:2611.41797 · Paper citation unverified</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2610.06843" target="_blank" rel="noopener">RV-ICL / Recursive Video In-Context Learning</a><p>Reports evaluation · arXiv:2610.06843 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2611.21607" target="_blank" rel="noopener">ScaleVLA</a><p>Reports evaluation · arXiv:2611.21607 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2612.23648" target="_blank" rel="noopener">SCALPEL: a SCoped Action-Level Patching and Evaluation Loop for Robot Code Policies</a><p>Reports evaluation · arXiv:2612.23648 · Confirmed paper citation · Ref. [39]</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2610.23128" target="_blank" rel="noopener">SCOPE</a><p>Reports evaluation · arXiv:2610.23128 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2610.18792" target="_blank" rel="noopener">SEAR / Self-Evolving Agentic Robotics</a><p>Reports evaluation · arXiv:2610.18792 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2607.13597" target="_blank" rel="noopener">Semantic Anchoring for Robotic Action Representations</a><p>Reports evaluation · arXiv:2607.13597 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2610.22471" target="_blank" rel="noopener">SenseNova-RoboRSI</a><p>Reports evaluation · arXiv:2610.22471 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2602.18224" target="_blank" rel="noopener">SimVLA / Attributing Gains in VLA Models Through Controlled Ablation</a><p>Reports evaluation · arXiv:2602.18224 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2611.39682" target="_blank" rel="noopener">SimVLA 2.0</a><p>Reports evaluation · arXiv:2611.39682 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2610.02788v1" target="_blank" rel="noopener">Skill2Real</a><p>Reports evaluation · arXiv:2610.02788 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2612.22941" target="_blank" rel="noopener">SPAR / Scaling Native Robot Control in Foundation Models from Pre-Training to Real-Time Deployment</a><p>Reports evaluation · arXiv:2612.22941 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2606.30613" target="_blank" rel="noopener">SPARK</a><p>Reports evaluation · arXiv:2606.30613 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2612.14929" target="_blank" rel="noopener">SpecRUA</a><p>Reports evaluation · arXiv:2612.14929 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2611.35981" target="_blank" rel="noopener">STAGE / Stage by Stage</a><p>Reports evaluation · arXiv:2611.35981 · Confirmed paper citation · Ref. [45]</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2607.18580v2" target="_blank" rel="noopener">STeP / Signal Temporal Logic for Precise Specifications for Action Generation with Vision Language Models</a><p>Reports evaluation · arXiv:2607.18580 · Confirmed paper citation · Ref. [38]</p></li>
+          <li data-kind="evaluation"><a href="https://github.com/tanvirnwu/SUREFlow_IROS_2026/blob/main/README.md" target="_blank" rel="noopener">SUREFlow</a><p>Reports evaluation · Direct project use</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2609.21650" target="_blank" rel="noopener">SynthDemo-RL</a><p>Reports evaluation · arXiv:2609.21650 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2610.37666" target="_blank" rel="noopener">ThinkWorld</a><p>Reports evaluation · arXiv:2610.37666 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2610.41216" target="_blank" rel="noopener">TinyAstral</a><p>Reports evaluation · arXiv:2610.41216 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2611.25575" target="_blank" rel="noopener">Trajectory-Calibrated Merging / TCR</a><p>Reports evaluation · arXiv:2611.25575 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation"><a href="https://uu.diva-portal.org/smash/get/diva2%3A2067731/FULLTEXT01.pdf" target="_blank" rel="noopener">Uppsala University thesis / DepthDecoder (depth and segmentation)</a><p>Reports evaluation · Paper citation unverified</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2611.08449" target="_blank" rel="noopener">VFlash</a><p>Reports evaluation · arXiv:2611.08449 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation"><a href="https://arthurfenderbucker.github.io/VG-Steer/" target="_blank" rel="noopener">VG-Steer</a><p>Reports evaluation · Direct project use</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://vision-language-steering.github.io/webpage/VLS.pdf" target="_blank" rel="noopener">VLS / Steering Pretrained Robot Policies via VLMs</a><p>Reports evaluation · Confirmed paper citation · PDF p. 11</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2610.10270" target="_blank" rel="noopener">VPP2 / Video Prediction Policy 2</a><p>Reports evaluation · arXiv:2610.10270 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/abs/2609.29964" target="_blank" rel="noopener">WAA / World Action Agent</a><p>Reports evaluation · arXiv:2609.29964 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation"><a href="https://hmwang2002.github.io/release/wave0/" target="_blank" rel="noopener">WAVE-0</a><p>Reports evaluation · arXiv:2610.18568 · Paper citation unverified</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2606.07687" target="_blank" rel="noopener">What Makes Video World Model Latents Action-Relevant: Prediction over Reconstruction</a><p>Reports evaluation · arXiv:2606.07687 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2612.20995" target="_blank" rel="noopener">When Fine-Tuning Drifts / Base Action-Field Regularization</a><p>Reports evaluation · arXiv:2612.20995 · Confirmed paper citation · Ref. [10]</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2609.36645" target="_blank" rel="noopener">Where Predictive Supervision Goes Shapes What VLA Policies Learn</a><p>Reports evaluation · arXiv:2609.36645 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2612.21161" target="_blank" rel="noopener">Which VLAs Learn a Grasp That Transfers to New Object Positions? / SKETCH</a><p>Reports evaluation · arXiv:2612.21161 · Confirmed paper citation · Ref. [1]</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2612.12963" target="_blank" rel="noopener">WildTrack3D-Policy</a><p>Reports evaluation · arXiv:2612.12963 · Confirmed paper citation · Ref. [98]</p></li>
+          <li data-kind="evaluation"><a href="https://worldflux.ai/leaderboard" target="_blank" rel="noopener">WorldFlux public evaluation</a><p>Reports evaluation · Independent public evaluation</p></li>
+          <li data-kind="evaluation"><a href="https://worldgpt-1.github.io/" target="_blank" rel="noopener">WorldGPT</a><p>Reports evaluation · Direct project use</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2611.30291" target="_blank" rel="noopener">W³H-VLA / Beyond Which</a><p>Reports evaluation · arXiv:2611.30291 · Confirmed paper citation</p></li>
+          <li data-kind="evaluation" data-confirmed><a href="https://arxiv.org/html/2608.16590" target="_blank" rel="noopener">Zetta</a><p>Reports evaluation · arXiv:2608.16590 · Confirmed paper citation</p></li>
+          <li data-kind="related" data-confirmed><a href="https://arxiv.org/html/2611.14256" target="_blank" rel="noopener">A Cross-Scenario Survey and Analysis of Self-Evolving Multimodal Agents</a><p>Related work · arXiv:2611.14256 · Confirmed paper citation</p></li>
+          <li data-kind="related" data-confirmed><a href="https://jiaming.im/agentic-robotics/agentic-robotics-survey.pdf" target="_blank" rel="noopener">A Survey of Agentic Robotics: Toward Continual Self-Improvement</a><p>Related work · Confirmed paper citation · PDF p. 13</p></li>
+          <li data-kind="related" data-confirmed><a href="https://arxiv.org/html/2612.01333" target="_blank" rel="noopener">Application-Oriented Evaluation of Embodied Manipulation</a><p>Related work · arXiv:2612.01333 · Confirmed paper citation · Ref. [17]</p></li>
+          <li data-kind="related" data-confirmed><a href="https://papers.nips.cc/paper_files/paper/2025/file/b94925a92f2271cd60c9f3f7a7d366fe-Paper-Conference.pdf" target="_blank" rel="noopener">BadVLA (NeurIPS 2025 conference version)</a><p>Related work · Confirmed paper citation · PDF p. 12 · Ref. [23]</p></li>
+          <li data-kind="related" data-confirmed><a href="https://arxiv.org/html/2609.15940" target="_blank" rel="noopener">Beyond Single-Axis Testing / LIBERO-CTRL</a><p>Related work · arXiv:2609.15940 · Confirmed paper citation</p></li>
+          <li data-kind="related"><a href="https://arxiv.org/html/2510.25616" target="_blank" rel="noopener">Don&#x27;t Blind Your VLA</a><p>Related work · arXiv:2510.25616 · Paper citation unverified</p></li>
+          <li data-kind="related" data-confirmed><a href="https://arxiv.org/html/2603.19183" target="_blank" rel="noopener">DR.VLA / Sparse Autoencoders Reveal Interpretable and Steerable Features in VLA Models</a><p>Related work · arXiv:2603.19183 · Confirmed paper citation</p></li>
+          <li data-kind="related" data-confirmed><a href="https://arxiv.org/html/2612.06021" target="_blank" rel="noopener">Fast-RUA</a><p>Related work · arXiv:2612.06021 · Confirmed paper citation</p></li>
+          <li data-kind="related" data-confirmed><a href="https://arxiv.org/html/2611.22584" target="_blank" rel="noopener">InteractVLA</a><p>Related work · arXiv:2611.22584 · Confirmed paper citation</p></li>
+          <li data-kind="related" data-confirmed><a href="https://arxiv.org/html/2609.36518" target="_blank" rel="noopener">LIBERO-MAX</a><p>Related work · arXiv:2609.36518 · Confirmed paper citation</p></li>
+          <li data-kind="related" data-confirmed><a href="https://arxiv.org/html/2606.10862" target="_blank" rel="noopener">LIBERO-Occ</a><p>Related work · arXiv:2606.10862 · Confirmed paper citation</p></li>
+          <li data-kind="related" data-confirmed><a href="https://arxiv.org/html/2610.22372" target="_blank" rel="noopener">LIBERO-PeRM</a><p>Related work · arXiv:2610.22372 · Confirmed paper citation</p></li>
+          <li data-kind="related"><a href="https://arxiv.org/html/2510.13626" target="_blank" rel="noopener">LIBERO-Plus</a><p>Related work · arXiv:2510.13626 · Paper citation unverified</p></li>
+          <li data-kind="related" data-confirmed><a href="https://arxiv.org/html/2610.24587" target="_blank" rel="noopener">LIBERO-Pro 2.0</a><p>Related work · arXiv:2610.24587 · Confirmed paper citation</p></li>
+          <li data-kind="related" data-confirmed><a href="https://arxiv.org/html/2609.05178" target="_blank" rel="noopener">LIBERO-RECOVER</a><p>Related work · arXiv:2609.05178 · Confirmed paper citation</p></li>
+          <li data-kind="related" data-confirmed><a href="https://arxiv.org/html/2609.24350" target="_blank" rel="noopener">LIBERO-VPro</a><p>Related work · arXiv:2609.24350 · Confirmed paper citation</p></li>
+          <li data-kind="related" data-confirmed><a href="https://arxiv.org/html/2602.06556" target="_blank" rel="noopener">LIBERO-X</a><p>Related work · arXiv:2602.06556 · Confirmed paper citation</p></li>
+          <li data-kind="related" data-confirmed><a href="https://arxiv.org/html/2603.19233" target="_blank" rel="noopener">Not All Features Are Created Equal</a><p>Related work · arXiv:2603.19233 · Confirmed paper citation</p></li>
+          <li data-kind="related"><a href="https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/paper.pdf" target="_blank" rel="noopener">On the Opportunities and Risks of Frontier Models for 3D Modeling, Computational Design and Robotics</a><p>Related work · Discusses LIBERO-Pro</p></li>
+          <li data-kind="related"><a href="https://www.preprints.org/manuscript/202610.2080" target="_blank" rel="noopener">Recursive Self Improvement for Embodied Agents—A Survey of Foundations Mechanisms Harnesses and Evaluation</a><p>Related work · Official project cited</p></li>
+          <li data-kind="related" data-confirmed><a href="https://arxiv.org/html/2610.37215" target="_blank" rel="noopener">Retrieve to Act</a><p>Related work · arXiv:2610.37215 · Confirmed paper citation</p></li>
+          <li data-kind="related" data-confirmed><a href="https://arxiv.org/html/2611.39809" target="_blank" rel="noopener">Self-Improving Embodied Agents: Making the Leap from Virtual to Real Worlds</a><p>Related work · arXiv:2611.39809 · Confirmed paper citation</p></li>
+          <li data-kind="related"><a href="https://arxiv.org/html/2611.01404" target="_blank" rel="noopener">Serving Agentic Robot Fleets: Workload Characterization, KV-Cache Thrashing, and Admission Control</a><p>Related work · arXiv:2611.01404 · Direct use</p></li>
+          <li data-kind="related" data-confirmed><a href="https://arxiv.org/html/2608.11671" target="_blank" rel="noopener">StellaVLA</a><p>Related work · arXiv:2608.11671 · Confirmed paper citation</p></li>
+          <li data-kind="related" data-confirmed><a href="https://arxiv.org/html/2611.38676" target="_blank" rel="noopener">Success Rates Are Not Model Properties</a><p>Related work · arXiv:2611.38676 · Confirmed paper citation</p></li>
+          <li data-kind="related" data-confirmed><a href="https://www2.eecs.berkeley.edu/Pubs/TechRpts/2026/EECS-2026-202.html" target="_blank" rel="noopener">Towards Scalable Robot Learning with Explicit 3D Representations and Embodied Coding Agents</a><p>Related work · Confirmed paper citation · PDF p. 123 · Ref. [234]</p></li>
+          <li data-kind="related" data-confirmed><a href="https://arxiv.org/html/2604.23001" target="_blank" rel="noopener">Vision-Language-Action in Robotics: A Survey of Datasets, Benchmarks, and Data Engines</a><p>Related work · arXiv:2604.23001 · Confirmed paper citation</p></li>
+          <li data-kind="related" data-confirmed><a href="https://arxiv.org/html/2603.13966" target="_blank" rel="noopener">VLA Evaluation Harness</a><p>Related work · arXiv:2603.13966 · Confirmed paper citation</p></li>
+          <li data-kind="related" data-confirmed><a href="https://arxiv.org/html/2512.02902" target="_blank" rel="noopener">VLA Models Are More Generalizable Than You Think</a><p>Related work · arXiv:2512.02902 · Confirmed paper citation</p></li>
+          <li data-kind="related" data-confirmed><a href="https://arxiv.org/html/2512.22539" target="_blank" rel="noopener">VLA-Arena</a><p>Related work · arXiv:2512.22539 · Confirmed paper citation</p></li>
+          <li data-kind="related" data-confirmed><a href="https://mast.stanford.edu/pubs/vlalagbench/paper.pdf" target="_blank" rel="noopener">VLALagBench: Understanding When and Why VLA Inference Latency Matters</a><p>Related work · Confirmed paper citation · PDF p. 13</p></li>
+          <li data-kind="related"><a href="https://arxiv.org/html/2611.31126" target="_blank" rel="noopener">WeaveVLA</a><p>Related work · arXiv:2611.31126 · Paper citation unverified</p></li>
+          <li data-kind="related" data-confirmed><a href="https://arxiv.org/html/2611.22291" target="_blank" rel="noopener">When the World Is the Test Suite: Agentic Intelligence for the Physical World</a><p>Related work · arXiv:2611.22291 · Confirmed paper citation</p></li>
+        </ul>
+        <button class="button secondary research-more" type="button" hidden>Show more works</button>
+      </section>
+    </template>
+    <template data-about-document="research-updates">
+      <section id="research-updates" class="doc-about">
+        <p>December 16, 2026 update. The index adds eight new papers, a newly reviewed version, eight earlier works and a revised survey. It also updates one existing citation record.</p>
+          <ul class="doc-about-list">
+            <li><a href="https://arxiv.org/html/2612.22959" target="_blank" rel="noopener">AtomHarness</a><p>New paper</p></li>
+            <li><a href="https://arxiv.org/html/2612.22941" target="_blank" rel="noopener">SPAR / Scaling Native Robot Control in Foundation Models from Pre-Training to Real-Time Deployment</a><p>New paper</p></li>
+            <li><a href="https://arxiv.org/html/2612.22954" target="_blank" rel="noopener">Don&#x27;t Retrain, Re-Frame</a><p>New paper</p></li>
+            <li><a href="https://arxiv.org/html/2612.20995" target="_blank" rel="noopener">When Fine-Tuning Drifts / Base Action-Field Regularization</a><p>New paper</p></li>
+            <li><a href="https://arxiv.org/html/2612.21161" target="_blank" rel="noopener">Which VLAs Learn a Grasp That Transfers to New Object Positions? / SKETCH</a><p>New paper</p></li>
+            <li><a href="https://arxiv.org/html/2612.22791" target="_blank" rel="noopener">Bayesian-RUA</a><p>New paper</p></li>
+            <li><a href="https://arxiv.org/abs/2612.24933" target="_blank" rel="noopener">HWM-0</a><p>New paper · The paper appeared on Dec 15. The authors first shared the results on Dec 10.</p></li>
+            <li><a href="https://arxiv.org/html/2612.13580" target="_blank" rel="noopener">FlashRUA</a><p>Version update · Version 4 adds documented single-attempt and multi-attempt evaluations.</p></li>
+            <li><a href="https://arxiv.org/html/2612.18627" target="_blank" rel="noopener">Lento 1.0</a><p>Earlier work added · The paper first appeared on Dec 11, ahead of the model release coverage.</p></li>
+            <li><a href="https://arxiv.org/html/2612.17172" target="_blank" rel="noopener">PyRUA-Coder 1.0</a><p>Earlier work added</p></li>
+            <li><a href="https://vlm-as-policy.github.io/RoMA/" target="_blank" rel="noopener">RoMA: VLM as Universal Robot Policy via Environment Scaling</a><p>Earlier work added</p></li>
+            <li><a href="https://openmoss.ai/OpenETA/" target="_blank" rel="noopener">ETA0-27B / OpenETA</a><p>Earlier work added</p></li>
+            <li><a href="https://arxiv.org/html/2611.35981" target="_blank" rel="noopener">STAGE / Stage by Stage</a><p>Earlier work added</p></li>
+            <li><a href="https://arxiv.org/html/2607.18580v2" target="_blank" rel="noopener">STeP / Signal Temporal Logic for Precise Specifications for Action Generation with Vision Language Models</a><p>Earlier work added</p></li>
+            <li><a href="https://xiyuanyang45.github.io/FlashRobo/paper/FlashRobo.pdf" target="_blank" rel="noopener">FlashRobo: Your VLM is a Robot Policy via Real-Time Reasoning</a><p>Earlier work added</p></li>
+            <li><a href="https://arxiv.org/html/2612.23648" target="_blank" rel="noopener">SCALPEL: a SCoped Action-Level Patching and Evaluation Loop for Robot Code Policies</a><p>New paper</p></li>
+            <li><a href="https://huggingface.co/MultiverseComputingCAI/Ash-LIBERO/blob/main/README.md" target="_blank" rel="noopener">Ash-LIBERO / CompactifAI</a><p>Earlier work added</p></li>
+            <li><a href="https://arxiv.org/html/2610.01939" target="_blank" rel="noopener">PyRUA-Lean</a><p>Citation record revised · The bibliography now includes the arXiv record and the original LIBERO-Pro reference.</p></li>
+            <li><a href="https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/paper.pdf" target="_blank" rel="noopener">On the Opportunities and Risks of Frontier Models for 3D Modeling, Computational Design and Robotics</a><p>Survey revision · The revised survey discusses LIBERO-Pro and its evaluation protocol.</p></li>
+          </ul>
+      </section>
+    </template>
+    <template data-about-document="author-projects">
+      <section id="author-projects" class="doc-about">
+        <ul class="doc-about-list">
+          <li><a href="https://manyuan97.github.io/spar/" target="_blank" rel="noopener">SPAR</a><p>Author project</p></li>
+          <li><a href="https://horizonrobotics.github.io/HWM/" target="_blank" rel="noopener">HWM-0</a><p>Author project · <a href="https://www.horizon.auto/news/technology/491" target="_blank" rel="noopener">Horizon Robotics announcement</a></p></li>
+          <li><a href="https://huggingface.co/RLinf/Lento-1.0" target="_blank" rel="noopener">Lento 1.0</a><p>Author model card</p></li>
+          <li><a href="https://dagroup-pku.github.io/PyRUA-Lean/coder/" target="_blank" rel="noopener">PyRUA-Coder 1.0</a><p>Author project</p></li>
+          <li><a href="https://vlm-as-policy.github.io/RoMA/" target="_blank" rel="noopener">RoMA</a><p>Author project</p></li>
+          <li><a href="https://openmoss.ai/OpenETA/" target="_blank" rel="noopener">OpenETA / ETA0-27B</a><p>Author project · <a href="https://huggingface.co/OpenMOSS-Team/ETA0-27B" target="_blank" rel="noopener">Model card</a></p></li>
+          <li><a href="https://github.com/xiyuanyang45/FlashRobo" target="_blank" rel="noopener">FlashRobo</a><p>Author repository</p></li>
+          <li><a href="https://huggingface.co/MultiverseComputingCAI/Ash-LIBERO/blob/main/README.md" target="_blank" rel="noopener">Ash-LIBERO</a><p>Author model card</p></li>
+          <li><a href="https://research.nvidia.com/labs/lpr/vflash/" target="_blank" rel="noopener">VFlash</a><p>Author project</p></li>
+          <li><a href="https://hmwang2002.github.io/release/wave0/" target="_blank" rel="noopener">WAVE-0</a><p>Author project</p></li>
+          <li><a href="https://prism-wam.github.io/" target="_blank" rel="noopener">PrismWAM</a><p>Author project</p></li>
+          <li><a href="https://bridgewam.github.io/Bridge-Wam-show/" target="_blank" rel="noopener">BridgeWAM</a><p>Author project</p></li>
+          <li><a href="https://motor-mind.github.io/" target="_blank" rel="noopener">MotorMind</a><p>Author project</p></li>
+          <li><a href="https://plan-lab.github.io/projects/coda/" target="_blank" rel="noopener">CoDA</a><p>Author project</p></li>
+        </ul>
+      </section>
+    </template>
+    <template data-about-document="evaluation-tools">
+      <section id="evaluation-tools" class="doc-about">
+        <ul class="doc-about-list">
+          <li><a href="https://openenvision.org/WorldFoundry/docs/evaluation/benchmark-hub/libero-pro" target="_blank" rel="noopener">WorldFoundry</a><p>Benchmark integration</p></li>
+          <li><a href="https://github.com/OpenMOSS/EasyWAM" target="_blank" rel="noopener">EasyWAM</a><p>Evaluation tooling</p></li>
+          <li><a href="https://github.com/ZetingLiu/Awesome-Embodied-Evaluation" target="_blank" rel="noopener">Awesome Embodied Evaluation</a><p>Community resource index</p></li>
+        </ul>
+      </section>
+    </template>
+    <template data-about-document="media-coverage">
+      <section id="media-coverage" class="doc-about">
+        <ul class="doc-about-list">
+          <li><a href="https://www.qbitai.com/2026/11/511610.html" target="_blank" rel="noopener">CloudRoboWM</a><p>QbitAI · LIBERO-Pro2.0</p></li>
+          <li><a href="https://www.jiqizhixin.com/articles/2026-10-11" target="_blank" rel="noopener">LIBERO-MAX</a><p>Synced · Derived benchmark</p></li>
+          <li><a href="https://www.jiqizhixin.com/articles/2026-10-12-7?source=rss" target="_blank" rel="noopener">RoboFoundry</a><p>Synced</p></li>
+          <li><a href="https://www.qbitai.com/2026/09/493218.html" target="_blank" rel="noopener">RPent</a><p>QbitAI</p></li>
+          <li><a href="https://www.qbitai.com/2026/09/496816.html" target="_blank" rel="noopener">GLOW</a><p>QbitAI</p></li>
+          <li><a href="https://www.techwalker.com/2026/1020/3202774.shtml" target="_blank" rel="noopener">WAA</a><p>TechWalker</p></li>
+          <li><a href="https://www.techwalker.com/2026/1005/3201117.shtml" target="_blank" rel="noopener">GAM</a><p>TechWalker</p></li>
+          <li><a href="https://www.techwalker.com/2026/1029/3204022.shtml" target="_blank" rel="noopener">Skill2Real</a><p>TechWalker</p></li>
+          <li><a href="https://tensorjournal.com/en/research/agentic-roborl-post-trained-planner-libero-pro" target="_blank" rel="noopener">AgenticRoboRL</a><p>TensorJournal</p></li>
+          <li><a href="https://robotics.world/news/robolive-robot-targets-vision-language-model-latents" target="_blank" rel="noopener">RoboLive</a><p>Robotics World</p></li>
+          <li><a href="https://www.themoonlight.io/zh/review/one-look-is-all-you-need-robot-manipulation-without-memorization-938-on-libero-pro" target="_blank" rel="noopener">K9D-v2</a><p>Moonlight</p></li>
+          <li><a href="https://fcmo-ai.github.io/FCMO-AI-Newsletter/2026/10/28/thinkworld-reports-human-video-transfer-with-imagined-action-dynamics/" target="_blank" rel="noopener">ThinkWorld</a><p>FCMO AI Newsletter</p></li>
+          <li><a href="https://www.qbitai.com/2026/10/502125.html" target="_blank" rel="noopener">VPP2</a><p>QbitAI</p></li>
+          <li><a href="https://eu.36kr.com/zh/p/4033430487700355" target="_blank" rel="noopener">RAX</a><p>36Kr</p></li>
+          <li><a href="https://eu.36kr.com/zh/p/3749514454057473" target="_blank" rel="noopener">CaP-Agent0 / CaP-X</a><p>36Kr</p></li>
+        </ul>
+      </section>
+    </template>
+  </div>
   <noscript><p class="noscript">Enable JavaScript to browse the interactive benchmark.</p></noscript>
   <footer class="container footer"><span>LIBERO-Pro2.0</span><div class="footer-links" style="display:flex;gap:20px;flex-wrap:wrap"><a href="https://github.com/LIBERO-Pro-Team/LIBERO-Pro2.0">GitHub</a><a href="https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro2.0-Eval">Eval</a><a href="https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro2.0-Train">Train</a></div></footer>
 </body>

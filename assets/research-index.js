@@ -5,7 +5,7 @@ export function bindResearchIndex(section) {
   const controls = section.querySelector('.research-controls');
   const status = section.querySelector('.research-status');
   const more = section.querySelector('.research-more');
-  const rows = [...section.querySelectorAll('.report-list > li')].map(element => ({
+  const rows = [...section.querySelectorAll('.doc-about-list > li')].map(element => ({
     element,
     text: element.textContent.toLowerCase(),
   }));
