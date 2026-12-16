@@ -5,9 +5,9 @@ export function bindResearchIndex(section) {
   const controls = section.querySelector('.research-controls');
   const status = section.querySelector('.research-status');
   const more = section.querySelector('.research-more');
-  const rows = [...section.querySelectorAll('.doc-about-list > li')].map(element => ({
+  const rows = [...section.querySelectorAll('.report-list > li')].map(element => ({
     element,
-    text: element.textContent.toLowerCase(),
+    text: [element.textContent, element.dataset.alias].join(' ').toLowerCase(),
   }));
   const pageSize = 15;
   let limit = pageSize;
@@ -16,9 +16,10 @@ export function bindResearchIndex(section) {
     const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
     const category = filter.value;
     const matches = rows.filter(({element, text}) => {
-      const inCategory = category === 'confirmed'
-        ? element.hasAttribute('data-confirmed')
-        : category === 'all' || element.dataset.kind === category;
+      const inCategory = category === 'all'
+        || (category === 'confirmed' && element.hasAttribute('data-confirmed'))
+        || (category === 'updated' && element.hasAttribute('data-updated'))
+        || element.dataset.kind === category;
       return inCategory && terms.every(term => text.includes(term));
     });
     const visible = new Set(matches.slice(0, limit));

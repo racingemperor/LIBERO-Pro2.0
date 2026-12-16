@@ -8,7 +8,7 @@ import {createCapabilities} from './capabilities.js?v=20261215-wam';
 import {bindRolloutPlayers} from './rollout-players.js';
 import {rolloutMediaPaths} from './rollout-media.js?v=20261212-cloudrobo';
 import {trainingGallery,bindTrainingGallery} from './training-media.js';
-import {bindResearchIndex} from './research-index.js?v=20261216-document-about';
+import {bindResearchIndex} from './research-index.js?v=20261216-report-sections';
 
 const app = document.querySelector('#app');
 let page = document.body.dataset.page;
@@ -26,7 +26,6 @@ const filterTypeLabel = type => type === 'Mainstream VLA' ? 'VLA' : displayType(
 const typeLabel = type => type === 'Robustness-oriented' ? 'Robustness' : filterTypeLabel(type);
 let catalogue, results, tasks, assets, news, leaderboardNews, designs, people, publication, upcomingModels, modelProfiles, trainingData, trainingMedia;
 let capabilities;
-let aboutDocuments;
 let modelRollouts={models:{}};
 const baseRollout={id:'BASE',mode:'base',category:'all',name:'Base tasks'};
 const baseSuites=[
@@ -282,26 +281,12 @@ function documentTaskGroups(entries,training=false) {
   return documentSuites.map(suite=>`<div class="doc-task-suite"><h3>${suiteLabel(suite)}</h3>${documentTaskList({entries:entries.filter(t=>t.suiteName===suite),training})}</div>`).join('');
 }
 
-const aboutTitle='About LIBERO-Pro';
-const aboutHome='libero-pro';
-const aboutDescription='Explore work that evaluates or cites the original LIBERO-Pro benchmark, recent research updates, author projects and model cards, evaluation tools, and selected media coverage.';
-const aboutSections=[
-  {id:'research-index',title:'Research index',description:'Browse 171 works and filter for confirmed citations.'},
-  {id:'research-updates',title:'Research updates',description:'Read the 19 additions and revisions from the December 16, 2026 update.'},
-  {id:'author-projects',title:'Author projects and model cards',description:'Find official project pages, repositories, and model cards.'},
-  {id:'evaluation-tools',title:'Evaluation tools and resource indexes',description:'Discover benchmark integrations, tools, and community indexes.'},
-  {id:'media-coverage',title:'Selected media coverage',description:'Read coverage of LIBERO-Pro, related research, and derived benchmarks.'}
-];
-const aboutURL=(id=aboutHome)=>url('docs',{about:id});
-
 function documentLayout(content) {
   const taskId=params.get('task'),trainingId=params.get('training'),perturbationId=params.get('perturbation'),trainDataId=params.get('train-data');
   const navLink=(href,label,active=false)=>`<a href="${href}" ${active?'aria-current="page"':''}>${label}</a>`;
   const taskGroup=(label,entries,key,selected,anchor)=>`<div class="doc-nav-group" data-task-split="${key}"><h2>${navLink(`docs.html#${anchor}`,label)}</h2>${documentSuites.map(suite=>`<details ${entries.find(t=>t.id===selected)?.suiteName===suite?'open':''}><summary>${suiteLabel(suite)}</summary>${entries.filter(t=>t.suiteName===suite).map(t=>navLink(url('docs',{[key]:t.id}),`<small>${t.taskId}</small> ${esc(t.instruction)}`,t.id===selected)).join('')}</details>`).join('')}</div>`;
   const perturbationGroup=(label,key,selected,anchor)=>`<div class="doc-nav-group" data-perturbation-section="${key}"><h2>${navLink(`docs.html#${anchor}`,label)}</h2>${catalogue.categories.map(c=>`<details data-domain="${c.id}" ${catalogue.perturbations.find(p=>p.id===selected)?.category===c.id?'open':''}><summary>${c.name}</summary>${['static','dynamic'].map(mode=>`<p class="doc-nav-mode">${modeLabel(mode)}</p>${directionsFor(mode,c.id).map(p=>navLink(url('docs',{[key]:p.id}),`<small>${p.id}</small> ${esc(p.name)}`,p.id===selected)).join('')}`).join('')}</details>`).join('')}</div>`;
-  const aboutId=params.get('about');
-  const aboutNavigation=`<div class="doc-nav-group"><h2>${navLink(aboutURL(),aboutTitle,aboutId===aboutHome)}</h2><div class="doc-about-nav">${aboutSections.map(({id,title})=>navLink(aboutURL(id),title,aboutId===id)).join('')}</div></div>`;
-  const directory=`<nav aria-label="Document directory"><div class="doc-nav-group"><h2>${navLink('docs.html','Overview',!taskId&&!trainingId&&!perturbationId&&!trainDataId&&!aboutId)}</h2></div>${aboutNavigation}${taskGroup('Evaluation tasks',tasks,'task',taskId,'task-designs')}${taskGroup('Training tasks',trainingData.tasks,'training',trainingId,'training-tasks')}${perturbationGroup('Perturbation design','perturbation',perturbationId,'taxonomy')}${perturbationGroup('Training datas','train-data',trainDataId,'train-datas')}</nav>`;
+  const directory=`<nav aria-label="Document directory"><div class="doc-nav-group"><h2>${navLink('docs.html','Overview',!taskId&&!trainingId&&!perturbationId&&!trainDataId)}</h2></div>${taskGroup('Evaluation tasks',tasks,'task',taskId,'task-designs')}${taskGroup('Training tasks',trainingData.tasks,'training',trainingId,'training-tasks')}${perturbationGroup('Perturbation design','perturbation',perturbationId,'taxonomy')}${perturbationGroup('Training datas','train-data',trainDataId,'train-datas')}</nav>`;
   return `<div class="docs-layout"><aside class="docs-sidebar"><details class="doc-directory" open><summary class="doc-directory-toggle">Document directory</summary>${directory}</details></aside><main id="content" class="doc-content">${content}</main></div>`;
 }
 
@@ -466,22 +451,6 @@ function documentPaperHeader() {
   </header>`;
 }
 
-function aboutDocument(id) {
-  const parent=id===aboutHome;
-  const section=aboutSections.find(item=>item.id===id);
-  if(!parent&&!section)return notFound('LIBERO-Pro document',aboutURL());
-
-  const title=parent?aboutTitle:section.title;
-  const trail=[['Document','docs.html']];
-  if(!parent)trail.push([aboutTitle,aboutURL()]);
-  trail.push([title]);
-  const content=parent
-    ? `<ul class="doc-about-list">${aboutSections.map(item=>`<li><a href="${aboutURL(item.id)}">${item.title}</a><p>${item.description}</p></li>`).join('')}</ul>`
-    : aboutDocuments.get(id);
-  document.title=`${title} · Document · LIBERO-Pro`;
-  return documentLayout(head(title,parent?aboutDescription:'',breadcrumb(trail))+content);
-}
-
 function docsPage() {
   if(params.has('train-data')){
     const perturbation=catalogue.perturbations.find(p=>p.id===params.get('train-data'));
@@ -499,10 +468,8 @@ function docsPage() {
     const perturbation=catalogue.perturbations.find(p=>p.id===params.get('perturbation'));
     return perturbation?perturbationDocument(perturbation):notFound('Perturbation document','docs.html');
   }
-  if(params.has('about'))return aboutDocument(params.get('about'));
   return documentLayout(`${documentPaperHeader()}
     <div class="paper-overview doc-overview" id="document-overview">${paperOverviewFigure({linked:false})}</div>
-    <section class="section reading" id="about-libero-pro">${sectionHead(aboutTitle)}<p>${aboutDescription}</p><a class="text-link" href="${aboutURL()}">Explore LIBERO-Pro resources ↗</a></section>
     <section class="section" id="task-designs">${sectionHead('Evaluation task designs')}<p><strong>Eight base tasks</strong> are selected from four LIBERO suites. Each document gives the original instruction, task setup, success condition and supported perturbations. Task IDs are <strong>zero-based</strong>.</p>${documentTaskGroups(tasks)}</section>
     <section class="section" id="training-tasks">${sectionHead('Training task designs')}<p><strong>32 base tasks</strong>, eight per LIBERO suite, are separate from the eight held-out evaluation tasks. The training release contains <strong>${number(trainingData.summary.demonstrations)} stored demonstrations</strong> across <strong>${number(trainingData.summary.instances)} task–variation instances</strong>, including unperturbed base tasks. Task IDs are <strong>zero-based</strong>.</p><p>The source audit reports <strong>${number(trainingData.summary.uniqueSourceTrajectories)} unique source trajectories</strong>; stored counts include declared replicated trajectories. <a class="text-link" href="${trainingData.source.dataset}" target="_blank" rel="noopener">Explore the training dataset ↗</a></p>${documentTaskGroups(trainingData.tasks,true)}</section>
     <section class="section reading" id="protocol">${sectionHead('Evaluation protocol')}<p>LIBERO-Pro evaluates robot-policy robustness while preserving the <strong>original task goal and feasibility</strong>. The held-out evaluation split contains <strong>eight tasks</strong>: two each from LIBERO-Spatial, LIBERO-Object, LIBERO-Goal and LIBERO-10.</p><p><strong>Static shifts</strong> are introduced at reset. <strong>Dynamic interventions</strong> are triggered during execution at task-relevant phases. Each case applies <strong>one perturbation</strong>. All evaluations are conducted with depth cameras disabled. RQ experiments and combined perturbation suites are excluded from this website’s leaderboard.</p></section>
@@ -597,7 +564,7 @@ function updateCurrentView(next, {anchor=false, top=false, replace=true}={}) {
     params=new URLSearchParams(next.search);
     document.title=defaultTitle;
     updateView(app,(renderers[page]||homePage)());
-    if(page==='docs'){bindDocumentMedia();bindResearchIndex(app.querySelector('#research-index'));}
+    if(page==='docs')bindDocumentMedia();
     bindRolloutPlayers();
     if(page==='leaderboard'&&perturbationChanged)revealPerturbationColumn();
     prepareDirectories();
@@ -678,12 +645,7 @@ function loadData(name) {
   return dataCache.get(name);
 }
 
-const pageTemplate=doc=>({
-  title:doc.title,
-  description:doc.querySelector('meta[name="description"]')?.content||'',
-  markup:doc.querySelector('#app').innerHTML,
-  aboutDocuments:new Map([...doc.querySelectorAll('template[data-about-document]')].map(template=>[template.dataset.aboutDocument,template.innerHTML]))
-});
+const pageTemplate=doc=>({title:doc.title,description:doc.querySelector('meta[name="description"]')?.content||'',markup:doc.querySelector('#app').innerHTML});
 const templates=new Map([[page,Promise.resolve(pageTemplate(document))]]);
 function loadTemplate(route) {
   if(!templates.has(route.page))templates.set(route.page,fetch(new URL(`${route.page}.html`,route.url)).then(async response=>{
@@ -697,10 +659,7 @@ async function preparePage(route) {
   const template=loadTemplate(route);
   if(['report','community'].includes(route.page))return template;
   [catalogue,results,{tasks},assets,designs,people,publication]=await Promise.all(['catalogue','results','tasks','model-assets','task-designs','people','publication'].map(loadData));
-  if(route.page==='docs'){
-    [trainingData,trainingMedia]=await Promise.all(['training-tasks','training-media'].map(loadData));
-    aboutDocuments=(await template).aboutDocuments;
-  }
+  if(route.page==='docs')[trainingData,trainingMedia]=await Promise.all(['training-tasks','training-media'].map(loadData));
   if(route.page==='index')[upcomingModels,news]=await Promise.all(['upcoming-models','news'].map(loadData));
   if(['model','perturbation','task'].includes(route.page))modelRollouts=await loadData('model-rollouts');
   if(route.page==='model')modelProfiles=await loadData('model-profiles');
@@ -732,7 +691,8 @@ function mountPage(route,template) {
   const releases=[bindHomeMotion(),bindHomePresentation(),bindHomeNews(),bindHomeFilm()];
   releasePage=()=>releases.forEach(release=>release?.());
   if(page==='index')bindTaxonomy(catalogue);
-  if(page==='docs'){bindDocumentMedia();bindResearchIndex(app.querySelector('#research-index'));}
+  if(page==='report')bindResearchIndex(app.querySelector('#research-index'));
+  if(page==='docs')bindDocumentMedia();
   bindRolloutPlayers();
   if(page==='leaderboard'){
     capabilities.bind(ids=>{
