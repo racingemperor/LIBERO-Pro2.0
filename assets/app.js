@@ -8,7 +8,7 @@ import {createCapabilities} from './capabilities.js?v=20261215-wam';
 import {bindRolloutPlayers} from './rollout-players.js';
 import {rolloutMediaPaths} from './rollout-media.js?v=20261212-cloudrobo';
 import {trainingGallery,bindTrainingGallery} from './training-media.js';
-import {bindResearchIndex} from './research-index.js?v=20261216-report-sections';
+import {bindReportLists} from './report-lists.js?v=20261216-report-previews';
 
 const app = document.querySelector('#app');
 let page = document.body.dataset.page;
@@ -691,7 +691,7 @@ function mountPage(route,template) {
   const releases=[bindHomeMotion(),bindHomePresentation(),bindHomeNews(),bindHomeFilm()];
   releasePage=()=>releases.forEach(release=>release?.());
   if(page==='index')bindTaxonomy(catalogue);
-  if(page==='report')bindResearchIndex(app.querySelector('#research-index'));
+  if(page==='report')bindReportLists(app);
   if(page==='docs')bindDocumentMedia();
   bindRolloutPlayers();
   if(page==='leaderboard'){
