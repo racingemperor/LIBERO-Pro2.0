@@ -69,10 +69,12 @@ const tests = [
     await visit;
     if(!reduced)assert(content.getAnimations().some(animation=>Number(animation.effect?.getKeyframes()[0]?.opacity)===0),'Incoming fade is absent');
     assert(win().location.pathname.endsWith('/docs')&&win().location.search==='?version=1','Document version is not shareable');
+    assert(query('.benchmark-versions [aria-current="page"]')?.getAttribute('href').endsWith('?version=1'),'The selected 1.0 version is not highlighted');
     const logos=[...doc().querySelectorAll('.doc-paper-logos img')];
     assert(logos.length===5,'The original document must show all five institutions');
     await waitFor(()=>logos.every(logo=>logo.complete&&logo.naturalWidth>0),'original institution logos');
     await navigate(()=>click('.site-nav a[href="leaderboard.html?version=1"]'),()=>!!query('#original-baselines'));
+    assert(query('.benchmark-versions [aria-current="page"]')?.getAttribute('href').endsWith('?version=1'),'The 1.0 leaderboard button is not highlighted');
     const baselineRows=[...query('#original-baselines tbody').rows];
     assert(baselineRows.length===6,'Original baselines are missing');
     assert(baselineRows.map(row=>row.cells[0].textContent).join('')==='123123','Rankings must restart for each protocol');
@@ -100,6 +102,7 @@ const tests = [
     await click('#original-suite-scores > summary');
     assert(doc().documentElement.scrollWidth<=win().innerWidth,'The original leaderboard overflows the viewport');
     await navigate(()=>click(versionTwo),()=>!!query('#capabilities'));
+    assert(query('.benchmark-versions [aria-current="page"]')?.getAttribute('href')==='leaderboard','The 2.0 leaderboard button is not highlighted');
     assert(win().location.pathname.endsWith('/leaderboard')&&!win().location.search,'Leaderboard did not return to 2.0');
     await navigate(()=>win().history.back(),()=>!!query('#original-baselines'),{push:false});
     await load(win().location.href);

@@ -27,7 +27,7 @@ export function versionSwitch(page, active) {
   return '<nav class="benchmark-versions" aria-label="Benchmark version">' +
     versions.map(([version, label]) =>
       '<a class="button secondary" href="' + versionLink(page, version) + '"' +
-      (version === active ? ' aria-current="true"' : '') + '>' + label + '</a>'
+      (version === active ? ' aria-current="page"' : '') + '>' + label + '</a>'
     ).join('') + '</nav>';
 }
 
