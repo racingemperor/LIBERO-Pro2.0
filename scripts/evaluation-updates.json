@@ -10205,7 +10205,8 @@
       "validTrials": 10170,
       "invalidTrials": 0,
       "videoCount": 339,
-      "exclusions": []
+      "exclusions": [],
+      "independentlyRetested": false
     }
   },
   "cosmos-policy": {

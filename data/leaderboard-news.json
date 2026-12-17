@@ -1,6 +1,14 @@
 {
   "entries": [
     {
+      "date": "2026-12-17",
+      "text": "We now support Fi-1-Preview.",
+      "link": {
+        "label": "Explore Fi-1-Preview",
+        "url": "https://racingemperor.github.io/LIBERO-Pro2.0/model.html?id=fi-1-preview"
+      }
+    },
+    {
       "date": "2026-12-11",
       "text": "We now support GCWM-TCAM.",
       "link": {
