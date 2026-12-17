@@ -9,7 +9,7 @@ const colors = {
   'anchor-align':'#ac5a00', 'openvla-oft-w':'#537b7f', 'ript-vla':'#a03949', 'pi0':'#586371',
   'openvla':'#824394', 'nora':'#397849', 'univla':'#4966bd', 'pi0-fast':'#97694c',
   'cloudrobo-wm':'#643dc9', 'simvla':'#a44a1f', 'paravla':'#387b83', 'noe-0-preview':'#2872a1',
-  'gcwm-tcam':'#dc741a'
+  'gcwm-tcam':'#dc741a', 'fi-1-preview':'#c91156'
 };
 
 export function createCapabilities(models, assets, profiles, {esc, pct, modelUrl, updateView, displayType}) {
