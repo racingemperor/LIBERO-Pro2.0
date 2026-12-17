@@ -60,6 +60,13 @@ export function originalDocument() {
         <p><span><sup>4</sup> Wuhan University of Technology</span>
           <span><sup>5</sup> Lehigh University</span></p>
       </div>
+      <div class="doc-paper-logos">
+        <img src="assets/institutions/hust.webp" width="400" height="94" alt="Huazhong University of Science and Technology" decoding="async">
+        <img src="assets/institutions/harvard.webp" width="130" height="154" alt="Harvard University" decoding="async">
+        <img src="assets/institutions/mit.webp" width="290" height="154" alt="Massachusetts Institute of Technology" decoding="async">
+        <img src="assets/institutions/whut.webp" width="480" height="96" alt="Wuhan University of Technology" decoding="async">
+        <img src="assets/institutions/lehigh.webp" width="480" height="104" alt="Lehigh University" decoding="async">
+      </div>
     </header>
     <div class="paper-overview doc-overview" id="document-overview">
       <figure><img src="assets/paper/libero-pro-v1-overview.webp" width="2392" height="1449"
@@ -98,21 +105,40 @@ const sourceLink = (source, label = 'Source') => '<a class="text-link" href="' +
 const cell = text => '<td>' + text + '</td>';
 const rowTitle = text => '<th scope="row">' + escapeHtml(text) + '</th>';
 
+function baselineSummary(baselines) {
+  const rows = ['P5', 'P4'].flatMap(protocol => {
+    const models = baselines.filter(model => model.protocol === protocol).sort((a, b) => b.total - a.total);
+    return models.map(model => {
+      const averages = axes.map((_, axis) => {
+        const rates = model.rows.map(row => row[axis]);
+        return rates.every(Number.isFinite)
+          ? Math.round(10 * rates.reduce((sum, rate) => sum + rate, 0) / rates.length) / 10
+          : null;
+      });
+      const rank = models.findIndex(entry => entry.total === model.total) + 1;
+      return '<tr>' + cell(rank) + '<th class="model-cell" scope="row">' + escapeHtml(model.model) + '</th>' +
+        cell(protocol) + '<td class="average"><strong>' + score(model.total) + '</strong></td>' +
+        averages.map(value => cell(score(value))).join('') + '</tr>';
+    });
+  }).join('');
+  return '<p class="table-note">Official baselines ranked within each protocol. Total is the published score. Perturbation columns average the four suites.</p>' +
+    dataTable('Official model comparison', columns(['#', 'Model', 'Protocol', 'Total', ...axes]), rows);
+}
+
 function officialBaselines(baselines) {
   const header = '<tr><th scope="col" rowspan="2">Model</th><th scope="col" rowspan="2">Protocol</th>' +
     '<th scope="col" rowspan="2">Total</th>' + suites.map(name => '<th scope="colgroup" colspan="5">' + name + '</th>').join('') + '</tr>' +
     columns(suites.flatMap(() => axes));
   const rows = baselines.map(model => '<tr>' + rowTitle(model.model) + cell(model.protocol) +
     cell('<strong>' + score(model.total) + '</strong>') + model.rows.flat().map(value => cell(score(value))).join('') + '</tr>').join('');
-  return '<p class="table-note">Six original baselines. The totals reproduce the original release table. P4 totals cover four perturbations.</p>' +
-    dataTable('Original author baselines', header, rows) + '<p>' + sourceLink(originalRepository, 'Official baseline table') + '</p>';
+  return dataTable('Official scores by suite', header, rows) +
+    '<p>' + sourceLink(originalRepository, 'Official baseline table') + '</p>';
 }
 
 function byProtocol(entries, table) {
   return Object.entries(protocols).map(([protocol, title]) => {
     const group = entries.filter(entry => entry.protocol === protocol);
-    return '<details class="original-result-group"' + (protocol === 'P5' ? ' open' : '') + '><summary>' +
-      protocol + ' · ' + title + ' <span class="count-label">' + group.length + ' results</span></summary>' +
+    return '<details class="original-result-group"><summary>' + protocol + ' · ' + title + ' <span class="count-label">' + group.length + ' results</span></summary>' +
       table(group, protocol) + '</details>';
   }).join('');
 }
@@ -161,15 +187,19 @@ function resultMatrices(matrices, works) {
 }
 
 export function originalLeaderboard(data, layout) {
-  const sections = [
-    ['original-baselines', 'Official baselines', () => officialBaselines(data.baselines)],
-    ['author-results', 'Results reported by authors', () => authorResults(data.works)],
-    ['third-party-baselines', 'Third-party baselines', () => thirdPartyResults(data.thirdparty)],
-    ['result-breakdowns', 'Result breakdowns', () => resultMatrices(data.matrices, data.works)]
+  const details = [
+    ['original-suite-scores', 'Official scores by suite', officialBaselines(data.baselines)],
+    ['author-results', 'Results reported by authors', authorResults(data.works)],
+    ['third-party-baselines', 'Third-party baselines', thirdPartyResults(data.thirdparty)],
+    ['result-breakdowns', 'Result breakdowns', resultMatrices(data.matrices, data.works)]
   ];
-  return layout(leaderboardHeader('1') + sections.map(([id, title, render]) =>
-    '<section class="section original-results" id="' + id + '"><div class="section-head"><h2>' +
-    title + '</h2></div>' + render() + '</section>'
-  ).join(''), sections.map(([id, title]) => [id, title]));
+  return layout(leaderboardHeader('1') +
+    '<section class="section original-results" id="original-baselines"><div class="section-head"><h2>Model comparison</h2></div>' +
+    baselineSummary(data.baselines) + '</section>' +
+    '<section class="section original-results" id="additional-results"><div class="section-head"><h2>Detailed results</h2></div>' +
+    details.map(([id, title, content]) =>
+      '<details class="original-result-group" id="' + id + '"><summary>' + title + '</summary>' + content + '</details>'
+    ).join('') + '</section>',
+    [['original-baselines', 'Model comparison'], ['additional-results', 'Detailed results']]);
 }
 
