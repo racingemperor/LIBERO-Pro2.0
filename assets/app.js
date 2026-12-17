@@ -9,7 +9,7 @@ import {bindRolloutPlayers} from './rollout-players.js';
 import {rolloutMediaPaths} from './rollout-media.js?v=20261212-cloudrobo';
 import {trainingGallery,bindTrainingGallery} from './training-media.js';
 import {bindReportLists} from './report-lists.js?v=20261216-report-previews';
-import {aboutOriginalLink,benchmarkVersion,leaderboardHeader,originalDocument,originalLeaderboard} from './benchmark-versions.js?v=20261217-versions';
+import {aboutOriginalLink,benchmarkVersion,leaderboardHeader,originalDocument,originalLeaderboard} from './benchmark-versions.js?v=20261217-v1-cover';
 
 const app = document.querySelector('#app');
 const isVersionedPage = page => page==='docs'||page==='leaderboard';

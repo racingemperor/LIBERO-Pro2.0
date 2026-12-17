@@ -47,9 +47,27 @@ export function aboutOriginalLink() {
 }
 
 export function originalDocument() {
-  return '<header class="page-head"><h1>About LIBERO-PRO (1.0)</h1>' +
-    '<p>The original LIBERO-PRO benchmark evaluates how vision-language-action models generalize from familiar LIBERO tasks to modified instructions, objects and simulation environments.</p></header>' +
-    '<section class="section reading" id="original-task-design"><div class="section-head"><h2>Task design</h2></div>' +
+  return `<header class="doc-paper-header">
+      <h1>LIBERO-Pro: Towards Robust and Fair Evaluation of Vision-Language-Action Models Beyond Memorization</h1>
+      <div class="doc-paper-authors" aria-label="Authors">
+        <p>Xueyang Zhou<sup>1</sup>, Yangming Xu<sup>1</sup>, Guiyao Tie<sup>1</sup>, Yongchao Chen<sup>2,3</sup>,
+          Guowen Zhang<sup>1</sup>, Duanfeng Chu<sup>4</sup>, Pan Zhou<sup>1</sup>, Lichao Sun<sup>5</sup></p>
+      </div>
+      <div class="doc-paper-affiliations" aria-label="Affiliations">
+        <p><span><sup>1</sup> Huazhong University of Science and Technology</span>
+          <span><sup>2</sup> Harvard University</span>
+          <span><sup>3</sup> Massachusetts Institute of Technology</span></p>
+        <p><span><sup>4</sup> Wuhan University of Technology</span>
+          <span><sup>5</sup> Lehigh University</span></p>
+      </div>
+    </header>
+    <div class="paper-overview doc-overview" id="document-overview">
+      <figure><img src="assets/paper/libero-pro-v1-overview.webp" width="2392" height="1449"
+        alt="LIBERO-PRO benchmark overview and examples of evaluation perturbations" decoding="async"></figure>
+    </div>
+    <section class="section reading" id="original-task-design">
+      <div class="section-head"><h2>Task design</h2></div>
+      <p>The original LIBERO-PRO benchmark evaluates how vision-language-action models generalize from familiar LIBERO tasks to modified instructions, objects and simulation environments.</p>` +
     '<p>Variations are built on LIBERO-Object, LIBERO-Spatial, LIBERO-Goal and LIBERO-10. The benchmark uses five dimensions:</p>' +
     '<dl class="design-facts">' + [
       ['Obj · Object', 'Change object appearance, color or scale, such as replacing a red cup with a yellow one.'],
