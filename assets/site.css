@@ -6,7 +6,7 @@
 html{scroll-behavior:auto}.section{scroll-margin-top:0}.news-section{padding:25px 0}.news-section .section-head{margin-bottom:8px}.reading .table-scroll{margin-top:20px}.reading .table-scroll table{min-width:570px;margin-top:0}.reading .table-scroll td{white-space:normal}.leaderboard-table .score-cell a:focus-visible{outline-offset:1px}
 .leaderboard-table thead th{vertical-align:middle;white-space:nowrap}
 .leaderboard-table tbody .rank-column{box-sizing:border-box;min-width:30px;text-align:center}
-.rank-trophy{display:block;margin-inline:auto;width:auto;height:32px}
+.rank-trophy{display:block;margin-inline:auto;width:18px;height:28px}
 .leaderboard-table thead th[aria-sort]{background:rgba(34,115,111,.2);color:#194742}
 .perturbation-table{--rank-width:36px;--model-width:184px;table-layout:fixed;width:max-content;min-width:100%;border-collapse:separate;border-spacing:0}
 .perturbation-table th,.perturbation-table td{box-sizing:border-box}

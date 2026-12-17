@@ -157,7 +157,7 @@ const rankTrophies = ['gold','silver','bronze'];
 function leaderboardRank(rank) {
   const trophy = rankTrophies[rank-1];
   return trophy
-    ? `<img class="rank-trophy" src="assets/icons/f1-british-gp-${trophy}.png" width="18" height="32" alt="${rank}" title="Rank ${rank}">`
+    ? `<img class="rank-trophy" src="assets/icons/f1-british-gp-${trophy}.png" width="18" height="28" alt="${rank}" title="Rank ${rank}">`
     : rank;
 }
 
