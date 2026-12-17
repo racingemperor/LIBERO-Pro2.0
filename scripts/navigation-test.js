@@ -84,6 +84,10 @@ const tests = [
     assert(query('#author-results .table-note').textContent.includes('392 results'),'Missing reported scores');
     assert(query('#third-party-baselines .table-note').textContent.includes('88 comparison results'),'Missing third-party scores');
     assert(doc().querySelectorAll('#result-breakdowns details').length===56,'Missing result breakdowns');
+    await click('#original-suite-scores > summary');
+    assert(doc().querySelector('#original-suite-scores').open,'Official suite scores could not be expanded');
+    assert(query('#original-suite-scores .table-scroll').scrollWidth>query('#original-suite-scores .table-scroll').clientWidth,'Official score table has no horizontal scroll area');
+    await click('#original-suite-scores > summary');
     assert(doc().documentElement.scrollWidth<=win().innerWidth,'The original leaderboard overflows the viewport');
     assert(doc().querySelectorAll('#author-results tbody tr').length===392,'Not all author scores are accessible');
     assert(doc().querySelectorAll('#third-party-baselines tbody tr').length===88,'Not all third-party scores are accessible');
