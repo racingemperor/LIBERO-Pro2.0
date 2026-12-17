@@ -682,10 +682,9 @@ body[data-page=report],body[data-page=community]{background:#f8fafc}
 /* Benchmark versions and original results */
 .benchmark-header p{font-size:14px}
 .benchmark-versions,.benchmark-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:14px}
-.benchmark-versions a.button[aria-current=page]{border-color:var(--blue);color:#fff;background:var(--blue);box-shadow:0 2px 8px #2457c540}
-.benchmark-versions a.button[aria-current=page]::before{content:'✓';font-size:13px;font-weight:800}
+.benchmark-versions a.button[aria-current=page]{border-color:var(--blue);color:#fff;background:var(--blue)}
 .benchmark-versions a.button[aria-current=page]:hover{color:#fff;background:#1647ab}
-:root[data-theme=dark] .benchmark-versions a.button[aria-current=page]{border-color:#5586d4;color:#fff;background:#346dc8;box-shadow:0 2px 8px #0006}
+:root[data-theme=dark] .benchmark-versions a.button[aria-current=page]{border-color:#5586d4;color:#fff;background:#346dc8}
 :root[data-theme=dark] .benchmark-versions a.button[aria-current=page]:hover{color:#fff;background:#417bd5}
 .benchmark-version-docs{display:inline-block;margin-top:14px}
 .original-results .table-note{margin-bottom:12px}
