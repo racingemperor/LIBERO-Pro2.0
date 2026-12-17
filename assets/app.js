@@ -1,15 +1,15 @@
 import {baseScore, summaryScore, deltaScore} from './scores.js';
-import {updateSiteNavigation} from './site-navigation.js?v=20261217-versions';
+import {updateSiteNavigation} from './site-navigation.js?v=20261217-switch-performance';
 import {homeShowcase, homeGallery, homeModels, homeNews, homeFilm, perturbationClip, bindHomeFilm, bindHomeNews, bindHomeMotion, bindHomePresentation} from './home.js';
 import {taxonomyFigure, bindTaxonomy} from './taxonomy.js';
 import {updateView} from './navigation.js';
-import {createSiteRouter,siteRoute,isSiteLink} from './site-router.js?v=20261217-versions';
+import {createSiteRouter,siteRoute,isSiteLink} from './site-router.js?v=20261217-switch-performance';
 import {createCapabilities} from './capabilities.js?v=20261215-wam';
 import {bindRolloutPlayers} from './rollout-players.js';
 import {rolloutMediaPaths} from './rollout-media.js?v=20261212-cloudrobo';
 import {trainingGallery,bindTrainingGallery} from './training-media.js';
 import {bindReportLists} from './report-lists.js?v=20261216-report-previews';
-import {aboutOriginalLink,benchmarkVersion,leaderboardHeader,originalDocument,originalLeaderboard} from './benchmark-versions.js?v=20261217-v1-layout';
+import {aboutOriginalLink,benchmarkVersion,bindOriginalResults,leaderboardHeader,originalDocument,originalLeaderboard} from './benchmark-versions.js?v=20261217-switch-performance';
 
 const app = document.querySelector('#app');
 const isVersionedPage = page => page==='docs'||page==='leaderboard';
@@ -720,6 +720,7 @@ function mountPage(route,template) {
   if(page==='index')bindTaxonomy(catalogue);
   if(page==='report')bindReportLists(app);
   if(page==='docs')bindDocumentMedia();
+  if(page==='leaderboard'&&version==='1')releases.push(bindOriginalResults(app,template.originalResults));
   bindRolloutPlayers();
   if(page==='leaderboard'&&version==='2'){
     capabilities.bind(ids=>{

@@ -78,19 +78,27 @@ const tests = [
     assert(baselineRows.map(row=>row.cells[0].textContent).join('')==='123123','Rankings must restart for each protocol');
     const details=[...doc().querySelectorAll('#additional-results > details')];
     assert(details.length===4&&details.every(section=>!section.open),'Detailed results should be collapsed on entry');
+    assert(details.every(section=>section.children.length===1),'Collapsed detail tables were rendered eagerly');
     click('#author-results > summary');
     assert(query('#author-results').open,'Detailed author scores could not be opened');
-    click('#author-results > summary');
+    await waitFor(()=>!!query('#author-results .table-note'),'Author scores did not render on demand');
     assert(query('#author-results .table-note').textContent.includes('392 results'),'Missing reported scores');
+    const authorProtocols=[...query('#author-results').querySelectorAll('details[data-original-protocol]')];
+    assert(authorProtocols.length===8&&authorProtocols.every(section=>!section.open),'Author results should be split into closed protocol groups');
+    click('#third-party-baselines > summary');
+    await waitFor(()=>!!query('#third-party-baselines .table-note'),'Third-party scores did not render on demand');
     assert(query('#third-party-baselines .table-note').textContent.includes('88 comparison results'),'Missing third-party scores');
-    assert(doc().querySelectorAll('#result-breakdowns details').length===56,'Missing result breakdowns');
-    await click('#original-suite-scores > summary');
+    assert(query('#third-party-baselines').querySelectorAll('details[data-original-protocol]').length===8,'Third-party protocol groups are missing');
+    click('#result-breakdowns > summary');
+    await waitFor(()=>doc().querySelectorAll('#result-breakdowns details[data-original-matrix]').length===56,'Result breakdown indexes did not render');
+    assert([...query('#result-breakdowns').querySelectorAll('details[data-original-matrix]')].every(section=>section.children.length===1),'Matrix details rendered eagerly');
+    click('#result-breakdowns details[data-original-matrix] > summary');
+    await waitFor(()=>query('#result-breakdowns .table-scroll'),'The selected result breakdown did not render');
+    click('#original-suite-scores > summary');
+    await waitFor(()=>query('#original-suite-scores .table-scroll')?.scrollWidth>query('#original-suite-scores .table-scroll')?.clientWidth,'Official suite scores did not render on demand');
     assert(doc().querySelector('#original-suite-scores').open,'Official suite scores could not be expanded');
-    assert(query('#original-suite-scores .table-scroll').scrollWidth>query('#original-suite-scores .table-scroll').clientWidth,'Official score table has no horizontal scroll area');
     await click('#original-suite-scores > summary');
     assert(doc().documentElement.scrollWidth<=win().innerWidth,'The original leaderboard overflows the viewport');
-    assert(doc().querySelectorAll('#author-results tbody tr').length===392,'Not all author scores are accessible');
-    assert(doc().querySelectorAll('#third-party-baselines tbody tr').length===88,'Not all third-party scores are accessible');
     await navigate(()=>click(versionTwo),()=>!!query('#capabilities'));
     assert(win().location.pathname.endsWith('/leaderboard')&&!win().location.search,'Leaderboard did not return to 2.0');
     await navigate(()=>win().history.back(),()=>!!query('#original-baselines'),{push:false});
@@ -98,6 +106,14 @@ const tests = [
     assert(query('#original-baselines'),'Reload lost the leaderboard version');
     await navigate(()=>click('.site-nav a[href="docs.html?version=1"]'),()=>!!query('#original-task-design'));
     await navigate(()=>click(versionTwo),()=>!!query('#about-libero-pro'));
+    await navigate(()=>click('.site-nav a[href="leaderboard.html"]'),()=>!!query('#capabilities'));
+    const rapidSwitch=navigate(()=>{
+      for(let index=0;index<12;index++)click(index%2===0?versionTwo:versionOne);
+      click(versionOne);
+    },()=>!!query('#original-baselines')&&win().location.search==='?version=1');
+    await rapidSwitch;
+    await waitFor(()=>!query('#app[aria-busy="true"]'),'rapid version switches to settle');
+    assert([...doc().querySelectorAll('#additional-results > details')].every(section=>section.children.length===1),'Rapid switching rendered hidden detail tables');
     await navigate(()=>click('.brand'),()=>!!query('#home-title'));
     assert(win().location.pathname===new URL('../',location.href).pathname,'Home still shows a file name');
   }],

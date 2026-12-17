@@ -39,7 +39,7 @@ function restorePosition(position) {
 
 export function createSiteRouter({prepare,render,anchor,shouldFade}) {
   let revision=0,renderedURL=location.href,scheduled=0;
-  let fade;
+  let fade,pendingNavigation,navigationTask;
   const app=document.querySelector('#app');
   const status=()=>document.querySelector('#view-status');
   history.scrollRestoration='manual';
@@ -50,22 +50,18 @@ export function createSiteRouter({prepare,render,anchor,shouldFade}) {
   }
   function cancel() {
     revision++;
+    pendingNavigation=null;
     fade?.cancel();
     app.removeAttribute('aria-busy');
+    if(status())status().textContent=document.title+' loaded.';
   }
   function updated() {
     renderedURL=location.href;remember();
   }
-  async function navigate(value,{pop=false,position=null,replace=false}={}) {
-    const route=siteRoute(value);
-    if(!route)return;
-    const ticket=++revision;
-    fade?.cancel();
+  async function processNavigation({route,pop,position,replace,ticket}) {
     const animate=app.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&
       shouldFade?.(siteRoute(renderedURL),route);
     let outgoing;
-    app.setAttribute('aria-busy','true');
-    if(status())status().textContent='Loading page…';
     try {
       const data=await prepare(route);
       if(ticket!==revision)return;
@@ -95,18 +91,41 @@ export function createSiteRouter({prepare,render,anchor,shouldFade}) {
       place();
       // ResizeObservers finish chart/directory layout before restoring nested scroll.
       requestAnimationFrame(()=>{place();remember();});
-      if(status())status().textContent=`${document.title} loaded.`;
-      return true;
+      if(status())status().textContent=document.title+' loaded.';
     } catch(error) {
       if(ticket!==revision)return;
       console.error(error);
       if(status())status().textContent='Page could not be loaded. Please try again.';
       if(pop)history.replaceState(history.state,'',renderedURL);
-      return false;
     } finally {
       outgoing?.cancel();
       if(ticket===revision)app.removeAttribute('aria-busy');
     }
+  }
+  async function processPending() {
+    while(pendingNavigation){
+      const request=pendingNavigation;
+      pendingNavigation=null;
+      await processNavigation(request);
+    }
+  }
+  function startNavigationTask() {
+    if(navigationTask)return;
+    navigationTask=processPending().finally(()=>{
+      navigationTask=null;
+      if(pendingNavigation)startNavigationTask();
+    });
+  }
+  function navigate(value,{pop=false,position=null,replace=false}={}) {
+    const route=siteRoute(value);
+    if(!route)return;
+    const ticket=++revision;
+    fade?.cancel();
+    pendingNavigation={route,pop,position,replace,ticket};
+    app.setAttribute('aria-busy','true');
+    if(status())status().textContent='Loading page…';
+    startNavigationTask();
+    return navigationTask;
   }
   window.addEventListener('popstate',event=>navigate(location.href,{pop:true,position:event.state?.[stateKey]||{left:0,top:0}}));
   document.addEventListener('scroll',event=>{

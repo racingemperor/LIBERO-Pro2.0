@@ -135,70 +135,115 @@ function officialBaselines(baselines) {
     '<p>' + sourceLink(originalRepository, 'Official baseline table') + '</p>';
 }
 
-function byProtocol(entries, table) {
+function byProtocol(entries) {
   return Object.entries(protocols).map(([protocol, title]) => {
-    const group = entries.filter(entry => entry.protocol === protocol);
-    return '<details class="original-result-group"><summary>' + protocol + ' · ' + title + ' <span class="count-label">' + group.length + ' results</span></summary>' +
-      table(group, protocol) + '</details>';
+    const count = entries.filter(entry => entry.protocol === protocol).length;
+    return '<details class="original-result-group" data-original-protocol="' + protocol + '"><summary>' +
+      protocol + ' · ' + title + ' <span class="count-label">' + count + ' results</span></summary></details>';
   }).join('');
 }
 
+function authorProtocolResults(works, protocol) {
+  const entries = works.flatMap(work => work.variants
+    .filter(variant => variant.protocol === protocol)
+    .map(variant => ({work, variant})));
+  const rows = entries.map(({work, variant}) => {
+    const fields = [
+      ['Result note', variant.note], ['Coverage', work.scope], ['Training and adaptation', work.adaptation],
+      ['Context', work.notes], ['Source location', work.location]
+    ];
+    const settings = '<details><summary>Settings</summary><dl>' + fields.filter(([, value]) => value)
+      .map(([label, value]) => '<dt>' + label + '</dt><dd lang="zh-Hans">' + escapeHtml(value) + '</dd>').join('') + '</dl></details>';
+    return '<tr>' + rowTitle(work.name) + cell(escapeHtml(variant.label)) +
+      cell(score(variant.score) + (variant.computed ? '<small class="original-computed">Recalculated</small>' : '')) +
+      cell(sourceLink(variant.source || work.source) + settings) + '</tr>';
+  }).join('');
+  return dataTable(protocol + ' results reported by authors',
+    columns(['Work', 'Variant or metric', 'Result', 'Evaluation details']), rows);
+}
+
 function authorResults(works) {
-  const entries = works.flatMap(work => work.variants.map(variant => ({work, variant, protocol: variant.protocol})));
+  const entries = works.flatMap(work => work.variants.map(variant => ({protocol: variant.protocol})));
   return '<p class="table-note">' + entries.length + ' results from ' + works.length +
-    ' papers and projects. Check each entry’s settings before comparing results.</p>' +
-    byProtocol(entries, (group, protocol) => dataTable(protocol + ' results reported by authors',
-      columns(['Work', 'Variant or metric', 'Result', 'Evaluation details']),
-      group.map(({work, variant}) => {
-        const fields = [
-          ['Result note', variant.note], ['Coverage', work.scope], ['Training and adaptation', work.adaptation],
-          ['Context', work.notes], ['Source location', work.location]
-        ];
-        const settings = '<details><summary>Settings</summary><dl>' + fields.filter(([, value]) => value)
-          .map(([label, value]) => '<dt>' + label + '</dt><dd lang="zh-Hans">' + escapeHtml(value) + '</dd>').join('') + '</dl></details>';
-        return '<tr>' + rowTitle(work.name) + cell(escapeHtml(variant.label)) +
-          cell(score(variant.score) + (variant.computed ? '<small class="original-computed">Recalculated</small>' : '')) +
-          cell(sourceLink(variant.source || work.source) + settings) + '</tr>';
-      }).join('')));
+    ' papers and projects. Check each entry’s settings before comparing results.</p>' + byProtocol(entries);
+}
+
+function thirdPartyProtocolResults(entries, protocol) {
+  const rows = entries.filter(entry => entry.protocol === protocol).map(entry =>
+    '<tr>' + rowTitle(entry.model) + cell(score(entry.score)) +
+    cell(sourceLink(entry.source, entry.reporter)) +
+    cell('<span lang="zh-Hans">' + escapeHtml(entry.note) + '</span>') + '</tr>').join('');
+  return dataTable(protocol + ' third-party baselines',
+    columns(['Model', 'Result', 'Reported by', 'Evaluation notes']), rows);
 }
 
 function thirdPartyResults(entries) {
   return '<p class="table-note">' + entries.length + ' comparison results reported by other research teams.</p>' +
-    byProtocol(entries, (group, protocol) => dataTable(protocol + ' third-party baselines',
-      columns(['Model', 'Result', 'Reported by', 'Evaluation notes']),
-      group.map(entry => '<tr>' + rowTitle(entry.model) + cell(score(entry.score)) +
-        cell(sourceLink(entry.source, entry.reporter)) + cell('<span lang="zh-Hans">' + escapeHtml(entry.note) + '</span>') + '</tr>').join('')));
+    byProtocol(entries);
+}
+
+function matrixResult(matrix, works) {
+  const work = works.find(entry => entry.id === matrix.work_id);
+  const denominators = matrix.row_denominators;
+  const headers = columns(['Setting', ...matrix.axis_order, ...(denominators ? ['Reported trials'] : [])]);
+  const rows = matrix.rows.map((values, index) => '<tr>' + rowTitle(matrix.suite_order[index]) +
+    values.map(value => cell(score(value))).join('') +
+    (denominators ? cell(escapeHtml(denominators[index])) : '') + '</tr>').join('');
+  return dataTable(matrix.label, headers, rows) + '<p>' + sourceLink(work.source) + '</p>';
 }
 
 function resultMatrices(matrices, works) {
-  const byId = new Map(works.map(work => [work.id, work]));
   return '<p class="table-note">' + matrices.length + ' tables with the original result breakdowns.</p>' +
-    matrices.map(matrix => {
-      const work = byId.get(matrix.work_id);
-      const denominators = matrix.row_denominators;
-      const headers = columns(['Setting', ...matrix.axis_order, ...(denominators ? ['Reported trials'] : [])]);
-      const rows = matrix.rows.map((values, index) => '<tr>' + rowTitle(matrix.suite_order[index]) +
-        values.map(value => cell(score(value))).join('') +
-        (denominators ? cell(escapeHtml(denominators[index])) : '') + '</tr>').join('');
-      return '<details class="original-result-group"><summary>' + escapeHtml(work.name) +
-        ' · ' + escapeHtml(matrix.label) + '</summary>' +
-        dataTable(matrix.label, headers, rows) + '<p>' + sourceLink(work.source) + '</p></details>';
+    matrices.map((matrix, index) => {
+      const work = works.find(entry => entry.id === matrix.work_id);
+      return '<details class="original-result-group" data-original-matrix="' + index + '"><summary>' +
+        escapeHtml(work.name) + ' · ' + escapeHtml(matrix.label) + '</summary></details>';
     }).join('');
+}
+
+export function bindOriginalResults(root, data) {
+  const sections = {
+    'original-suite-scores': () => officialBaselines(data.baselines),
+    'author-results': () => authorResults(data.works),
+    'third-party-baselines': () => thirdPartyResults(data.thirdparty),
+    'result-breakdowns': () => resultMatrices(data.matrices, data.works)
+  };
+  const handleToggle = event => {
+    const section = event.target;
+    if (!section.matches('details[data-original-results],details[data-original-protocol],details[data-original-matrix]') ||
+      !section.open || section.dataset.loaded) return;
+    let markup;
+    if (section.hasAttribute('data-original-results')) {
+      markup = sections[section.dataset.originalResults]();
+    } else if (section.hasAttribute('data-original-protocol')) {
+      const protocol = section.dataset.originalProtocol;
+      const category = section.closest('details[data-original-results]')?.dataset.originalResults;
+      markup = category === 'author-results'
+        ? authorProtocolResults(data.works, protocol)
+        : thirdPartyProtocolResults(data.thirdparty, protocol);
+    } else {
+      markup = matrixResult(data.matrices[Number(section.dataset.originalMatrix)], data.works);
+    }
+    section.insertAdjacentHTML('beforeend', markup);
+    section.dataset.loaded = 'true';
+  };
+  root.addEventListener('toggle', handleToggle, true);
+  return () => root.removeEventListener('toggle', handleToggle, true);
 }
 
 export function originalLeaderboard(data, layout) {
   const details = [
-    ['original-suite-scores', 'Official scores by suite', officialBaselines(data.baselines)],
-    ['author-results', 'Results reported by authors', authorResults(data.works)],
-    ['third-party-baselines', 'Third-party baselines', thirdPartyResults(data.thirdparty)],
-    ['result-breakdowns', 'Result breakdowns', resultMatrices(data.matrices, data.works)]
+    ['original-suite-scores', 'Official scores by suite'],
+    ['author-results', 'Results reported by authors'],
+    ['third-party-baselines', 'Third-party baselines'],
+    ['result-breakdowns', 'Result breakdowns']
   ];
   return layout(leaderboardHeader('1') +
     '<section class="section original-results" id="original-baselines"><div class="section-head"><h2>Model comparison</h2></div>' +
     baselineSummary(data.baselines) + '</section>' +
     '<section class="section original-results" id="additional-results"><div class="section-head"><h2>Detailed results</h2></div>' +
-    details.map(([id, title, content]) =>
-      '<details class="original-result-group" id="' + id + '"><summary>' + title + '</summary>' + content + '</details>'
+    details.map(([id, title]) =>
+      '<details class="original-result-group" id="' + id + '" data-original-results="' + id + '"><summary>' + title + '</summary></details>'
     ).join('') + '</section>',
     [['original-baselines', 'Model comparison'], ['additional-results', 'Detailed results']]);
 }
