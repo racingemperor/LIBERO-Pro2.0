@@ -153,6 +153,14 @@ function chart(mode,limit=14,models=null) {
   return `<div class="chart-panel ${mode}"><h3>${modeLabel(mode)} shifts</h3><div class="chart-axis" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></div><div class="bar-chart" aria-label="${modeLabel(mode)} success rates">${entries.map(m=>`<a class="bar-row" href="${modelUrl(m,{mode})}" aria-label="${esc(m.name)}, ${mode} success rate ${pct(summaryScore(m,mode).average)}"><span class="bar-name">${logo(m)}${esc(m.name)}</span><span class="bar-track" aria-hidden="true"><i class="bar-fill" style="width:${100*summaryScore(m,mode).average}%"></i></span><span class="bar-value">${(summaryScore(m,mode).average*100).toFixed(1)}</span></a>`).join('')}</div></div>`;
 }
 
+const rankTrophies = ['gold','silver','bronze'];
+function leaderboardRank(rank) {
+  const trophy = rankTrophies[rank-1];
+  return trophy
+    ? `<img class="rank-trophy" src="assets/icons/f1-british-gp-${trophy}.png" width="18" height="32" alt="${rank}" title="Rank ${rank}">`
+    : rank;
+}
+
 function leaderboardTable(mode,models,sort='average',ascending=false) {
   const sortButton=(key,label)=>`<button data-sort="${key}" aria-label="Sort by ${label}">${label}${sort===key?(ascending?' ↑':' ↓'):''}</button>`;
   const domainHeaders=catalogue.categories.map(c=>`<th scope="col" ${sort===c.id?`aria-sort="${ascending?'ascending':'descending'}"`:''}>${sortButton(c.id,c.name)}</th>`).join('');
@@ -162,7 +170,7 @@ function leaderboardTable(mode,models,sort='average',ascending=false) {
   return `<div class="table-scroll" tabindex="0" role="region" aria-label="${modeLabel(mode)} leaderboard, horizontally scrollable"><table class="leaderboard-table"><thead><tr><th scope="col">#</th><th scope="col">Model</th><th scope="col" class="team-cell">Team</th><th scope="col">Type</th><th scope="col" ${sort==='average'?`aria-sort="${ascending?'ascending':'descending'}"`:''}>${sortButton('average','Average')}</th>${domainHeaders}<th scope="col" ${sort==='base'?`aria-sort="${ascending?'ascending':'descending'}"`:''}>${sortButton('base','Base')}</th><th scope="col" ${sort==='delta'?`aria-sort="${ascending?'ascending':'descending'}"`:''}>${sortButton('delta','Δ (pp)')}</th><th scope="col">Details</th></tr></thead><tbody>${models.map((m,i)=>{
     const scores=rankingScores(m,mode);
     const delta=deltaScore(m,mode);
-    return `<tr data-href="${profile(m)}"><td>${i+1}</td><th scope="row" class="model-cell"><a class="model-link" href="${profile(m)}">${logo(m)}${leaderboardModelName(m)}</a></th><td class="team-cell"><span>${teamName(m)}</span></td><td>${tag(m)}</td><td class="average">${pct(scores.average)}</td>${catalogue.categories.map(c=>{
+    return `<tr data-href="${profile(m)}"><td class="rank-column">${leaderboardRank(i+1)}</td><th scope="row" class="model-cell"><a class="model-link" href="${profile(m)}">${logo(m)}${leaderboardModelName(m)}</a></th><td class="team-cell"><span>${teamName(m)}</span></td><td>${tag(m)}</td><td class="average">${pct(scores.average)}</td>${catalogue.categories.map(c=>{
       const v=scores.categories[c.id];
       return `<td class="score-cell"><a style="--heat:${Number.isFinite(v)?(.04+v*.22).toFixed(3):0}" href="${modelUrl(m,{mode:detailMode,category:c.id,perturbation:c[detailMode][0]},'rollouts')}" aria-label="${esc(m.name)}, ${c.name}, ${pct(v)}, view tasks">${pct(v)}</a></td>`;
     }).join('')}<td>${pct(baseScore(m))}</td><td class="delta">${delta===null?'—':`${delta>0?'+':''}${(delta*100).toFixed(1)}`}</td><td><a href="${profile(m)}" aria-label="View ${esc(m.name)} details">↗</a></td></tr>`;
@@ -204,7 +212,7 @@ function perturbationRankings() {
     <div class="table-scroll" tabindex="0" role="region" aria-label="${modeLabel(mode)} perturbation leaderboard, horizontally scrollable"><table class="leaderboard-table perturbation-table">
       <caption class="sr-only">${modeLabel(mode)} success rates by perturbation. Sorted by ${selected?esc(selected.id+' '+selected.name):'Average'}, ${asc?'ascending':'descending'}. Select a column heading to rank models or a score to view task details.</caption>
       <thead><tr><th scope="col" class="rank-column">#</th><th scope="col" class="model-column">Model</th><th scope="col" class="team-cell">Team</th><th scope="col">Type</th>${heading('average','Average')}${perturbations.map(p=>heading(p.id,p.id,p.id+' · '+p.name)).join('')}<th scope="col">Details</th></tr></thead>
-      <tbody>${entries.map((m,i)=>`<tr data-model="${m.id}" data-href="${profile(m)}"><td class="rank-column">${i+1}</td><th scope="row" class="model-cell model-column"><a class="model-link" href="${profile(m)}">${logo(m)}${leaderboardModelName(m)}</a></th><td class="team-cell"><span>${teamName(m)}</span></td><td>${tag(m)}</td><td class="average">${pct(summaryScore(m,mode).average)}</td>${perturbations.map(p=>{const v=directionRate(m,p);return `<td class="score-cell" data-perturbation="${p.id}"><a style="--heat:${v===null?0:(.04+v*.22).toFixed(3)}" href="${directionUrl(p,m)}" aria-label="${esc(m.name)}, ${p.id} ${esc(p.name)}, ${pct(v)}, view tasks">${pct(v)}</a></td>`;}).join('')}<td><a href="${profile(m)}" aria-label="View ${esc(m.name)} ${selected?selected.id:mode} details">↗</a></td></tr>`).join('')}</tbody>
+      <tbody>${entries.map((m,i)=>`<tr data-model="${m.id}" data-href="${profile(m)}"><td class="rank-column">${leaderboardRank(i+1)}</td><th scope="row" class="model-cell model-column"><a class="model-link" href="${profile(m)}">${logo(m)}${leaderboardModelName(m)}</a></th><td class="team-cell"><span>${teamName(m)}</span></td><td>${tag(m)}</td><td class="average">${pct(summaryScore(m,mode).average)}</td>${perturbations.map(p=>{const v=directionRate(m,p);return `<td class="score-cell" data-perturbation="${p.id}"><a style="--heat:${v===null?0:(.04+v*.22).toFixed(3)}" href="${directionUrl(p,m)}" aria-label="${esc(m.name)}, ${p.id} ${esc(p.name)}, ${pct(v)}, view tasks">${pct(v)}</a></td>`;}).join('')}<td><a href="${profile(m)}" aria-label="View ${esc(m.name)} ${selected?selected.id:mode} details">↗</a></td></tr>`).join('')}</tbody>
     </table></div>
     ${retestNote}
   </section>`;
