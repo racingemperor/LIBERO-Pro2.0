@@ -1,16 +1,19 @@
 import {baseScore, summaryScore, deltaScore} from './scores.js';
-import {updateSiteNavigation} from './site-navigation.js';
+import {updateSiteNavigation} from './site-navigation.js?v=20261217-versions';
 import {homeShowcase, homeGallery, homeModels, homeNews, homeFilm, perturbationClip, bindHomeFilm, bindHomeNews, bindHomeMotion, bindHomePresentation} from './home.js';
 import {taxonomyFigure, bindTaxonomy} from './taxonomy.js';
 import {updateView} from './navigation.js';
-import {createSiteRouter,siteRoute,isSiteLink} from './site-router.js';
+import {createSiteRouter,siteRoute,isSiteLink} from './site-router.js?v=20261217-versions';
 import {createCapabilities} from './capabilities.js?v=20261215-wam';
 import {bindRolloutPlayers} from './rollout-players.js';
 import {rolloutMediaPaths} from './rollout-media.js?v=20261212-cloudrobo';
 import {trainingGallery,bindTrainingGallery} from './training-media.js';
 import {bindReportLists} from './report-lists.js?v=20261216-report-previews';
+import {aboutOriginalLink,benchmarkVersion,leaderboardHeader,originalDocument,originalLeaderboard} from './benchmark-versions.js?v=20261217-versions';
 
 const app = document.querySelector('#app');
+const isVersionedPage = page => page==='docs'||page==='leaderboard';
+const routeVersion = route => isVersionedPage(route?.page) ? benchmarkVersion(route.url) : '2';
 let page = document.body.dataset.page;
 let params = new URLSearchParams(location.search);
 let defaultTitle = document.title;
@@ -168,7 +171,7 @@ function leaderboardPage() {
   const sort=['average','base','delta',...catalogue.categories.map(c=>c.id)].includes(params.get('sort'))?params.get('sort'):'average';
   const asc=params.get('order')==='asc';
   const entries=rankedModels(mode,type,sort,asc);
-  return layout(`${head('Leaderboard')}
+  return layout(`${leaderboardHeader('2')}
     ${homeNews(leaderboardNews.entries)}
     <section class="section" id="capabilities">${sectionHead('Model capabilities')}${capabilities.render(params)}</section>
     <section class="section" id="rankings">${sectionHead('Model comparison')}<div class="controls">${tabs(mode,m=>url('leaderboard',{...Object.fromEntries(params),mode:m,type,sort,order:asc?'asc':'desc'},'rankings'),['overall','static','dynamic'])}<label class="control">Model type <select data-query="type" data-anchor="rankings"><option value="all">All models</option>${['Mainstream VLA','World Action Models','Robustness-oriented'].map(t=>`<option value="${t}" ${type===t?'selected':''}>${filterTypeLabel(t)}</option>`).join('')}</select></label></div>${leaderboardTable(mode,entries,sort,asc)}</section>
@@ -281,12 +284,16 @@ function documentTaskGroups(entries,training=false) {
   return documentSuites.map(suite=>`<div class="doc-task-suite"><h3>${suiteLabel(suite)}</h3>${documentTaskList({entries:entries.filter(t=>t.suiteName===suite),training})}</div>`).join('');
 }
 
-function documentLayout(content) {
+function documentLayout(content, original=false) {
   const taskId=params.get('task'),trainingId=params.get('training'),perturbationId=params.get('perturbation'),trainDataId=params.get('train-data');
   const navLink=(href,label,active=false)=>`<a href="${href}" ${active?'aria-current="page"':''}>${label}</a>`;
   const taskGroup=(label,entries,key,selected,anchor)=>`<div class="doc-nav-group" data-task-split="${key}"><h2>${navLink(`docs.html#${anchor}`,label)}</h2>${documentSuites.map(suite=>`<details ${entries.find(t=>t.id===selected)?.suiteName===suite?'open':''}><summary>${suiteLabel(suite)}</summary>${entries.filter(t=>t.suiteName===suite).map(t=>navLink(url('docs',{[key]:t.id}),`<small>${t.taskId}</small> ${esc(t.instruction)}`,t.id===selected)).join('')}</details>`).join('')}</div>`;
   const perturbationGroup=(label,key,selected,anchor)=>`<div class="doc-nav-group" data-perturbation-section="${key}"><h2>${navLink(`docs.html#${anchor}`,label)}</h2>${catalogue.categories.map(c=>`<details data-domain="${c.id}" ${catalogue.perturbations.find(p=>p.id===selected)?.category===c.id?'open':''}><summary>${c.name}</summary>${['static','dynamic'].map(mode=>`<p class="doc-nav-mode">${modeLabel(mode)}</p>${directionsFor(mode,c.id).map(p=>navLink(url('docs',{[key]:p.id}),`<small>${p.id}</small> ${esc(p.name)}`,p.id===selected)).join('')}`).join('')}</details>`).join('')}</div>`;
-  const directory=`<nav aria-label="Document directory"><div class="doc-nav-group"><h2>${navLink('docs.html','Overview',!taskId&&!trainingId&&!perturbationId&&!trainDataId)}</h2></div>${taskGroup('Evaluation tasks',tasks,'task',taskId,'task-designs')}${taskGroup('Training tasks',trainingData.tasks,'training',trainingId,'training-tasks')}${perturbationGroup('Perturbation design','perturbation',perturbationId,'taxonomy')}${perturbationGroup('Training datas','train-data',trainDataId,'train-datas')}</nav>`;
+  const originalEntry=`<div class="doc-nav-group"><h2>${navLink(original?'docs?version=1':'docs.html#about-libero-pro','About LIBERO-PRO (1.0)',original)}</h2></div>`;
+  const groups=original
+    ? originalEntry+`<div class="doc-nav-group">${navLink('#original-task-design','Task design')}${navLink('#original-protocol','Evaluation and scores')}${navLink('#benchmark-version','Benchmark version')}</div>`
+    : `<div class="doc-nav-group"><h2>${navLink('docs.html','Overview',!taskId&&!trainingId&&!perturbationId&&!trainDataId)}</h2></div>${taskGroup('Evaluation tasks',tasks,'task',taskId,'task-designs')}${taskGroup('Training tasks',trainingData.tasks,'training',trainingId,'training-tasks')}${perturbationGroup('Perturbation design','perturbation',perturbationId,'taxonomy')}${perturbationGroup('Training datas','train-data',trainDataId,'train-datas')}${originalEntry}`;
+  const directory=`<nav aria-label="Document directory">${groups}</nav>`;
   return `<div class="docs-layout"><aside class="docs-sidebar"><details class="doc-directory" open><summary class="doc-directory-toggle">Document directory</summary>${directory}</details></aside><main id="content" class="doc-content">${content}</main></div>`;
 }
 
@@ -478,7 +485,8 @@ function docsPage() {
     ${documentPerturbationIndex('static')}${documentPerturbationIndex('dynamic')}
     ${documentTrainingDataIndex()}
     <section class="section reading" id="sources">${sectionHead('Result coverage')}<p>The leaderboard presents success rates for <strong>${results.models.length} models</strong> across <strong>22 static and 20 dynamic perturbations</strong>. Open a model to inspect results by domain and task suite, with individual task success rates shown where available.</p><p><strong>Task-level results</strong> are available for ${results.models.filter(model=>model.granularity==='task').map(model=>esc(model.name)).join(', ')}. The remaining models have suite-level rates; individual task results are <strong>not inferred</strong> from them. Missing rates are shown as <code>—</code> and inapplicable tasks as <code>N/A</code>.</p><p>Paper figures illustrate <strong>perturbation mechanisms</strong> and are not model rollout evidence. Model images come from official projects or organizations; credits appear on each model page.</p><a class="text-link" href="leaderboard.html">Explore model results ↗</a></section>
-    <section class="section reading" id="design-principles">${sectionHead('Design principles')}<p>The six domains classify each perturbation by its <strong>primary intervention target</strong>. Every type shares a semantic definition across suites, while object choices, magnitudes, directions and event settings are <strong>configured per task</strong>.</p><p><strong>Physical parameters are unchanged</strong>. Geometry and injected states must remain <strong>reachable and collision-free</strong>. Grasp loss and robot displacement are recoverable state or control interventions, not force simulations.</p><p><code>S04</code> is not applicable to Spatial tasks 0 and 8 or Long task 8. <code>S05</code> is not applicable to Goal task 3. <code>D06</code> is not applicable to Long task 8. The task documents and rollout galleries label these <strong>five combinations as not applicable</strong>.</p></section>`);
+    <section class="section reading" id="design-principles">${sectionHead('Design principles')}<p>The six domains classify each perturbation by its <strong>primary intervention target</strong>. Every type shares a semantic definition across suites, while object choices, magnitudes, directions and event settings are <strong>configured per task</strong>.</p><p><strong>Physical parameters are unchanged</strong>. Geometry and injected states must remain <strong>reachable and collision-free</strong>. Grasp loss and robot displacement are recoverable state or control interventions, not force simulations.</p><p><code>S04</code> is not applicable to Spatial tasks 0 and 8 or Long task 8. <code>S05</code> is not applicable to Goal task 3. <code>D06</code> is not applicable to Long task 8. The task documents and rollout galleries label these <strong>five combinations as not applicable</strong>.</p></section>
+    ${aboutOriginalLink()}`);
 }
 
 function documentPerturbationIndex(mode) {
@@ -559,7 +567,7 @@ function updateCurrentView(next, {anchor=false, top=false, replace=true}={}) {
   const position={left:window.scrollX,top:window.scrollY};
   const focused=document.activeElement;
   // A filter/task choice is state of this view, not another stop in Back history.
-  if(replace)history.replaceState(history.state,'',next);
+  if(replace)history.replaceState(history.state,'',siteRoute(next)?.url||next);
   if(changed&&renderers[page]){
     params=new URLSearchParams(next.search);
     document.title=defaultTitle;
@@ -598,10 +606,20 @@ function bindInteractions() {
   document.addEventListener('click',event=>{
     const link=event.target.closest('a[href]');
     if(isSiteLink(event,link)){
-      const next=new URL(link.getAttribute('href'),location.href);
-      if(siteRoute(next).page!==page){event.preventDefault();router.navigate(next);return;}
-      const changed=next.search!==location.search;
+      const route=siteRoute(new URL(link.getAttribute('href'),link.baseURI));
+      const next=route.url;
       event.preventDefault();
+      if(link.closest('.benchmark-versions')&&link.hasAttribute('aria-current')){
+        router.cancel();
+        return;
+      }
+      const current=siteRoute(location.href);
+      if(route.page!==page||routeVersion(route)!==routeVersion(current)||
+        (routeVersion(route)==='1'&&next.search!==location.search)){
+        router.navigate(next);
+        return;
+      }
+      const changed=next.search!==location.search;
       updateCurrentView(next,{
         anchor:!!next.hash&&!link.closest('.tabs,.catalogue-nav,.domain-filter')&&(!changed||page==='docs'||!!link.closest('.category-scores,.domain-list')),
         top:!!link.closest('.site-nav,.brand')
@@ -658,6 +676,10 @@ function loadTemplate(route) {
 async function preparePage(route) {
   const template=loadTemplate(route);
   if(['report','community'].includes(route.page))return template;
+  if(routeVersion(route)==='1'){
+    const originalResults=route.page==='leaderboard'?await loadData('libero-pro-results'):null;
+    return {...await template,originalResults};
+  }
   [catalogue,results,{tasks},assets,designs,people,publication]=await Promise.all(['catalogue','results','tasks','model-assets','task-designs','people','publication'].map(loadData));
   if(route.page==='docs')[trainingData,trainingMedia]=await Promise.all(['training-tasks','training-media'].map(loadData));
   if(route.page==='index')[upcomingModels,news]=await Promise.all(['upcoming-models','news'].map(loadData));
@@ -683,18 +705,23 @@ function mountPage(route,template) {
   document.querySelector('meta[name="description"]').content=template.description;
   document.body.dataset.page=page;
   app.className=['report','community'].includes(page)?'':'container';
-  if(page==='leaderboard'){
+  const version=routeVersion(route);
+  if(page==='leaderboard'&&version==='2'){
     capabilities=createCapabilities(results.models,assets,modelProfiles,{esc,pct,modelUrl,updateView,displayType});
   }
-  app.innerHTML=renderers[page]?renderers[page]():template.markup;
-  updateSiteNavigation(page);prepareDirectories(true);
+  if(version==='1'){
+    app.innerHTML=page==='docs'
+      ? documentLayout(originalDocument(),true)
+      : originalLeaderboard(template.originalResults,layout);
+  }else app.innerHTML=renderers[page]?renderers[page]():template.markup;
+  updateSiteNavigation(page,version);prepareDirectories(true);
   const releases=[bindHomeMotion(),bindHomePresentation(),bindHomeNews(),bindHomeFilm()];
   releasePage=()=>releases.forEach(release=>release?.());
   if(page==='index')bindTaxonomy(catalogue);
   if(page==='report')bindReportLists(app);
   if(page==='docs')bindDocumentMedia();
   bindRolloutPlayers();
-  if(page==='leaderboard'){
+  if(page==='leaderboard'&&version==='2'){
     capabilities.bind(ids=>{
       const next=new URL(location.href);next.searchParams.set('compare',ids.join(','));
       updateCurrentView(next);
@@ -706,10 +733,15 @@ function mountPage(route,template) {
 
 bindInteractions();
 const initialPosition=history.state?.liberoNavigation;
-router=createSiteRouter({prepare:preparePage,render:mountPage,anchor:scrollToAnchor});
+router=createSiteRouter({
+  prepare:preparePage,
+  render:mountPage,
+  anchor:scrollToAnchor,
+  shouldFade:(from,to)=>isVersionedPage(from?.page)&&isVersionedPage(to.page)&&routeVersion(from)!==routeVersion(to)
+});
 try {
   // Accept the previous public model deep link while the new profile route settles.
-  if(page==='leaderboard'&&params.get('model')){
+  if(page==='leaderboard'&&routeVersion(siteRoute(location.href))==='2'&&params.get('model')){
     await preparePage(siteRoute(location.href));
     const old=results.models.find(m=>m.name===params.get('model')||m.id===params.get('model'));
     if(old)history.replaceState(history.state,'',modelUrl(old,{mode:params.get('metric')==='dynamic'?'dynamic':'static'}));

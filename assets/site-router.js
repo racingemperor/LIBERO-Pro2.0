@@ -1,4 +1,4 @@
-// Keep real HTML URLs (including GitHub Pages subpaths) and native browser history.
+// GitHub Pages serves extensionless page URLs and the original HTML entry points.
 const base = new URL('../', import.meta.url);
 const pages = new Set(['index','docs','leaderboard','model','perturbation','task','findings','report','community']);
 const scrollSelectors = ['.table-scroll','.docs-sidebar','.catalogue-nav','.home-news-scroll'];
@@ -7,9 +7,11 @@ const stateKey = 'liberoNavigation';
 export function siteRoute(value) {
   const next = new URL(value, location.href);
   if(next.origin!==base.origin||!next.pathname.startsWith(base.pathname))return null;
-  const file=next.pathname.slice(base.pathname.length)||'index.html';
-  const page=file.endsWith('.html')?file.slice(0,-5):null;
-  return pages.has(page)?{page,url:next}:null;
+  const file=next.pathname.slice(base.pathname.length);
+  const page=file ? file.replace(/\.html$/,'') : 'index';
+  if(!pages.has(page))return null;
+  next.pathname=page==='index'?base.pathname:base.pathname+page;
+  return {page,url:next};
 }
 
 export function isSiteLink(event,link) {
@@ -35,8 +37,9 @@ function restorePosition(position) {
   window.scrollTo({left:position.left,top:position.top,behavior:'instant'});
 }
 
-export function createSiteRouter({prepare,render,anchor}) {
+export function createSiteRouter({prepare,render,anchor,shouldFade}) {
   let revision=0,renderedURL=location.href,scheduled=0;
+  let fade;
   const app=document.querySelector('#app');
   const status=()=>document.querySelector('#view-status');
   history.scrollRestoration='manual';
@@ -46,7 +49,9 @@ export function createSiteRouter({prepare,render,anchor}) {
     history.replaceState({...history.state,[stateKey]:{...capturePosition(),entry:history.state?.[stateKey]?.entry||crypto.randomUUID()}},'',location.href);
   }
   function cancel() {
-    revision++;app.removeAttribute('aria-busy');
+    revision++;
+    fade?.cancel();
+    app.removeAttribute('aria-busy');
   }
   function updated() {
     renderedURL=location.href;remember();
@@ -55,16 +60,30 @@ export function createSiteRouter({prepare,render,anchor}) {
     const route=siteRoute(value);
     if(!route)return;
     const ticket=++revision;
+    fade?.cancel();
+    const animate=app.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&
+      shouldFade?.(siteRoute(renderedURL),route);
+    let outgoing;
     app.setAttribute('aria-busy','true');
     if(status())status().textContent='Loading page…';
     try {
       const data=await prepare(route);
       if(ticket!==revision)return;
+      if(animate){
+        outgoing=app.animate([{opacity:1},{opacity:0}],{duration:180,easing:'ease-in',fill:'forwards'});
+        fade=outgoing;
+        await outgoing.finished;
+        if(ticket!==revision)return;
+      }
       if(!pop){
         remember();
         history[replace?'replaceState':'pushState']({[stateKey]:{entry:crypto.randomUUID()}},'',route.url);
+      }else if(location.href!==route.url.href){
+        history.replaceState(history.state,'',route.url);
       }
       render(route,data);
+      outgoing?.cancel();
+      if(animate)fade=app.animate([{opacity:0},{opacity:1}],{duration:250,easing:'ease-out'});
       renderedURL=location.href;
       const heading=document.querySelector('#content h1')||document.querySelector('#content');
       heading?.setAttribute('tabindex','-1');heading?.focus({preventScroll:true});
@@ -85,6 +104,7 @@ export function createSiteRouter({prepare,render,anchor}) {
       if(pop)history.replaceState(history.state,'',renderedURL);
       return false;
     } finally {
+      outgoing?.cancel();
       if(ticket===revision)app.removeAttribute('aria-busy');
     }
   }

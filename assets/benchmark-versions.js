@@ -1,0 +1,157 @@
+const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+})[char]);
+
+const originalRepository = 'https://github.com/Zxy-MLlab/LIBERO-PRO';
+const originalPaper = 'https://arxiv.org/abs/2510.03827';
+const versionLink = (page, version) => page + (version === '1' ? '?version=1' : '');
+export const benchmarkVersion = url => url.searchParams.get('version') === '1' ? '1' : '2';
+
+const protocols = {
+  P5: 'Four suites × five perturbations',
+  P4: 'Four suites × four perturbations, excluding Env',
+  ST8: 'Four suites × position or swap and task',
+  ST6: 'Object, Spatial and Goal × position or swap and task',
+  POS: 'Position perturbations',
+  ORI: 'Includes unperturbed LIBERO results',
+  SUB: 'Custom subset or evaluation setting',
+  UNK: 'Coverage unverified'
+};
+const suites = ['LIBERO-Goal', 'LIBERO-Spatial', 'LIBERO-10', 'LIBERO-Object'];
+const axes = ['Obj', 'Pos', 'Sem', 'Task', 'Env'];
+const scoreFormat = new Intl.NumberFormat('en-US', {maximumFractionDigits: 4});
+const score = value => !Number.isFinite(value) ? '—' : scoreFormat.format(value) + '%';
+
+export function versionSwitch(page, active) {
+  const versions = [['2', 'LIBERO-Pro2.0'], ['1', 'LIBERO-PRO (1.0)']];
+  return '<nav class="benchmark-versions" aria-label="Benchmark version">' +
+    versions.map(([version, label]) =>
+      '<a class="button secondary" href="' + versionLink(page, version) + '"' +
+      (version === active ? ' aria-current="true"' : '') + '>' + label + '</a>'
+    ).join('') + '</nav>';
+}
+
+export function leaderboardHeader(version) {
+  const description = version === '1'
+    ? 'Showing results for the original LIBERO-PRO benchmark. Select a version below to switch.'
+    : 'Showing results for selected models evaluated on LIBERO-Pro2.0. Select a version below to switch.';
+  return '<header class="page-head benchmark-header"><h1>Leaderboard</h1><p>' + description + '</p>' +
+    versionSwitch('leaderboard', version) +
+    '<a class="text-link benchmark-version-docs" href="' + versionLink('docs', version) + '">Read the evaluation documentation ↗</a></header>';
+}
+
+export function aboutOriginalLink() {
+  return '<section class="section" id="about-libero-pro"><div class="section-head"><h2>About LIBERO-PRO (1.0)</h2></div>' +
+    '<p>Explore the original benchmark’s task design, evaluation protocol and reported results.</p>' +
+    versionSwitch('docs', '2') + '</section>';
+}
+
+export function originalDocument() {
+  return '<header class="page-head"><h1>About LIBERO-PRO (1.0)</h1>' +
+    '<p>The original LIBERO-PRO benchmark evaluates how vision-language-action models generalize from familiar LIBERO tasks to modified instructions, objects and simulation environments.</p></header>' +
+    '<section class="section reading" id="original-task-design"><div class="section-head"><h2>Task design</h2></div>' +
+    '<p>Variations are built on LIBERO-Object, LIBERO-Spatial, LIBERO-Goal and LIBERO-10. The benchmark uses five dimensions:</p>' +
+    '<dl class="design-facts">' + [
+      ['Obj · Object', 'Change object appearance, color or scale, such as replacing a red cup with a yellow one.'],
+      ['Pos · Position', 'Move objects within feasible bounds in the starting scene, such as relocating a cup and bowl.'],
+      ['Sem · Semantic', 'Rephrase the language instruction while preserving its meaning and task goal.'],
+      ['Task · Task', 'Change the goal or target object, such as asking the robot to pick up an item that was previously a distractor.'],
+      ['Env · Environment', 'Move the task to a different simulated work environment to test transfer across settings.']
+    ].map(([name, description]) => '<div><dt>' + name + '</dt><dd>' + description + '</dd></div>').join('') + '</dl></section>' +
+    '<section class="section reading" id="original-protocol"><div class="section-head"><h2>Evaluation and scores</h2></div>' +
+    '<p>The benchmark reports task success rates. The official baseline table gives a published total and rates for each suite and perturbation. A dash indicates an unavailable result.</p>' +
+    '<p>Published evaluations vary in suites, perturbations, training and adaptation. Use the protocol and source columns to check what each percentage covers.</p>' +
+    '<ul>' + Object.entries(protocols).map(([key, label]) => '<li><strong>' + key + '</strong> · ' + label + '</li>').join('') + '</ul>' +
+    '<div class="benchmark-links"><a href="' + versionLink('leaderboard', '1') + '">View the LIBERO-PRO (1.0) leaderboard ↗</a>' +
+    '<a href="' + originalRepository + '">Official repository ↗</a><a href="' + originalPaper + '">Original paper ↗</a></div></section>' +
+    '<section class="section" id="benchmark-version"><div class="section-head"><h2>Benchmark version</h2></div>' +
+    versionSwitch('docs', '1') + '</section>';
+}
+
+function dataTable(label, header, rows) {
+  return '<div class="table-scroll" tabindex="0" role="region" aria-label="' + escapeHtml(label) +
+    ', horizontally scrollable"><table class="leaderboard-table original-results-table"><thead>' + header +
+    '</thead><tbody>' + rows + '</tbody></table></div>';
+}
+
+const columns = labels => '<tr>' + labels.map(label => '<th scope="col">' + escapeHtml(label) + '</th>').join('') + '</tr>';
+const sourceLink = (source, label = 'Source') => '<a class="text-link" href="' + escapeHtml(source) +
+  '" target="_blank" rel="noopener">' + escapeHtml(label) + ' ↗</a>';
+const cell = text => '<td>' + text + '</td>';
+const rowTitle = text => '<th scope="row">' + escapeHtml(text) + '</th>';
+
+function officialBaselines(baselines) {
+  const header = '<tr><th scope="col" rowspan="2">Model</th><th scope="col" rowspan="2">Protocol</th>' +
+    '<th scope="col" rowspan="2">Total</th>' + suites.map(name => '<th scope="colgroup" colspan="5">' + name + '</th>').join('') + '</tr>' +
+    columns(suites.flatMap(() => axes));
+  const rows = baselines.map(model => '<tr>' + rowTitle(model.model) + cell(model.protocol) +
+    cell('<strong>' + score(model.total) + '</strong>') + model.rows.flat().map(value => cell(score(value))).join('') + '</tr>').join('');
+  return '<p class="table-note">Six original baselines. The totals reproduce the original release table. P4 totals cover four perturbations.</p>' +
+    dataTable('Original author baselines', header, rows) + '<p>' + sourceLink(originalRepository, 'Official baseline table') + '</p>';
+}
+
+function byProtocol(entries, table) {
+  return Object.entries(protocols).map(([protocol, title]) => {
+    const group = entries.filter(entry => entry.protocol === protocol);
+    return '<details class="original-result-group"' + (protocol === 'P5' ? ' open' : '') + '><summary>' +
+      protocol + ' · ' + title + ' <span class="count-label">' + group.length + ' results</span></summary>' +
+      table(group, protocol) + '</details>';
+  }).join('');
+}
+
+function authorResults(works) {
+  const entries = works.flatMap(work => work.variants.map(variant => ({work, variant, protocol: variant.protocol})));
+  return '<p class="table-note">' + entries.length + ' results from ' + works.length +
+    ' papers and projects. Check each entry’s settings before comparing results.</p>' +
+    byProtocol(entries, (group, protocol) => dataTable(protocol + ' results reported by authors',
+      columns(['Work', 'Variant or metric', 'Result', 'Evaluation details']),
+      group.map(({work, variant}) => {
+        const fields = [
+          ['Result note', variant.note], ['Coverage', work.scope], ['Training and adaptation', work.adaptation],
+          ['Context', work.notes], ['Source location', work.location]
+        ];
+        const settings = '<details><summary>Settings</summary><dl>' + fields.filter(([, value]) => value)
+          .map(([label, value]) => '<dt>' + label + '</dt><dd lang="zh-Hans">' + escapeHtml(value) + '</dd>').join('') + '</dl></details>';
+        return '<tr>' + rowTitle(work.name) + cell(escapeHtml(variant.label)) +
+          cell(score(variant.score) + (variant.computed ? '<small class="original-computed">Recalculated</small>' : '')) +
+          cell(sourceLink(variant.source || work.source) + settings) + '</tr>';
+      }).join('')));
+}
+
+function thirdPartyResults(entries) {
+  return '<p class="table-note">' + entries.length + ' comparison results reported by other research teams.</p>' +
+    byProtocol(entries, (group, protocol) => dataTable(protocol + ' third-party baselines',
+      columns(['Model', 'Result', 'Reported by', 'Evaluation notes']),
+      group.map(entry => '<tr>' + rowTitle(entry.model) + cell(score(entry.score)) +
+        cell(sourceLink(entry.source, entry.reporter)) + cell('<span lang="zh-Hans">' + escapeHtml(entry.note) + '</span>') + '</tr>').join('')));
+}
+
+function resultMatrices(matrices, works) {
+  const byId = new Map(works.map(work => [work.id, work]));
+  return '<p class="table-note">' + matrices.length + ' tables with the original result breakdowns.</p>' +
+    matrices.map(matrix => {
+      const work = byId.get(matrix.work_id);
+      const denominators = matrix.row_denominators;
+      const headers = columns(['Setting', ...matrix.axis_order, ...(denominators ? ['Reported trials'] : [])]);
+      const rows = matrix.rows.map((values, index) => '<tr>' + rowTitle(matrix.suite_order[index]) +
+        values.map(value => cell(score(value))).join('') +
+        (denominators ? cell(escapeHtml(denominators[index])) : '') + '</tr>').join('');
+      return '<details class="original-result-group"><summary>' + escapeHtml(work.name) +
+        ' · ' + escapeHtml(matrix.label) + '</summary>' +
+        dataTable(matrix.label, headers, rows) + '<p>' + sourceLink(work.source) + '</p></details>';
+    }).join('');
+}
+
+export function originalLeaderboard(data, layout) {
+  const sections = [
+    ['original-baselines', 'Official baselines', () => officialBaselines(data.baselines)],
+    ['author-results', 'Results reported by authors', () => authorResults(data.works)],
+    ['third-party-baselines', 'Third-party baselines', () => thirdPartyResults(data.thirdparty)],
+    ['result-breakdowns', 'Result breakdowns', () => resultMatrices(data.matrices, data.works)]
+  ];
+  return layout(leaderboardHeader('1') + sections.map(([id, title, render]) =>
+    '<section class="section original-results" id="' + id + '"><div class="section-head"><h2>' +
+    title + '</h2></div>' + render() + '</section>'
+  ).join(''), sections.map(([id, title]) => [id, title]));
+}
+

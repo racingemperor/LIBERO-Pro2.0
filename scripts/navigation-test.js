@@ -56,6 +56,37 @@ async function navigate(action,ready,{push=true}={}) {
 }
 
 const tests = [
+  ['Benchmark versions fade, carry between pages and use shareable clean URLs', async()=>{
+    await load('docs.html');
+    assert(win().location.pathname.endsWith('/docs'),'Legacy document URL is still visible');
+    assert(query('#about-libero-pro')===query('.doc-content').lastElementChild,'The version selector is not at the end of Overview');
+    const versionOne='.benchmark-versions a[href$="?version=1"]';
+    const versionTwo='.benchmark-versions a:not([href*="version="])';
+    const reduced=win().matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const content=query('#app');
+    const visit=navigate(()=>click(versionOne),()=>!!query('#original-task-design'));
+    if(!reduced)await waitFor(()=>content.getAnimations().some(animation=>Number(animation.effect?.getKeyframes()[1]?.opacity)===0),'outgoing fade');
+    await visit;
+    if(!reduced)assert(content.getAnimations().some(animation=>Number(animation.effect?.getKeyframes()[0]?.opacity)===0),'Incoming fade is absent');
+    assert(win().location.pathname.endsWith('/docs')&&win().location.search==='?version=1','Document version is not shareable');
+    await navigate(()=>click('.site-nav a[href="leaderboard.html?version=1"]'),()=>!!query('#original-baselines'));
+    assert(query('#original-baselines tbody').rows.length===6,'Original baselines are missing');
+    assert(query('#author-results .table-note').textContent.includes('392 results'),'Missing reported scores');
+    assert(query('#third-party-baselines .table-note').textContent.includes('88 comparison results'),'Missing third-party scores');
+    assert(doc().querySelectorAll('#result-breakdowns details').length===56,'Missing result breakdowns');
+    assert(doc().documentElement.scrollWidth<=win().innerWidth,'The original leaderboard overflows the viewport');
+    assert(doc().querySelectorAll('#author-results tbody tr').length===392,'Not all author scores are accessible');
+    assert(doc().querySelectorAll('#third-party-baselines tbody tr').length===88,'Not all third-party scores are accessible');
+    await navigate(()=>click(versionTwo),()=>!!query('#capabilities'));
+    assert(win().location.pathname.endsWith('/leaderboard')&&!win().location.search,'Leaderboard did not return to 2.0');
+    await navigate(()=>win().history.back(),()=>!!query('#original-baselines'),{push:false});
+    await load(win().location.href);
+    assert(query('#original-baselines'),'Reload lost the leaderboard version');
+    await navigate(()=>click('.site-nav a[href="docs.html?version=1"]'),()=>!!query('#original-task-design'));
+    await navigate(()=>click(versionTwo),()=>!!query('#about-libero-pro'));
+    await navigate(()=>click('.brand'),()=>!!query('#home-title'));
+    assert(win().location.pathname===new URL('../',location.href).pathname,'Home still shows a file name');
+  }],
   ['Home hero moves behind a fixed title, pauses off-screen and preserves the overview film', async()=>{
     await load('index.html');
     const hero=query('.home-showcase');
@@ -100,7 +131,7 @@ const tests = [
       for(let i=0;i<10;i++)click('[data-theme-toggle]');
       await new Promise(resolve=>setTimeout(resolve,500));
       assert(doc().documentElement.dataset.theme===expected,'Rapid switches ended at a stale theme');
-      await navigate(()=>click('.site-nav a[href="docs.html"]'),()=>win().location.pathname.endsWith('docs.html'));
+      await navigate(()=>click('.site-nav a[href="docs.html"]'),()=>win().location.pathname.endsWith('/docs'));
       assert(doc().documentElement.dataset.theme===expected,'The theme changed during same-document navigation');
       await load('report.html');
       assert(doc().documentElement.dataset.theme===expected,'The saved theme was not applied on direct load');
@@ -565,7 +596,7 @@ const tests = [
     await load('perturbation.html?id=S01');
     await change(() => select('#model-select', 'openvla-oft-m'), () => !!query('.direction-score'));
     await change(() => click('.nav-item[href*="id=S02"]'), () => query('#rollouts h2')?.textContent === 'Receiver planar pose');
-    assert(win().location.pathname.endsWith('/perturbation.html'), 'Task switch opened the model profile');
+    assert(win().location.pathname.endsWith('/perturbation'), 'Task switch opened the model profile');
     assert(query('#model-select').value === 'openvla-oft-m', 'Selected model was lost');
   }],
   ['Training documents keep splits separate, preserve navigation and show the correct demonstrations', async () => {
@@ -574,7 +605,7 @@ const tests = [
     const media=await (await fetch('../data/training-media.json')).json();
     assert(query('#document-overview img')?.getAttribute('src')==='assets/paper/overview-promain.webp','Document Overview must share the Home overview figure');
     const headings=[...doc().querySelectorAll('.doc-nav-group h2')].map(el=>el.textContent.trim());
-    assert(headings.join(',')==='Overview,Evaluation tasks,Training tasks,Perturbation design,Training datas','Document directory order is incorrect');
+    assert(headings.join(',')==='Overview,Evaluation tasks,Training tasks,Perturbation design,Training datas,About LIBERO-PRO (1.0)','Document directory order is incorrect');
     assert(doc().querySelectorAll('[data-task-split="task"] details a').length===8,'Held-out task directory changed');
     assert(doc().querySelectorAll('[data-task-split="training"] details').length===4&&doc().querySelectorAll('[data-task-split="training"] details a').length===32,'Training needs four suites with eight tasks each');
     assert(doc().querySelectorAll('#training-tasks .doc-task-suite').length===4&&doc().querySelectorAll('#training-tasks .base-task').length===32,'Training index is incomplete');
@@ -739,7 +770,7 @@ const tests = [
     win().history.back();
     await waitFor(() => query('h1')?.textContent === 'Community');
     await load('eval.html');
-    await waitFor(() => win().location.pathname.endsWith('/report.html') && query('h1')?.textContent === 'Report');
+    await waitFor(() => win().location.pathname.endsWith('/report') && query('h1')?.textContent === 'Report');
   }],
 ];
 

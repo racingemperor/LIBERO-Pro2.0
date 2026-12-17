@@ -19,7 +19,7 @@ Shared features include light/dark themes, responsive layouts, video galleries a
 ## Local preview
 
 ```sh
-python -m http.server 8765 --bind 127.0.0.1
+python scripts/serve.py
 ```
 
 Open [localhost:8765](http://127.0.0.1:8765/). No frontend dependencies or build step are required.

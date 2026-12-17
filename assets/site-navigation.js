@@ -19,10 +19,16 @@ document.addEventListener('keydown', event => {
 document.addEventListener('click', event => {
   if (!header?.contains(event.target) || event.target.closest('.site-nav a')) closeMenu();
 });
-export function updateSiteNavigation(page) {
+export function updateSiteNavigation(page, version='2') {
+  navigation?.querySelectorAll('a').forEach(link=>{
+    const target=link.getAttribute('href').split('?')[0];
+    if(target==='docs.html'||target==='leaderboard.html'){
+      link.setAttribute('href',version==='1'?target+'?version=1':target);
+    }
+  });
   const navPage = page === 'model' ? 'leaderboard' : ['task', 'perturbation'].includes(page) ? 'docs' : page;
   header?.querySelectorAll('a[aria-current]').forEach(link=>link.removeAttribute('aria-current'));
-  header?.querySelector(`.site-nav a[href="${navPage}.html"],.site-links a[href="${navPage}.html"]`)?.setAttribute('aria-current', 'page');
+  header?.querySelector(`.site-nav a[href="${navPage}.html"],.site-nav a[href^="${navPage}.html?"],.site-links a[href="${navPage}.html"]`)?.setAttribute('aria-current', 'page');
   closeMenu();
 }
 updateSiteNavigation(document.body.dataset.page);
