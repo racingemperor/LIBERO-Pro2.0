@@ -143,5 +143,12 @@
     "source": "https://huggingface.co/TermiTech/GCWM-TCAM/blob/49907bc5177990ebbe19d4201eaa020b0818cada/gcwm_tcam_infer.py",
     "team": "TermiTech X-Lab",
     "teamSource": "https://huggingface.co/TermiTech/GCWM-TCAM"
+  },
+  "fi-1-preview": {
+    "name": "Fi-1-Preview",
+    "description": "Feagine Robotics developed Fi-1-Preview to turn language instructions and camera images into robot actions. It locates objects in images and predicts fingertip motion in three dimensions.",
+    "source": "https://feagine.com/blog/fi1",
+    "team": "Feagine Robotics",
+    "teamSource": "https://feagine.com/team"
   }
 }

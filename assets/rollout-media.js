@@ -8,6 +8,8 @@ export const light3MediaRoot='https://huggingface.co/datasets/racingemperor/LIBE
 
 export const paravlaMediaRoot='https://huggingface.co/datasets/racingemperor/LIBERO-Pro-Videos/resolve/39024e2c285b71f5b967cc03d94701ed452684c2/';
 
+export const fiMediaRoot='https://huggingface.co/datasets/racingemperor/LIBERO-Pro-Videos/resolve/70874c0372b9b3b3acd3e67c9ca7b44208217c1b/';
+
 export const noeMediaRoot='https://huggingface.co/datasets/racingemperor/LIBERO-Pro-Videos/resolve/8e186c0693bf74e9f66a9c3b4ad6f2b3df40865c/';
 
 export const retestMediaRoot='https://huggingface.co/datasets/racingemperor/LIBERO-Pro-Videos/resolve/214caa3efe2f6c406be32eb542040671a4533fb0/';
@@ -38,7 +40,7 @@ export function rolloutMediaPaths(model, task, variant) {
   }
   const light3=["simvla","paravla"].includes(model);
   const directory=light3?'light3-test8-20261122/'+model:model==='pi0'?'pi0-test8-20261121':model==='pi0-5'&&variant!=='BASE'?'pi0-5-native640-20261029':model;
-  const root=model==='noe-0-preview'?noeMediaRoot:model==='paravla'?paravlaMediaRoot:light3?light3MediaRoot:model==='pi0'?pi0MediaRoot:model==='cloudrobo-wm'?cloudroboMediaRoot:hfMediaRoot;
+  const root=model==='fi-1-preview'?fiMediaRoot:model==='noe-0-preview'?noeMediaRoot:model==='paravla'?paravlaMediaRoot:light3?light3MediaRoot:model==='pi0'?pi0MediaRoot:model==='cloudrobo-wm'?cloudroboMediaRoot:hfMediaRoot;
   const stem=`${root}assets/rollouts/models/${directory}/${task}/${variant}`;
   return {src:stem+'.mp4',poster:stem+'.webp'};
 }
