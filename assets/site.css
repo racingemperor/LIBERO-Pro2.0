@@ -573,9 +573,8 @@ body[data-page=report],body[data-page=community]{background:#f8fafc}
 .resource-eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:16px}
 .publication-list,.community-cards{list-style:none;padding:0;margin:0}
 .publication-row{display:grid;grid-template-columns:154px minmax(0,1fr);gap:22px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
-.publication-figure{display:block;min-width:0;border-radius:5px;overflow:hidden;background:white}
+.publication-figure{display:block;min-width:0;border-radius:5px;overflow:hidden;background:white;cursor:default}
 .publication-figure img{display:block;width:100%;height:98px;object-fit:contain;transition:transform .18s ease}
-.publication-figure:hover img{transform:scale(1.035)}
 .publication-details{min-width:0;grid-column:-2/-1}
 .publication-title{line-height:1.5}
 .publication-title h3{display:inline;font-size:18px;line-height:1.35;letter-spacing:-.02em;font-weight:600}
@@ -607,7 +606,7 @@ body[data-page=report],body[data-page=community]{background:#f8fafc}
 .community-cards{display:grid;grid-template-columns:repeat(auto-fit,212px);gap:20px}
 .community-card{padding:16px;background:white;border:1px solid #e6e9ee;border-radius:18px;box-shadow:0 2px 4px #18202805}
 .community-cards--invitations{grid-template-columns:repeat(auto-fit,minmax(0,352px))}
-.community-invitation{display:block;cursor:zoom-in}
+.community-invitation{display:block;cursor:default}
 .community-invitation img{display:block;width:100%;height:auto;border-radius:6px}
 .community-card figcaption small{display:block;margin-top:6px;color:var(--muted);font-size:12px;font-weight:400}
 .community-qr-pending{height:242px;border-radius:7px;background:#f7f8fa;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
@@ -655,7 +654,7 @@ body[data-page=report],body[data-page=community]{background:#f8fafc}
   .publication-figure{width:154px}
   .publication-figure img{height:98px}
 }
-@media(prefers-reduced-motion:reduce){.publication-figure img{transition:none}.publication-figure:hover img{transform:none}}
+@media(prefers-reduced-motion:reduce){.publication-figure img{transition:none}}
 
 /* Model rollouts preserve their native square framing. */
 .rollout-slot{min-width:0}

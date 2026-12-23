@@ -56,9 +56,9 @@ const selectedMode = () => params.get('mode') === 'dynamic' ? 'dynamic' : 'stati
 const selectedCategory = () => categoryFor(params.get('category')) ? params.get('category') : 'all';
 const head = (title,desc='',crumb='') => `<header class="page-head">${crumb}<h1>${title}</h1>${desc?`<p>${desc}</p>`:''}</header>`;
 const sectionHead = (title,link='') => `<div class="section-head"><h2>${title}</h2>${link}</div>`;
-const paperOverviewFigure = ({linked=true}={}) => {
+const paperOverviewFigure = () => {
   const image='<img src="assets/paper/overview-promain.webp" width="3200" height="1660" loading="lazy" alt="LIBERO-Pro overview showing 22 static and 20 dynamic perturbations across six domains">';
-  return `<figure>${linked?`<a href="assets/paper/overview-promain.webp" target="_blank" rel="noopener" aria-label="Open the full LIBERO-Pro overview figure">${image}</a>`:image}</figure>`;
+  return `<figure>${image}</figure>`;
 };
 const breadcrumb = links => `<nav class="breadcrumb" aria-label="Breadcrumb">${links.map(([label,href])=>href?`<a href="${esc(href)}">${esc(label)}</a>`:`<span aria-current="page">${esc(label)}</span>`).join('<span aria-hidden="true">/</span>')}</nav>`;
 const tabs = (mode,href,modes=['static','dynamic']) => `<div class="tabs" aria-label="Distribution shift">${modes.map(x=>`<a class="tab ${mode===x?'active':''}" ${mode===x?'aria-current="true"':''} href="${esc(href(x))}">${modeLabel(x)} <span class="count-label">${x==='overall'?'42':x==='static'?'22':'20'}</span></a>`).join('')}</div>`;
@@ -489,7 +489,7 @@ function docsPage() {
     return perturbation?perturbationDocument(perturbation):notFound('Perturbation document','docs.html');
   }
   return documentLayout(`${documentPaperHeader()}
-    <div class="paper-overview doc-overview" id="document-overview">${paperOverviewFigure({linked:false})}</div>
+    <div class="paper-overview doc-overview" id="document-overview">${paperOverviewFigure()}</div>
     <section class="section" id="task-designs">${sectionHead('Evaluation task designs')}<p><strong>Eight base tasks</strong> are selected from four LIBERO suites. Each document gives the original instruction, task setup, success condition and supported perturbations. Task IDs are <strong>zero-based</strong>.</p>${documentTaskGroups(tasks)}</section>
     <section class="section" id="training-tasks">${sectionHead('Training task designs')}<p><strong>32 base tasks</strong>, eight per LIBERO suite, are separate from the eight held-out evaluation tasks. The training release contains <strong>${number(trainingData.summary.demonstrations)} stored demonstrations</strong> across <strong>${number(trainingData.summary.instances)} task–variation instances</strong>, including unperturbed base tasks. Task IDs are <strong>zero-based</strong>.</p><p>The source audit reports <strong>${number(trainingData.summary.uniqueSourceTrajectories)} unique source trajectories</strong>; stored counts include declared replicated trajectories. <a class="text-link" href="${trainingData.source.dataset}" target="_blank" rel="noopener">Explore the training dataset ↗</a></p>${documentTaskGroups(trainingData.tasks,true)}</section>
     <section class="section reading" id="protocol">${sectionHead('Evaluation protocol')}<p>LIBERO-Pro evaluates robot-policy robustness while preserving the <strong>original task goal and feasibility</strong>. The held-out evaluation split contains <strong>eight tasks</strong>: two each from LIBERO-Spatial, LIBERO-Object, LIBERO-Goal and LIBERO-10.</p><p><strong>Static shifts</strong> are introduced at reset. <strong>Dynamic interventions</strong> are triggered during execution at task-relevant phases. Each case applies <strong>one perturbation</strong>. All evaluations are conducted with depth cameras disabled. RQ experiments and combined perturbation suites are excluded from this website’s leaderboard.</p></section>
@@ -616,6 +616,12 @@ function updateCurrentView(next, {anchor=false, top=false, replace=true}={}) {
 function bindInteractions() {
   const status=document.createElement('div');
   status.id='view-status';status.className='sr-only';status.setAttribute('role','status');status.setAttribute('aria-live','polite');document.body.append(status);
+  document.addEventListener('click',event=>{
+    const image=event.target.closest?.('img');
+    if(!image || (page==='index'&&image.closest('.institution-logos')))return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  },true);
   document.addEventListener('click',event=>{
     const link=event.target.closest('a[href]');
     if(isSiteLink(event,link)){

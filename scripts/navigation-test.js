@@ -118,6 +118,8 @@ const tests = [
     await waitFor(()=>!query('#app[aria-busy="true"]'),'rapid version switches to settle');
     assert([...doc().querySelectorAll('#additional-results > details')].every(section=>section.children.length===1),'Rapid switching rendered hidden detail tables');
     await navigate(()=>click('.brand'),()=>!!query('#home-title'));
+    assert(!query('#paper-overview img')?.closest('a'),'Benchmark Overview image should not be clickable');
+    assert(query('.institution-logos img')?.closest('a'),'Home institution logos should remain linked');
     assert(win().location.pathname===new URL('../',location.href).pathname,'Home still shows a file name');
   }],
   ['Home hero moves behind a fixed title, pauses off-screen and preserves the overview film', async()=>{
@@ -780,6 +782,10 @@ const tests = [
     assert(query('[aria-label="LIBERO-Gen resources"] a[href="https://openreview.net/forum?id=R7vl47raSn"]'), 'LIBERO-Gen OpenReview link is missing');
     assert(query('[aria-label="LIBERO-Gen resources"] a[href="https://openreview.net/pdf?id=R7vl47raSn"]'), 'LIBERO-Gen paper link is missing');
     assert(query('[aria-label="LIBERO-Gen resources"] a[href*="citation_for_view=DmI6FusAAAAJ:0EnyYjriUFMC"]'), 'The supplied Google Scholar citation link is missing');
+    assert(!query('.publication-figure img')?.closest('a'), 'Report images should not be clickable');
+    const reportImageUrl=win().location.href;
+    click('.publication-figure img');
+    assert(win().location.href===reportImageUrl, 'Clicking a report image changed the page');
     assert(!query('.publication-version'), 'Report must not display Latest or Previous badges');
     assert(doc().documentElement.scrollWidth <= win().innerWidth, 'Report overflows the viewport');
     click('.site-links a[href="community.html"]');
@@ -789,6 +795,7 @@ const tests = [
     assert(query('#discord a[href="https://discord.gg/havRDWzs6"]'), 'Discord invitation link is missing');
     assert(query('#feishu img[src="assets/community/feishu-20261022.jpg"]'), 'Feishu invitation image is missing');
     assert(query('#qq img[src="assets/community/qq-20261022.jpg"]'), 'QQ invitation image is missing');
+    assert([...doc().querySelectorAll('.community-invitation img')].every(image=>!image.closest('a')), 'Community QR images should not be clickable');
     assert(doc().documentElement.scrollWidth <= win().innerWidth, 'Community overflows the viewport');
     if (win().matchMedia('(max-width:760px)').matches) {
       click('.menu-button');
