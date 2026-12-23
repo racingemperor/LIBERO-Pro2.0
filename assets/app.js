@@ -618,7 +618,7 @@ function bindInteractions() {
   status.id='view-status';status.className='sr-only';status.setAttribute('role','status');status.setAttribute('aria-live','polite');document.body.append(status);
   document.addEventListener('click',event=>{
     const image=event.target.closest?.('img');
-    if(!image || (page==='index'&&image.closest('.institution-logos')))return;
+    if(!image || page==='report' || page==='leaderboard' || (page==='index'&&image.closest('.institution-logos')))return;
     event.preventDefault();
     event.stopImmediatePropagation();
   },true);

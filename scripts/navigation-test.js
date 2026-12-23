@@ -103,6 +103,7 @@ const tests = [
     assert(doc().documentElement.scrollWidth<=win().innerWidth,'The original leaderboard overflows the viewport');
     await navigate(()=>click(versionTwo),()=>!!query('#capabilities'));
     assert(query('.benchmark-versions [aria-current="page"]')?.getAttribute('href')==='leaderboard','The 2.0 leaderboard button is not highlighted');
+    assert(query('.leaderboard-table .logo')?.closest('a[href]'),'Leaderboard model image links were not restored');
     assert(win().location.pathname.endsWith('/leaderboard')&&!win().location.search,'Leaderboard did not return to 2.0');
     await navigate(()=>win().history.back(),()=>!!query('#original-baselines'),{push:false});
     await load(win().location.href);
@@ -782,10 +783,7 @@ const tests = [
     assert(query('[aria-label="LIBERO-Gen resources"] a[href="https://openreview.net/forum?id=R7vl47raSn"]'), 'LIBERO-Gen OpenReview link is missing');
     assert(query('[aria-label="LIBERO-Gen resources"] a[href="https://openreview.net/pdf?id=R7vl47raSn"]'), 'LIBERO-Gen paper link is missing');
     assert(query('[aria-label="LIBERO-Gen resources"] a[href*="citation_for_view=DmI6FusAAAAJ:0EnyYjriUFMC"]'), 'The supplied Google Scholar citation link is missing');
-    assert(!query('.publication-figure img')?.closest('a'), 'Report images should not be clickable');
-    const reportImageUrl=win().location.href;
-    click('.publication-figure img');
-    assert(win().location.href===reportImageUrl, 'Clicking a report image changed the page');
+    assert(query('.publication-figure img')?.closest('a[href="https://arxiv.org/abs/2610.24587"]'), 'Report paper image links were not restored');
     assert(!query('.publication-version'), 'Report must not display Latest or Previous badges');
     assert(doc().documentElement.scrollWidth <= win().innerWidth, 'Report overflows the viewport');
     click('.site-links a[href="community.html"]');
