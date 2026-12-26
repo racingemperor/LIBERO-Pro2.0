@@ -798,6 +798,7 @@ const tests = [
     if (viewportWidth >= 1450) {
       assert(Math.abs(content.width - 1100) < 1, 'Report content should match its original desktop width');
     }
+    assert(query('.resource-heading').firstElementChild?.matches('h1'), 'Report title should start the heading');
     assert(!query('.resource-heading nav'), 'Section links remain under the Report title');
     if (desktop) {
       assert(win().getComputedStyle(query('.toc')).position === 'sticky', 'Report sidebar is not sticky');

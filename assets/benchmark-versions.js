@@ -37,7 +37,7 @@ export function leaderboardHeader(version) {
     : 'Showing results for selected models evaluated on LIBERO-Pro2.0. Select a version below to switch.';
   return '<header class="page-head benchmark-header"><h1>Leaderboard</h1><p>' + description + '</p>' +
     versionSwitch('leaderboard', version) +
-    '<a class="text-link benchmark-version-docs" href="' + versionLink('docs', version) + '">Read the evaluation documentation ↗</a></header>';
+    '<a class="text-link benchmark-version-docs" href="' + versionLink('docs', version) + '">Read the evaluation documentation</a></header>';
 }
 
 export function aboutOriginalLink() {
@@ -87,8 +87,8 @@ export function originalDocument() {
     '<p>The benchmark reports task success rates. The official baseline table gives a published total and rates for each suite and perturbation. A dash indicates an unavailable result.</p>' +
     '<p>Published evaluations vary in suites, perturbations, training and adaptation. Use the protocol and source columns to check what each percentage covers.</p>' +
     '<ul>' + Object.entries(protocols).map(([key, label]) => '<li><strong>' + key + '</strong> · ' + label + '</li>').join('') + '</ul>' +
-    '<div class="benchmark-links"><a href="' + versionLink('leaderboard', '1') + '">View the LIBERO-PRO (1.0) leaderboard ↗</a>' +
-    '<a href="' + originalRepository + '">Official repository ↗</a><a href="' + originalPaper + '">Original paper ↗</a></div></section>' +
+    '<div class="benchmark-links"><a href="' + versionLink('leaderboard', '1') + '">View the LIBERO-PRO (1.0) leaderboard</a>' +
+    '<a href="' + originalRepository + '">Official repository</a><a href="' + originalPaper + '">Original paper</a></div></section>' +
     '<section class="section" id="benchmark-version"><div class="section-head"><h2>Benchmark version</h2></div>' +
     versionSwitch('docs', '1') + '</section>';
 }
@@ -101,7 +101,7 @@ function dataTable(label, header, rows) {
 
 const columns = labels => '<tr>' + labels.map(label => '<th scope="col">' + escapeHtml(label) + '</th>').join('') + '</tr>';
 const sourceLink = (source, label = 'Source') => '<a class="text-link" href="' + escapeHtml(source) +
-  '" target="_blank" rel="noopener">' + escapeHtml(label) + ' ↗</a>';
+  '" target="_blank" rel="noopener">' + escapeHtml(label) + '</a>';
 const cell = text => '<td>' + text + '</td>';
 const rowTitle = text => '<th scope="row">' + escapeHtml(text) + '</th>';
 
