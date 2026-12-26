@@ -80,7 +80,11 @@ html{scroll-behavior:auto}.section{scroll-margin-top:0}.news-section{padding:25p
 /* Keep only the footer divider on the Leaderboard. */
 body[data-page=leaderboard] :is(.page-head,.section,.capability-foot,.capability-preview dl,.table-scroll,.leaderboard-table th,.leaderboard-table td,.capability-data th,.capability-data td){border:0}
 body[data-page=leaderboard] :is(.leaderboard-table .model-cell,.perturbation-table .model-column){box-shadow:none}
-body[data-page=leaderboard] .toc a:not(.active){border-left-color:transparent}
+body:is([data-page=leaderboard],[data-page=report]) .toc a:not(.active){border-left-color:transparent}
+@media(width > 1100px){
+  body[data-page=leaderboard] #app.container{width:min(1545px,calc(100% - 64px))}
+  body[data-page=leaderboard] .page-layout{grid-template-columns:145px minmax(0,1fr) 145px}
+}
 
 /* Keep all Leaderboard tables dense without shrinking the score text. */
 body[data-page=leaderboard] #perturbation-rankings{border-bottom:0}
@@ -565,7 +569,7 @@ a.doc-perturbation-chip:focus-visible{outline:2px solid #215e52;outline-offset:3
 .site-links a[aria-current=page]{color:var(--blue)}
 .site-links a[aria-current=page]:after{content:'';position:absolute;bottom:11px;left:0;right:0;height:2px;background:var(--blue)}
 body[data-page=report],body[data-page=community]{background:#f8fafc}
-.report-page{width:min(1100px,calc(100% - 64px));margin:0 auto;min-height:calc(100vh - 225px);padding-bottom:80px}
+.report-page{min-height:calc(100vh - 225px);padding-bottom:80px}
 .community-page{width:min(920px,calc(100% - 64px));margin:0 auto;padding-bottom:64px}
 .resource-heading{padding:52px 0 38px}
 .resource-heading h1{font-size:48px;letter-spacing:-.045em;line-height:1.1;font-weight:700}
@@ -587,7 +591,6 @@ body[data-page=report],body[data-page=community]{background:#f8fafc}
 .publication-links a:first-child{padding-left:0}
 .publication-links a:last-child{border:0}
 .publication-links a:hover{color:var(--blue);text-decoration-color:var(--blue)}
-.report-jump-links{margin-top:16px;row-gap:12px}
 .report-section + .report-section{margin-top:36px}
 .report-section h2{font-size:clamp(23px,3vw,30px);margin-bottom:10px}
 .report-section>p{font-size:15px;margin-bottom:8px}
@@ -636,7 +639,7 @@ body[data-page=report],body[data-page=community]{background:#f8fafc}
   .site-links a>img{display:block}
   .menu-button{margin-left:auto;padding:0 2px;flex:none}
   .site-nav{top:108px}
-  .report-page,.community-page{width:calc(100% - 36px)}
+  .community-page{width:calc(100% - 36px)}
   .resource-heading{padding:40px 0 25px}
   .resource-heading h1{font-size:36px}
   .resource-heading>p:not(.resource-eyebrow){font-size:15px}

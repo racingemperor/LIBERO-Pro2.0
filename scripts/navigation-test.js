@@ -74,6 +74,21 @@ const tests = [
     assert(logos.length===5,'The original document must show all five institutions');
     await waitFor(()=>logos.every(logo=>logo.complete&&logo.naturalWidth>0),'original institution logos');
     await navigate(()=>click('.site-nav a[href="leaderboard.html?version=1"]'),()=>!!query('#original-baselines'));
+    const assertLeaderboardCentered = () => {
+      const viewportWidth = doc().documentElement.clientWidth;
+      for (const section of doc().querySelectorAll('#content > section')) {
+        const bounds = section.getBoundingClientRect();
+        assert(Math.abs((bounds.left + bounds.right) / 2 - viewportWidth / 2) < 1, `Leaderboard section ${section.id} is off-center`);
+      }
+      for (const table of doc().querySelectorAll('#content .table-scroll')) {
+        const bounds = table.getBoundingClientRect();
+        if (bounds.width) assert(Math.abs((bounds.left + bounds.right) / 2 - viewportWidth / 2) < 1, 'Leaderboard table is off-center');
+      }
+      if (!win().matchMedia('(max-width:1100px)').matches) {
+        assert(query('.toc').getBoundingClientRect().right < query('#content').getBoundingClientRect().left, 'Leaderboard sidebar overlaps the content');
+      }
+    };
+    assertLeaderboardCentered();
     assert(query('.benchmark-versions [aria-current="page"]')?.getAttribute('href').endsWith('?version=1'),'The 1.0 leaderboard button is not highlighted');
     const baselineRows=[...query('#original-baselines tbody').rows];
     assert(baselineRows.length===6,'Original baselines are missing');
@@ -102,6 +117,7 @@ const tests = [
     await click('#original-suite-scores > summary');
     assert(doc().documentElement.scrollWidth<=win().innerWidth,'The original leaderboard overflows the viewport');
     await navigate(()=>click(versionTwo),()=>!!query('#capabilities'));
+    assertLeaderboardCentered();
     assert(query('.benchmark-versions [aria-current="page"]')?.getAttribute('href')==='leaderboard','The 2.0 leaderboard button is not highlighted');
     assert(query('.leaderboard-table .logo')?.closest('a[href]'),'Leaderboard model image links were not restored');
     assert(win().location.pathname.endsWith('/leaderboard')&&!win().location.search,'Leaderboard did not return to 2.0');
@@ -771,6 +787,27 @@ const tests = [
     assert(query('[data-sort="environment"]').closest('th').getAttribute('aria-sort') === 'descending', 'Back lost the leaderboard sorting');
     win().history.forward();
     await waitFor(() => win().location.href === finalSelection && query('#rollouts h2')?.textContent === 'Receiver planar pose');
+  }],
+  ['Report section navigation follows the Leaderboard layout', async () => {
+    await load('report.html');
+    const desktop = !win().matchMedia('(max-width:1100px)').matches;
+    const links = desktop ? '.toc a' : '.toc-mobile a';
+    assert(!query('.resource-heading nav'), 'Section links remain under the Report title');
+    if (desktop) {
+      assert(win().getComputedStyle(query('.toc')).position === 'sticky', 'Report sidebar is not sticky');
+      assert(query('.toc').getBoundingClientRect().right < query('#content').getBoundingClientRect().left, 'Report sidebar is not to the left of the content');
+    } else {
+      assert(!query('.toc-mobile').open, 'The mobile directory should start closed');
+      click('.toc-mobile summary');
+      assert(query('.toc-mobile').open, 'The mobile directory did not open');
+    }
+    const targets = [...doc().querySelectorAll(links)].map(link => link.getAttribute('href'));
+    assert(targets.join(',') === '#release,#research-index,#external-resources,#media-coverage', 'Report sections are missing or out of order');
+    for (const target of targets) {
+      click(`${links}[href="${target}"]`);
+      await waitFor(() => win().location.hash === target && query(`.toc a[href="${target}"][aria-current="location"]`), target);
+    }
+    assert(doc().documentElement.scrollWidth <= win().innerWidth, 'Report overflows the viewport');
   }],
   ['Report and Community share navigation, preserve Back, and accept old Eval bookmarks', async () => {
     await load('report.html');
