@@ -792,6 +792,12 @@ const tests = [
     await load('report.html');
     const desktop = !win().matchMedia('(max-width:1100px)').matches;
     const links = desktop ? '.toc a' : '.toc-mobile a';
+    const viewportWidth = doc().documentElement.clientWidth;
+    const content = query('#content').getBoundingClientRect();
+    assert(Math.abs(content.left + content.right - viewportWidth) < 2, 'Report content is off-center');
+    if (viewportWidth >= 1450) {
+      assert(Math.abs(content.width - 1100) < 1, 'Report content should match its original desktop width');
+    }
     assert(!query('.resource-heading nav'), 'Section links remain under the Report title');
     if (desktop) {
       assert(win().getComputedStyle(query('.toc')).position === 'sticky', 'Report sidebar is not sticky');
