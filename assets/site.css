@@ -573,7 +573,7 @@ body[data-page=report],body[data-page=community]{background:#f8fafc}
 @media(width > 1100px){
   .report-layout{width:calc(100% - 36px)}
   .report-layout .page-layout{grid-template-columns:minmax(132px,1fr) minmax(0,1100px) minmax(132px,1fr);column-gap:18px}
-  .report-layout .toc{width:132px;justify-self:end}
+  .report-layout .toc{width:132px;justify-self:end;margin-inline-end:12px}
 }
 .report-page{min-height:calc(100vh - 225px);padding-bottom:80px}
 .community-page{width:min(920px,calc(100% - 64px));margin:0 auto;padding-bottom:64px}
