@@ -1,6 +1,14 @@
 {
   "entries": [
     {
+      "date": "2026-12-29",
+      "text": "We now support NCM R0.1.",
+      "link": {
+        "label": "Explore NCM R0.1",
+        "url": "https://racingemperor.github.io/LIBERO-Pro2.0/model.html?id=ncm-r0-1"
+      }
+    },
+    {
       "date": "2026-12-17",
       "text": "We now support Fi-1-Preview.",
       "link": {

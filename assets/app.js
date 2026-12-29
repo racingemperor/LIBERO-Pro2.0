@@ -4,9 +4,9 @@ import {homeShowcase, homeGallery, homeModels, homeNews, homeFilm, perturbationC
 import {taxonomyFigure, bindTaxonomy} from './taxonomy.js';
 import {updateView} from './navigation.js';
 import {createSiteRouter,siteRoute,isSiteLink} from './site-router.js?v=20261217-switch-performance';
-import {createCapabilities} from './capabilities.js?v=20261217-fi1-color';
+import {createCapabilities} from './capabilities.js?v=20261229-ncm';
 import {bindRolloutPlayers} from './rollout-players.js';
-import {rolloutMediaPaths} from './rollout-media.js?v=20261217-fi1';
+import {rolloutMediaPaths} from './rollout-media.js?v=20261229-ncm';
 import {trainingGallery,bindTrainingGallery} from './training-media.js';
 import {bindReportLists} from './report-lists.js?v=20261216-report-previews';
 import {aboutOriginalLink,benchmarkVersion,bindOriginalResults,leaderboardHeader,originalDocument,originalLeaderboard} from './benchmark-versions.js?v=20261226-link-labels';
@@ -243,8 +243,11 @@ function modelSelect(m,p=null) {
 }
 
 function rolloutPanel(p,m) {
-  if(p.id==='BASE')return `<div class="rollout-content" id="rollouts"><div class="rollout-title"><div><h2>Base tasks</h2><p>Eight original evaluation tasks without perturbations.</p></div><div class="direction-score">${pct(baseScore(m))}<small>Base success rate</small></div></div><div class="rollout-grid">${tasks.map(t=>mediaSlot(t,p,m)).join('')}</div>`;
-  return `<div class="rollout-content" id="rollouts"><div class="rollout-title"><div>${pill(p.mode)} <span class="small" style="margin-left:8px">${p.id} · ${categoryFor(p.category).name}</span><h2>${esc(p.name)}</h2><p>${esc(p.description)}</p></div>${m?`<div class="direction-score">${pct(directionRate(m,p))}<small>Success rate · suite average</small></div>`:''}</div><figure class="mechanism-image"><img src="${p.image}" width="1760" height="510" alt="${esc(p.name)}: paper mechanism illustration"><figcaption>Mechanism illustration from the paper, independent of model evaluation rollouts.</figcaption></figure><p class="small">${esc(p.constraint)}</p><div class="section-head" style="margin-top:32px;margin-bottom:18px"><h3>Evaluation task rollouts</h3><span class="count-label">8 tasks</span></div>${m?.granularity==='suite'?'<p class="table-note" style="margin:0 0 18px">Success rates are available by suite; individual task rates are shown as —.</p>':''}<div class="rollout-grid">${tasks.map(t=>mediaSlot(t,p,m)).join('')}</div>${m?`<div class="reading" style="margin-top:30px"><h3>Success rate by task suite</h3><table><thead><tr><th>Suite</th><th>Success rate</th></tr></thead><tbody>${['Spatial','Object','Goal','Long'].map(s=>{const task=tasks.find(t=>t.suiteName===s);const c=m.cells.find(x=>x.suite===task.suite&&x.direction===p.id);return `<tr><td>LIBERO-${s}</td><td>${c?pct(c.rate):'N/A'}</td></tr>`;}).join('')}</tbody></table></div>`:''}</div>`;
+  const videoNote=m?.evaluation?.separateVideoRun
+    ? '<p class="table-note">The videos show separate runs with seed 142. Each task score comes from 30 trials and may differ from the outcome shown.</p>'
+    : '';
+  if(p.id==='BASE')return `<div class="rollout-content" id="rollouts"><div class="rollout-title"><div><h2>Base tasks</h2><p>Eight original evaluation tasks without perturbations.</p></div><div class="direction-score">${pct(baseScore(m))}<small>Base success rate</small></div></div>${videoNote}<div class="rollout-grid">${tasks.map(t=>mediaSlot(t,p,m)).join('')}</div>`;
+  return `<div class="rollout-content" id="rollouts"><div class="rollout-title"><div>${pill(p.mode)} <span class="small" style="margin-left:8px">${p.id} · ${categoryFor(p.category).name}</span><h2>${esc(p.name)}</h2><p>${esc(p.description)}</p></div>${m?`<div class="direction-score">${pct(directionRate(m,p))}<small>Success rate · suite average</small></div>`:''}</div><figure class="mechanism-image"><img src="${p.image}" width="1760" height="510" alt="${esc(p.name)}: paper mechanism illustration"><figcaption>Mechanism illustration from the paper, independent of model evaluation rollouts.</figcaption></figure><p class="small">${esc(p.constraint)}</p><div class="section-head" style="margin-top:32px;margin-bottom:18px"><h3>Evaluation task rollouts</h3><span class="count-label">8 tasks</span></div>${m?.granularity==='suite'?'<p class="table-note" style="margin:0 0 18px">Success rates are available by suite; individual task rates are shown as —.</p>':''}${videoNote}<div class="rollout-grid">${tasks.map(t=>mediaSlot(t,p,m)).join('')}</div>${m?`<div class="reading" style="margin-top:30px"><h3>Success rate by task suite</h3><table><thead><tr><th>Suite</th><th>Success rate</th></tr></thead><tbody>${['Spatial','Object','Goal','Long'].map(s=>{const task=tasks.find(t=>t.suiteName===s);const c=m.cells.find(x=>x.suite===task.suite&&x.direction===p.id);return `<tr><td>LIBERO-${s}</td><td>${c?pct(c.rate):'N/A'}</td></tr>`;}).join('')}</tbody></table></div>`:''}</div>`;
 }
 
 function modelPage() {

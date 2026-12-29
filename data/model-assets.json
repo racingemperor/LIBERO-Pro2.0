@@ -72,5 +72,12 @@
     "project": "https://feagine.com/blog/fi1",
     "credit": "Feagine Robotics official site mark",
     "kind": "organization logo"
+  },
+  "ncm-r0-1": {
+    "asset": "maqia.png",
+    "source": "https://maqia.ai/assets/apple-touch-icon.png",
+    "project": "https://maqia.ai/research/ncm-r0-1/",
+    "credit": "Official maqia site icon",
+    "kind": "organization logo"
   }
 }

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {rolloutMediaPaths,hfMediaRoot,cloudroboMediaRoot,pi0MediaRoot,light3MediaRoot,paravlaMediaRoot,noeMediaRoot,fiMediaRoot,retestMediaRoot,oftPlusMediaRoot,completedMediaRoot,openvlaMediaRoot,noraMediaRoot,worldvlaMediaRoot,riptVlaMediaRoot,gcwmMediaRoot,cloudroboRetestMediaRoot} from '../assets/rollout-media.js';
+import {rolloutMediaPaths,hfMediaRoot,cloudroboMediaRoot,pi0MediaRoot,light3MediaRoot,paravlaMediaRoot,noeMediaRoot,fiMediaRoot,ncmMediaRoot,retestMediaRoot,oftPlusMediaRoot,completedMediaRoot,openvlaMediaRoot,noraMediaRoot,worldvlaMediaRoot,riptVlaMediaRoot,gcwmMediaRoot,cloudroboRetestMediaRoot} from '../assets/rollout-media.js';
 import {trainingMediaPaths} from '../assets/training-media.js';
 import {baseScore, summaryScore, deltaScore} from '../assets/scores.js';
 const read = name => JSON.parse(fs.readFileSync(new URL('../data/'+name+'.json',import.meta.url),'utf8'));
@@ -27,15 +27,17 @@ const privateRoot=privateArg<0?null:path.resolve(process.argv[privateArg+1]);
 const manifestArg=process.argv.indexOf('--task-manifest');
 assert(manifestArg<0||process.argv[manifestArg+1],'--task-manifest requires a file');
 const publishedTasks=manifestArg<0?null:JSON.parse(fs.readFileSync(process.argv[manifestArg+1],'utf8')).tasks;
+// Legacy manifests use D20/D21 for the public D19/D20 pair.
+const legacyCaseIds=publishedTasks?.some(entry=>entry.case_id==='D21');
 const readPrivate=name=>JSON.parse(fs.readFileSync(path.join(privateRoot,'data',name+'.json'),'utf8'));
 const completed=privateRoot?readPrivate('completed-evaluations-2026-10-08'):null;
 const worldCompleted=privateRoot?readPrivate('worldvla-completed-2026-11-03'):null;
 const cloudCompleted=privateRoot?readPrivate('cloudrobo-wm-completed-2026-11-11'):null;
 const sheet=privateRoot?readPrivate('sheet-success-rates'):null;
-const taskModels=['Fi-1-Preview','GCWM-TCAM','Noe-0-Preview','ParaVLA','SimVLA','OpenVLA','OpenVLA-OFT_w','OpenVLA-OFT_m','OpenVLA-OFT+','RIPT-VLA','NORA','UniVLA','π0-FAST','π0','WorldVLA','CloudRobo-WM'];
+const taskModels=['NCM R0.1','Fi-1-Preview','GCWM-TCAM','Noe-0-Preview','ParaVLA','SimVLA','OpenVLA','OpenVLA-OFT_w','OpenVLA-OFT_m','OpenVLA-OFT+','RIPT-VLA','NORA','UniVLA','π0-FAST','π0','WorldVLA','CloudRobo-WM'];
 const avg=vs=>vs.length?vs.reduce((a,b)=>a+b,0)/vs.length:null;
 const close=(actual,expected)=>assert(Math.abs(actual-expected)<1e-10,`${actual} != ${expected}`);
-assert.equal(models.length,25);assert.equal(tasks.length,8);assert.equal(perturbations.length,42);
+assert.equal(models.length,26);assert.equal(tasks.length,8);assert.equal(perturbations.length,42);
 assert.equal(new Set(models.map(m=>m.id)).size,models.length);
 assert.deepEqual(models.filter(m=>m.granularity==='task').map(m=>m.name).sort(),taskModels.sort());
 assert(models.some(m=>m.id==='worldvla'&&m.name==='WorldVLA'));
@@ -85,7 +87,7 @@ assert.deepEqual(Object.keys(trainingMedia).sort(),['base','perturbations']);
 assert.deepEqual(Object.keys(trainingMedia.base).sort(),training.tasks.map(t=>t.id).sort());
 assert.deepEqual(Object.keys(trainingMedia.perturbations).sort(),perturbations.map(p=>p.id).sort());
 const verifyHfMedia=file=>{
-  const root=[hfMediaRoot,cloudroboMediaRoot,pi0MediaRoot,light3MediaRoot,paravlaMediaRoot,noeMediaRoot,fiMediaRoot,retestMediaRoot,oftPlusMediaRoot,completedMediaRoot,openvlaMediaRoot,noraMediaRoot,worldvlaMediaRoot,riptVlaMediaRoot,gcwmMediaRoot,cloudroboRetestMediaRoot].find(root=>file.startsWith(root));
+  const root=[hfMediaRoot,cloudroboMediaRoot,pi0MediaRoot,light3MediaRoot,paravlaMediaRoot,noeMediaRoot,fiMediaRoot,ncmMediaRoot,retestMediaRoot,oftPlusMediaRoot,completedMediaRoot,openvlaMediaRoot,noraMediaRoot,worldvlaMediaRoot,riptVlaMediaRoot,gcwmMediaRoot,cloudroboRetestMediaRoot].find(root=>file.startsWith(root));
   assert(root,'Media must use a pinned public Hugging Face revision');
   const relative=file.slice(root.length);
   assert(/^assets\/[a-zA-Z0-9_./-]+\.(mp4|webp)$/.test(relative)&&!relative.split('/').includes('..'),'Invalid media path');
@@ -116,7 +118,7 @@ for(const task of tasks){
   for(const extension of ['mp4','webp'])assert(fs.existsSync(new URL(`../assets/rollouts/base/${task.id}.${extension}`,import.meta.url)),`Missing nominal demonstration for ${task.id}`);
   if(publishedTasks){
     const supported=new Set(publishedTasks.filter(entry=>entry.suite===task.suite&&entry.base_task_id===task.taskId).map(entry=>entry.case_id));
-    const excluded=perturbations.filter(p=>!supported.has(p.sourceId||p.id)).map(p=>p.id);
+    const excluded=perturbations.filter(p=>!supported.has(legacyCaseIds ? p.sourceId||p.id : p.id)).map(p=>p.id);
     assert.deepEqual([...designs[task.id].excluded].sort(),excluded.sort(),`Incomplete or incorrect perturbation support for ${task.id}`);
   }
   for(const id of designs[task.id].excluded){
@@ -237,8 +239,16 @@ for(const [id,update] of Object.entries(evaluationUpdates)){
     if(id==='pi0')assert.deepEqual(model.evaluation,{evaluatedAt:'2026-11-21',plannedTrials:10170,validTrials:10169,invalidTrials:1,videoCount:339,
       exclusions:[{task:'libero_10-5',direction:'D19',validTrials:29,plannedTrials:30,reason:'Joint-limit constraint'}]});
     if(id==='pi0')close(baseScore(model),202/240);
+    if(id==='ncm-r0-1'){
+      assert.equal(model.evaluation.separateVideoRun,true);
+      assert.equal(model.evaluation.validTrials,10170);
+      close(baseScore(model),229/240);
+      close(model.scores.overall,0.6949101796407186);
+      close(model.scores.static.average,0.6904214559386973);
+      close(model.scores.dynamic.average,0.6997916666666667);
+    }
     assert.equal(model.evaluation.validTrials+model.evaluation.invalidTrials,339*model.baseEvaluation.trialsPerTask);
-    if(id==='fi-1-preview'){
+    if(id==='fi-1-preview'||id==='ncm-r0-1'){
       assert.equal(model.evaluation.independentlyRetested,false);
       assert.equal(model.evaluation.videoCount,339);
       assert.equal(model.taskRates.filter(c=>c.direction==='BASE').length,8);
@@ -392,4 +402,4 @@ for(const field of [
   'url = {https://arxiv.org/abs/2510.03827}'
 ])assert(earlierCitation.includes(field),'1.0 citation differs from the official README: '+field);
 assert.equal(read('news').entries.find(entry=>entry.link?.label==='leaderboards')?.link.url,officialRepository,'News must link to the new repository without a missing anchor');
-console.log('PASS: display-only fields; no snapshots or data download links; 25 models; 42 perturbations and Home clips; eight tasks; aggregate rates; paper controls; official repository links.'+(privateRoot?' Private source comparisons passed.':''));
+console.log('PASS: display-only fields; no snapshots or data download links; 26 models; 42 perturbations and Home clips; eight tasks; aggregate rates; paper controls; official repository links.'+(privateRoot?' Private source comparisons passed.':''));
