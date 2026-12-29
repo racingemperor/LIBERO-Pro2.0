@@ -165,6 +165,39 @@ const tests = [
     await waitFor(()=>hero.dataset.moving==='true'&&videos.some(video=>!video.paused),'hero resume');
     assert(doc().documentElement.scrollWidth<=win().innerWidth,'Hero overflows the viewport');
   }],
+  ['Frosted navigation adapts to both themes and the mobile menu', async()=>{
+    const saved=localStorage.getItem('libero-theme');
+    const originalWidth=frame.style.width;
+    const headerStyle=()=>win().getComputedStyle(query('.site-header'));
+    const assertFrostedHeader=()=>{
+      if (!win().CSS.supports('backdrop-filter','blur(1px)')) return;
+      const style=headerStyle();
+      assert(style.backdropFilter.includes('blur(')&&style.backgroundColor.startsWith('rgba('),'Header lost its translucent backdrop');
+    };
+    try {
+      await load('report.html');
+      assertFrostedHeader();
+      const initialBackground=headerStyle().backgroundColor;
+      const expected=doc().documentElement.dataset.theme==='dark'?'light':'dark';
+      click('[data-theme-toggle]');
+      await waitFor(()=>doc().documentElement.dataset.theme===expected,'theme change');
+      assertFrostedHeader();
+      assert(headerStyle().backgroundColor!==initialBackground,'Header background did not follow the theme');
+      win().scrollTo({top:400,behavior:'instant'});
+      await waitFor(()=>win().scrollY>0&&Math.abs(query('.site-header').getBoundingClientRect().top-parseFloat(headerStyle().top))<1,'sticky header on scroll');
+      frame.style.width='375px';
+      await waitFor(()=>win().getComputedStyle(query('.menu-button')).display!=='none','mobile header');
+      assertFrostedHeader();
+      click('.menu-button');
+      assert(win().getComputedStyle(query('.site-nav')).display==='flex','Mobile menu did not open');
+      click('.menu-button');
+      assert(win().getComputedStyle(query('.site-nav')).display==='none','Mobile menu did not close');
+      assert(doc().documentElement.scrollWidth<=win().innerWidth,'Mobile header overflows the viewport');
+    } finally {
+      frame.style.width=originalWidth;
+      if(saved===null)localStorage.removeItem('libero-theme');else localStorage.setItem('libero-theme',saved);
+    }
+  }],
   ['Theme switching preserves filters, scroll, chart nodes and navigation history', async()=>{
     const saved=localStorage.getItem('libero-theme');
     try {
