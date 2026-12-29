@@ -56,26 +56,26 @@ body{background:var(--page-background)}
 :root[data-theme=dark] .perturbation-table .score-cell a{background:rgba(89,154,222,var(--heat,0));color:#c0ddff}
 :root[data-theme=dark] .perturbation-table thead th[aria-sort]{background:#294866;color:#c0ddff}
 
-/* Frame the two comparison tables without adding a grid between scores. */
-body[data-page=leaderboard] :is(#rankings,#perturbation-rankings){
+/* Frame the comparison tables without adding a grid between scores. */
+body[data-page=leaderboard] :is(#rankings,#perturbation-rankings,#original-baselines){
   --ranking-frame:#d5dce4;
   --ranking-header:#e6edf5;
   --ranking-header-ink:#101923;
 }
-:root[data-theme=dark] body[data-page=leaderboard] :is(#rankings,#perturbation-rankings){
+:root[data-theme=dark] body[data-page=leaderboard] :is(#rankings,#perturbation-rankings,#original-baselines){
   --ranking-frame:#3f4c57;
   --ranking-header:#2b3743;
   --ranking-header-ink:#f6f8fc;
 }
-body[data-page=leaderboard] :is(#rankings,#perturbation-rankings) .table-scroll{
+body[data-page=leaderboard] :is(#rankings,#perturbation-rankings,#original-baselines) .table-scroll{
   border:1px solid var(--ranking-frame);
   border-radius:8px;
 }
-body[data-page=leaderboard] :is(#rankings,#perturbation-rankings) .leaderboard-table thead th{
+body[data-page=leaderboard] :is(#rankings,#perturbation-rankings,#original-baselines) .leaderboard-table thead th{
   border-bottom:1px solid var(--ranking-frame);
   font-weight:700;
 }
-body[data-page=leaderboard] :is(#rankings,#perturbation-rankings) .leaderboard-table thead th:not([aria-sort]){
+body[data-page=leaderboard] :is(#rankings,#perturbation-rankings,#original-baselines) .leaderboard-table thead th:not([aria-sort]){
   background:var(--ranking-header);
   color:var(--ranking-header-ink);
 }

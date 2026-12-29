@@ -9,7 +9,7 @@ import {bindRolloutPlayers} from './rollout-players.js';
 import {rolloutMediaPaths} from './rollout-media.js?v=20261229-ncm';
 import {trainingGallery,bindTrainingGallery} from './training-media.js';
 import {bindReportLists} from './report-lists.js?v=20261216-report-previews';
-import {aboutOriginalLink,benchmarkVersion,bindOriginalResults,leaderboardHeader,originalDocument,originalLeaderboard} from './benchmark-versions.js?v=20261226-link-labels';
+import {aboutOriginalLink,benchmarkVersion,bindOriginalResults,leaderboardHeader,leaderboardRank,originalDocument,originalLeaderboard} from './benchmark-versions.js?v=20261229-original-board';
 
 const app = document.querySelector('#app');
 const isVersionedPage = page => page==='docs'||page==='leaderboard';
@@ -151,14 +151,6 @@ function rankedModels(mode, category='all', sort='average', ascending=false) {
 function chart(mode,limit=14,models=null) {
   const entries=(models||rankedModels(mode)).slice(0,limit);
   return `<div class="chart-panel ${mode}"><h3>${modeLabel(mode)} shifts</h3><div class="chart-axis" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></div><div class="bar-chart" aria-label="${modeLabel(mode)} success rates">${entries.map(m=>`<a class="bar-row" href="${modelUrl(m,{mode})}" aria-label="${esc(m.name)}, ${mode} success rate ${pct(summaryScore(m,mode).average)}"><span class="bar-name">${logo(m)}${esc(m.name)}</span><span class="bar-track" aria-hidden="true"><i class="bar-fill" style="width:${100*summaryScore(m,mode).average}%"></i></span><span class="bar-value">${(summaryScore(m,mode).average*100).toFixed(1)}</span></a>`).join('')}</div></div>`;
-}
-
-const rankTrophies = ['gold','silver','bronze'];
-function leaderboardRank(rank) {
-  const trophy = rankTrophies[rank-1];
-  return trophy
-    ? `<img class="rank-trophy" src="assets/icons/f1-british-gp-${trophy}.png" width="18" height="28" alt="${rank}" title="Rank ${rank}">`
-    : rank;
 }
 
 function leaderboardTable(mode,models,sort='average',ascending=false) {

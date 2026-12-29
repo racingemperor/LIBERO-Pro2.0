@@ -11,7 +11,7 @@
     {"id": "W01", "name": "RageVLA", "source": "https://arxiv.org/html/2611.23517v1", "scope": "四套件 × 五扰动；含重新生成的 Env；单随机种子评测", "adaptation": "含扰动增强训练", "notes": "作者另指出 Task 指令读取方式影响 π0.5 基线：修正后约 26%，原表约 1%。不能把这一差值全归因于模型能力。", "location": "主结果表及评测协议", "variants": [{"label": "s1", "score": 72, "protocol": "P5"}, {"label": "n1", "score": 73, "protocol": "P5"}]},
     {"id": "W02", "name": "K9D-v2 / One Look Is All You Need", "source": "https://arxiv.org/html/2612.08663v1", "scope": "200 任务 × 50 初始状态 = 10,000 episodes；9380 成功", "adaptation": "在同一批任务上开发程序，开发种子与最终测试区分", "notes": "一次视觉规划后执行程序；不使用动作示范不等于未接触评测任务。排除缺陷任务后的 95.23/96.21 不是完整主分数。", "location": "主表、开发及排除项说明", "variants": [{"label": "全 200 任务", "score": 93.8, "protocol": "P5"}, {"label": "去除 Env 的 16 格", "score": 93.9, "protocol": "P4", "note": "由分项均值计算", "computed": true}]},
     {"id": "W03", "name": "GaussVLA", "source": "https://arxiv.org/html/2608.24959", "scope": "四套件 × 五扰动", "adaptation": "普通策略训练；目标扰动适应细节未完整核实", "notes": "Pos 与 Task 分项均为 0。11.2 是 Vanilla 消融，不能替代完整方法的 33.3。", "location": "Table 4", "variants": [{"label": "完整方法", "score": 33.3, "protocol": "P5"}]},
-    {"id": "W04", "name": "SUREFlow", "source": "https://github.com/tanvirnwu/SUREFlow_IROS_2026/blob/main/README.md", "scope": "四套件 × 五扰动；官方项目表", "adaptation": "未完整核实", "notes": "P4 分项 Obj 68.5 / Pos 0 / Sem 87.75 / Task 0；包含 Env 会明显改变均值。", "location": "README LIBERO-PRO 表", "variants": [{"label": "作者 Total（取整）", "score": 49, "protocol": "P5"}, {"label": "20 格复算", "score": 49.3, "protocol": "P5", "note": "原表数值算术平均", "computed": true}, {"label": "去除 Env 复算", "score": 39.0625, "protocol": "P4", "note": "16 格算术平均", "computed": true}]},
+    {"id": "W04", "name": "SUREFlow", "source": "https://github.com/tanvirnwu/SUREFlow_IROS_2026/blob/main/README.md", "scope": "四套件 × 五扰动；官方项目表", "adaptation": "未完整核实", "notes": "P4 分项 Obj 68.5 / Pos 0 / Sem 87.75 / Task 0；包含 Env 会明显改变均值。", "location": "README LIBERO-PRO 表", "variants": [{"label": "作者 Total（取整）", "score": 49, "protocol": "P5"}, {"label": "20 格复算", "score": 48.8, "protocol": "P5", "note": "原表数值算术平均", "computed": true}, {"label": "去除 Env 复算", "score": 39.0625, "protocol": "P4", "note": "16 格算术平均", "computed": true}]},
     {"id": "W05", "name": "What Makes Video World Model Latents Action-Relevant: Prediction over Reconstruction", "source": "https://arxiv.org/html/2606.07687", "scope": "四套件 × 五扰动；每任务 10 次", "adaptation": "训练动作相关潜变量；目标扰动适应未完整核实", "notes": "主结果只比同设置基线高 0.3 个百分点；第二种子 65.1，不宜据此称稳定全面提升。", "location": "Table 20", "variants": [{"label": "DIFF+ID", "score": 69, "protocol": "P5"}, {"label": "同实验 π0.5", "score": 68.7, "protocol": "P5"}, {"label": "第二策略种子", "score": 65.1, "protocol": "P5"}]},
     {"id": "W06", "name": "Semantic Anchoring for Robotic Action Representations", "source": "https://arxiv.org/html/2607.13597", "scope": "五扰动均值；每任务 20 次；套件覆盖需查原表", "adaptation": "常规训练", "notes": "Sem 65.0 / Pos 2.0 / Task 15.2 / Env 48.2 / Obj 72.2；未将其直接标成完整 20 格。", "location": "Table 6；检索到 v3", "variants": [{"label": "Semantic Anchoring", "score": 40.5, "protocol": "SUB"}, {"label": "π0", "score": 36, "protocol": "SUB"}]},
     {"id": "W07", "name": "SimVLA / Attributing Gains in VLA Models Through Controlled Ablation", "source": "https://arxiv.org/html/2602.18224", "scope": "四套件 × (Ori+Obj+Pos+Sem+Task)", "adaptation": "未使用 PRO 任务微调", "notes": "P4 分项 Obj 81.5 / Pos 8.25 / Sem 98.75 / Task 6.0。58.6 不能与纯扰动均值直接比较。", "location": "最新 v3 Table 3", "variants": [{"label": "作者均值（含 Ori）", "score": 58.6, "protocol": "ORI"}, {"label": "仅四扰动复算", "score": 48.625, "protocol": "P4", "note": "排除四个 Ori 单元格", "computed": true}]},
@@ -148,6 +148,8 @@
     {"id": "W138", "name": "Ash-LIBERO / CompactifAI", "source": "https://huggingface.co/MultiverseComputingCAI/Ash-LIBERO/blob/main/README.md", "scope": "四套件×五扰动；每格500 episodes，合计10000；模型卡保留完整20格。", "adaptation": "由π0.5压缩至1.46B；训练包括LIBERO、LIBERO-Plus及自生成示范。", "notes": "同设置π0.5为53.7%；作者报差值+4.4个百分点，95%区间+3.4至+5.4。Task平均仍仅3.8%。模型卡明确引用原论文，尚未发现独立论文，故不增加正式论文引用计数。", "location": "模型卡“Ash-Libero on LIBERO-PRO”总表与20格表", "variants": [{"label": "Ash-LIBERO，20格平均", "score": 58.1, "protocol": "P5"}, {"label": "位置扰动平均", "score": 39, "protocol": "POS", "note": "四套件Pos；四舍五入数值。"}]}
   ],
   "thirdparty": [
+    {"model": "SmolVLA", "score": 20.83, "protocol": "P4", "reporter": "GraSLA Table 3", "source": "https://arxiv.org/html/2611.15659#S5.T3", "note": "四套件的物体、位置、语义和任务扰动，取自 GraSLA 汇总表。"},
+    {"model": "VLA-0-0.8B", "score": 34.51, "protocol": "P4", "reporter": "GraSLA Table 3", "source": "https://arxiv.org/html/2611.15659#S5.T3", "note": "四套件的物体、位置、语义和任务扰动，取自 GraSLA 汇总表。"},
     {"model": "π0.5", "score": 58.6, "protocol": "P4", "reporter": "CogACT2 Table A3", "source": "https://arxiv.org/html/2611.37948", "note": "16 格四扰动；checkpoint/复测设置以该表为准。"},
     {"model": "Spatial Forcing", "score": 45.1, "protocol": "P4", "reporter": "CogACT2 Table A3", "source": "https://arxiv.org/html/2611.37948", "note": "16 格四扰动；checkpoint/复测设置以该表为准。"},
     {"model": "Cosmos Policy", "score": 50.5, "protocol": "P4", "reporter": "CogACT2 Table A3", "source": "https://arxiv.org/html/2611.37948", "note": "16 格四扰动；checkpoint/复测设置以该表为准。"},
@@ -294,5 +296,108 @@
     {"work_id": "W137", "label": "主表配对 · 仅PRO", "suite_order": ["HarnessPAI", "ASPIRE", "COAP"], "axis_order": ["原修复流程", "SCALPEL"], "rows": [[96.5, 97.9], [97.9, 98.7], [97.2, 98.9]]},
     {"work_id": "W138", "label": "Ash-LIBERO 五扰动", "suite_order": ["Goal", "Spatial", "Long", "Object"], "axis_order": ["Obj", "Pos", "Sem", "Task", "Env"], "rows": [[88.4, 33.2, 99, 8, 67.8], [97.6, 64.6, 96.4, 0.2, 54], [61.6, 13.6, 92.4, 6.8, 70.4], [90, 44.8, 98.6, 0, 75.4]], "row_denominators": [500, 500, 500, 500]},
     {"work_id": "W138", "label": "π0.5 同设置复测", "suite_order": ["Goal", "Spatial", "Long", "Object"], "axis_order": ["Obj", "Pos", "Sem", "Task", "Env"], "rows": [[89.8, 35.6, 96, 8.6, 45.2], [96.8, 46, 96.6, 0.4, 42.4], [65, 8.8, 92.2, 7, 68.8], [89.8, 17, 99.2, 0, 69.6]], "row_denominators": [500, 500, 500, 500]}
-  ]
+  ],
+  "baselineInfo": {
+    "OpenVLA": {
+      "team": "Stanford IRIS Lab",
+      "logo": "openvla.webp",
+      "project": "https://github.com/openvla/openvla"
+    },
+    "π0": {
+      "team": "Physical Intelligence",
+      "logo": "physical-intelligence.webp",
+      "project": "https://github.com/Physical-Intelligence/openpi"
+    },
+    "π0.5": {
+      "team": "Physical Intelligence",
+      "logo": "physical-intelligence.webp",
+      "project": "https://github.com/Physical-Intelligence/openpi"
+    },
+    "MolmoAct": {
+      "team": "Allen Institute for AI (Ai2)",
+      "logo": "allenai.webp",
+      "project": "https://github.com/allenai/MolmoAct"
+    },
+    "NORA": {
+      "team": "DeCLaRe Lab",
+      "logo": "nora.webp",
+      "project": "https://declare-lab.github.io/nora"
+    },
+    "X-VLA": {
+      "team": "AIR-DREAM Lab",
+      "logo": "xvla.webp",
+      "project": "https://thu-air-dream.github.io/X-VLA/"
+    }
+  },
+  "comparison": [
+    {"model": "RageVLA-n1", "team": "Ragento", "logo": "ragento.webp", "type": "VLA", "protocol": "P5", "total": 73, "rates": [72.25, 59.75, 92.25, 51.25, 88.5], "source": "https://arxiv.org/html/2611.23517v1#S5.T3", "origin": "Authors", "setting": "Perturbation training and regenerated environments"},
+    {"model": "RageVLA-s1", "team": "Ragento", "logo": "ragento.webp", "type": "VLA", "protocol": "P5", "total": 72, "rates": [71.75, 58.5, 93, 52.25, 85.75], "source": "https://arxiv.org/html/2611.23517v1#S5.T3", "origin": "Authors", "setting": "Perturbation training and regenerated environments"},
+    {"model": "Ash-LIBERO", "team": "Multiverse Computing", "logo": "multiverse.webp", "type": "VLA", "protocol": "P5", "total": 58.1, "rates": [84.4, 39.05, 96.6, 3.75, 66.9], "source": "https://huggingface.co/MultiverseComputingCAI/Ash-LIBERO", "origin": "Authors"},
+    {"model": "ThinkWorld", "team": "NVIDIA · KAIST", "logo": "nvidia.webp", "type": "WAM", "protocol": "P5", "total": 55.6, "rates": [73.3, 18.2, 93.9, 31.9, 60.9], "source": "https://arxiv.org/html/2610.37666#S4.T1", "origin": "Authors"},
+    {"model": "PrismWAM", "team": "Tsinghua · NVIDIA", "logo": "tsinghua-seal.webp", "type": "WAM", "protocol": "P5", "total": 54.48, "rates": [88.65, 6.55, 98.55, 23.45, 55.2], "source": "https://arxiv.org/html/2610.26564#S4.T2.13.1", "origin": "Authors"},
+    {"model": "SUREFlow", "team": "Kyungpook National University", "logo": "sureflow.webp", "type": "Policy", "protocol": "P5", "total": 49, "rates": [68.5, 0, 87.75, 0, 87.75], "source": "https://github.com/tanvirnwu/SUREFlow_IROS_2026/blob/main/README.md", "origin": "Authors"},
+    {"model": "RelayWAM", "team": "Xinjiang Univ. · Tongji · CAS · USTC", "logo": "ustc-seal.webp", "type": "WAM", "protocol": "P5", "total": 44.7, "rates": [75.2, 1.4, 93.9, 18.8, 34.3], "source": "https://arxiv.org/html/2611.22994#S5.T3", "origin": "Authors"},
+    {"model": "GaussVLA", "team": "Yeungnam Univ. · KNU", "logo": "gaussvla.webp", "type": "VLA", "protocol": "P5", "total": 33.3, "rates": [87.25, 0, 68.25, 0, 11], "source": "https://arxiv.org/html/2608.24959#S4.T3", "origin": "Authors", "project": "https://gaussvla.github.io/GaussVLA/"},
+    {"model": "FastWAM", "team": "Tsinghua · Galaxea AI", "logo": "fastwam.webp", "type": "WAM", "protocol": "P5", "total": 40.51, "rates": [73, 0.05, 82.9, 14.9, 31.7], "source": "https://arxiv.org/html/2610.26564#S4.T2.13.1", "origin": "Third-party", "project": "https://yuantianyuan01.github.io/FastWAM/"},
+    {"model": "VLA-JEPA", "team": "USTC · Zhongguancun Academy", "logo": "ustc-seal.webp", "type": "VLA", "protocol": "P5", "total": 48.5, "rates": [80.4, 3.5, 97.2, 20.8, 41], "source": "https://arxiv.org/html/2610.37666#S4.T1", "origin": "Third-party", "project": "https://arxiv.org/abs/2602.10098"},
+    {"model": "SimVLA", "team": "Frontier Robotics", "logo": "simvla.webp", "type": "VLA", "protocol": "P4", "total": 48.625, "rates": [81.5, 8.25, 98.75, 6], "source": "https://arxiv.org/html/2602.18224#S4.T3", "origin": "Authors", "project": "https://github.com/LUOyk1999/SimVLA", "computed": true},
+    {"model": "SimVLA 2.0", "team": "Frontier Robotics", "logo": "simvla.webp", "type": "VLA", "protocol": "P4", "total": 51.125, "rates": [80, 21.5, 96.5, 6.5], "source": "https://arxiv.org/html/2611.39682#S4.T8.1.1", "origin": "Authors", "project": "https://frontierrobo.github.io/SimVLA2/", "computed": true},
+    {"model": "QuoVLA", "team": "Tsinghua University", "logo": "tsinghua-seal.webp", "type": "VLA", "protocol": "P4", "total": 62.3125, "rates": [88.25, 36, 99.5, 25.5], "source": "https://arxiv.org/html/2605.24890#S5.T1", "origin": "Authors", "computed": true},
+    {"model": "CounterAlign", "team": "Science Tokyo · AIRoA", "logo": "airoa.webp", "type": "VLA", "protocol": "P4", "total": 64.875, "rates": [81, 40.75, 96.75, 41], "source": "https://counteralign.airoa.io/", "origin": "Authors", "computed": true},
+    {"model": "Quantile Head", "team": "Tsinghua University", "logo": "tsinghua-seal.webp", "type": "VLA", "protocol": "P4", "total": 60.2, "rates": [85.8, 31.3, 97.8, 26], "source": "https://arxiv.org/html/2609.34061#A2.T5", "origin": "Authors", "project": "https://github.com/xwangrs/Quantile-Head-for-VLA"},
+    {"model": "Continuous Reasoning", "team": "AIRoA", "logo": "airoa.webp", "type": "VLA", "protocol": "P4", "total": 64, "rates": [84.6, 39.3, 94.9, 37.1], "source": "https://arxiv.org/html/2606.00229#A3.T2", "origin": "Authors"},
+    {"model": "PEAR (xhigh)", "team": "MIT · Inco AI · UC Berkeley", "logo": "mit.webp", "type": "Agent", "protocol": "P4", "total": 62.1, "rates": [60.2, 57.5, 73.3, 57.4], "source": "https://arxiv.org/html/2611.18562#A3.T3", "origin": "Authors"},
+    {"model": "AtomVLA", "team": "INFIFORCE · HUST", "logo": "atomvla.webp", "type": "VLA", "protocol": "P4", "total": 48, "rates": [81, 7.25, 96.75, 5.25], "source": "https://arxiv.org/html/2603.08519#S4.T4", "origin": "Authors"},
+    {"model": "PatchWAM", "team": "Westlake University · Awomo", "logo": "awomo.webp", "type": "WAM", "protocol": "P4", "total": 47.85, "rates": [80.8, 8.8, 96.8, 5], "source": "https://arxiv.org/html/2609.25961#A1.T9", "origin": "Authors", "computed": true},
+    {"model": "CogACT2", "team": "Microsoft Research Asia", "logo": "microsoft.webp", "type": "VLA", "protocol": "P4", "total": 63.2, "rates": [87.7, 32.7, 98.9, 33.5], "source": "https://arxiv.org/html/2611.37948#A3.T3", "origin": "Authors"},
+    {"model": "GraSLA", "team": "NUDT", "logo": "grasla.svg", "type": "Policy", "protocol": "P4", "total": 53.33, "rates": [80.55, 12.65, 96.15, 23.95], "source": "https://arxiv.org/html/2611.15659#S5.T3", "origin": "Authors", "project": "https://minakanmi-yuki.github.io/GraSLA/"},
+    {"model": "GR00T-N1.7", "team": "NVIDIA", "logo": "nvidia.webp", "type": "VLA", "protocol": "P4", "total": 47.65, "rates": [77.4, 0.9, 92.15, 20.15], "source": "https://arxiv.org/html/2611.15659#S5.T3", "origin": "Third-party", "project": "https://github.com/NVIDIA/Isaac-GR00T"},
+    {"model": "CLAP-4B mask", "team": "OMRON SINIC X", "logo": "omron-sinicx.webp", "type": "VLA", "protocol": "P4", "total": 44.84, "rates": [70, 2.6, 82.75, 24], "source": "https://arxiv.org/html/2611.15659#S5.T3", "origin": "Third-party", "project": "https://github.com/omron-sinicx/clap"},
+    {"model": "SmolVLA", "team": "Hugging Face", "logo": "huggingface.webp", "type": "VLA", "protocol": "P4", "total": 20.83, "rates": [47.3, 0, 22.1, 13.9], "source": "https://arxiv.org/html/2611.15659#S5.T3", "origin": "Third-party", "project": "https://arxiv.org/abs/2506.01844"},
+    {"model": "VLA-0-0.8B", "team": "NVIDIA", "logo": "nvidia.webp", "type": "VLA", "protocol": "P4", "total": 34.51, "rates": [54.25, 2.35, 62.15, 19.3], "source": "https://arxiv.org/html/2611.15659#S5.T3", "origin": "Third-party", "project": "https://arxiv.org/abs/2510.13054"},
+    {"model": "Cosmos Policy", "team": "NVIDIA · Stanford", "logo": "nvidia.webp", "type": "WAM", "protocol": "P4", "total": 50.5, "rates": [83.3, 0.9, 94.8, 22.9], "source": "https://arxiv.org/html/2611.37948#A3.T3", "origin": "Third-party", "project": "https://github.com/NVlabs/cosmos-policy"},
+    {"model": "Flexπ", "team": "University of Washington · Ai2", "logo": "uw.webp", "type": "WAM", "protocol": "P4", "total": 50.6, "rates": [87.3, 11.8, 98.3, 5], "source": "https://arxiv.org/html/2611.37948#A3.T3", "origin": "Third-party", "project": "https://arxiv.org/abs/2608.10860"},
+    {"model": "OpenVLA-OFT", "team": "Stanford University", "logo": "openvla.webp", "type": "VLA", "protocol": "P4", "total": 23.3, "rates": [27.625, 5.75, 59, 0.625], "source": "https://arxiv.org/html/2606.00229#S4.T1", "origin": "Third-party", "project": "https://openvla-oft.github.io/"}
+  ],
+  "citations": {"count": 492, "date": "December 29, 2026", "url": "https://openalex.org/works/W4414970058"},
+  "institutions": [
+    {"name": "NVIDIA", "logo": "nvidia.webp", "paper": "PrismWAM", "source": "https://arxiv.org/html/2610.26564#bib.bib45"},
+    {"name": "Microsoft", "logo": "microsoft.webp", "paper": "CogACT2", "source": "https://arxiv.org/html/2611.37948#bib.bib63"},
+    {"name": "MIT", "logo": "mit.webp", "paper": "PEAR", "source": "https://arxiv.org/html/2611.18562#bib.bib84"},
+    {"name": "Stanford", "logo": "stanford.webp", "paper": "CaP-X", "source": "https://arxiv.org/html/2603.22435#bib.bib31"},
+    {"name": "UC Berkeley", "logo": "berkeley.webp", "paper": "RHO", "source": "https://arxiv.org/html/2606.16458#bib.bib98"},
+    {"name": "Tsinghua University", "logo": "tsinghua.webp", "paper": "QuoVLA", "source": "https://arxiv.org/html/2605.24890#bib.bib18"},
+    {"name": "KAIST", "logo": "kaist.webp", "paper": "ThinkWorld", "source": "https://arxiv.org/html/2610.37666#bib.bib61"},
+    {"name": "SJTU", "logo": "sjtu.webp", "paper": "RoboIntervene", "source": "https://arxiv.org/html/2612.05133#bib.bib9"}
+  ],
+  "marks": {
+    "openvla.webp": {"credit": "Official OpenVLA family project icon", "source": "https://avatars.githubusercontent.com/u/168038499?v=4"},
+    "physical-intelligence.webp": {"credit": "Physical Intelligence official organization mark", "source": "https://avatars.githubusercontent.com/u/162759805?v=4"},
+    "allenai.webp": {"credit": "Allen Institute for AI official organization mark", "source": "https://avatars.githubusercontent.com/u/5667695?v=4"},
+    "nora.webp": {"credit": "Official NORA project logo", "source": "https://raw.githubusercontent.com/declare-lab/nora/main/assets/nora-logo.png"},
+    "xvla.webp": {"credit": "THU-AIR-DREAM official organization mark", "source": "https://avatars.githubusercontent.com/u/124658098?v=4"},
+    "ragento.webp": {"credit": "Ragento organization mark", "source": "https://ragento.ai/brand/ragento-mark-light.png"},
+    "multiverse.webp": {"credit": "Multiverse Computing organization mark", "source": "https://cdn-avatars.huggingface.co/v1/production/uploads/6835694d56d5a69517655698/C3QUBARPGF4kbzJzZaT29.png"},
+    "nvidia.webp": {"credit": "NVIDIA official organization mark", "source": "https://avatars.githubusercontent.com/u/1728152?v=4"},
+    "tsinghua-seal.webp": {"credit": "Tsinghua University institutional mark", "source": "https://www.tsinghua.edu.cn/favicon.ico"},
+    "sureflow.webp": {"credit": "SUREFlow paper architecture illustration", "source": "https://arxiv.org/html/2607.10504v1/figures/visual_1_copy_12.jpg"},
+    "ustc-seal.webp": {"credit": "USTC institutional mark", "source": "https://en.ustc.edu.cn/images/logo.ico"},
+    "gaussvla.webp": {"credit": "GaussVLA official project icon", "source": "https://gaussvla.github.io/GaussVLA/static/images/robot.png"},
+    "fastwam.webp": {"credit": "Official FastWAM project illustration", "source": "https://yuantianyuan01.github.io/FastWAM/static/images/teaser_main.png"},
+    "simvla.webp": {"credit": "SimVLA family illustration from the original paper", "source": "https://arxiv.org/html/2602.18224v1/fig1.png"},
+    "airoa.webp": {"credit": "AI Robot Association organization mark", "source": "https://airoa.org/wp-content/themes/airoa/assets/img/common/favicon.ico"},
+    "mit.webp": {"credit": "MIT primary logo", "source": "https://brand.mit.edu/sites/default/files/2023-08/logo-colors-mit-red.png", "path": "assets/institutions/mit.webp"},
+    "atomvla.webp": {"credit": "AtomVLA paper illustration", "source": "https://arxiv.org/html/2603.08519v1/appendix/typicalvsatomvla.png"},
+    "awomo.webp": {"credit": "Awomo institutional mark", "source": "https://westlakedi.com/favicon.ico?favicon.0b3bf435.ico"},
+    "microsoft.webp": {"credit": "Microsoft organization mark", "source": "https://avatars.githubusercontent.com/u/6154722?s=280&v=4"},
+    "grasla.svg": {"credit": "GraSLA project icon", "source": "https://minakanmi-yuki.github.io/GraSLA/"},
+    "omron-sinicx.webp": {"credit": "OMRON SINIC X official organization mark", "source": "https://avatars.githubusercontent.com/u/59957587?v=4"},
+    "huggingface.webp": {"credit": "Hugging Face organization mark", "source": "https://avatars.githubusercontent.com/u/25720743?s=280&v=4"},
+    "uw.webp": {"credit": "University of Washington organization mark", "source": "https://uw.edu/static/hometemp/wp-content/themes/uw_wp_theme/favicon.ico"},
+    "stanford.webp": {"credit": "Stanford University institutional mark", "source": "https://behavior-prompting.github.io/media/affiliations/stanford_logo.svg"},
+    "berkeley.webp": {"credit": "UC Berkeley institutional mark", "source": "https://behavior-prompting.github.io/media/affiliations/berkeley_logo.svg"},
+    "kaist.webp": {"credit": "KAIST institutional mark", "source": "https://www.kaist.ac.kr/common/img/apple-touch-icon.png"},
+    "sjtu.webp": {"credit": "Shanghai Jiao Tong University institutional mark", "source": "https://www.sjtu.edu.cn/resource/assets/img/ico/favicon.png"},
+    "tsinghua.webp": {"credit": "Tsinghua University", "source": "https://www.tsinghua.edu.cn/en/image/logo159.png", "path": "assets/institutions/tsinghua.webp"}
+  }
 }
