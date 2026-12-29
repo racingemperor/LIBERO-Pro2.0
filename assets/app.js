@@ -9,7 +9,7 @@ import {bindRolloutPlayers} from './rollout-players.js';
 import {rolloutMediaPaths} from './rollout-media.js?v=20261229-ncm';
 import {trainingGallery,bindTrainingGallery} from './training-media.js';
 import {bindReportLists} from './report-lists.js?v=20261216-report-previews';
-import {aboutOriginalLink,benchmarkVersion,bindOriginalResults,leaderboardHeader,leaderboardRank,originalDocument,originalLeaderboard} from './benchmark-versions.js?v=20261229-original-board';
+import {aboutOriginalLink,benchmarkVersion,bindOriginalResults,leaderboardHeader,leaderboardRank,originalDocument,originalLeaderboard} from './benchmark-versions.js?v=20261229-evaluations';
 
 const app = document.querySelector('#app');
 const isVersionedPage = page => page==='docs'||page==='leaderboard';

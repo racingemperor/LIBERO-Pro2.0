@@ -90,9 +90,14 @@ const tests = [
     };
     assertLeaderboardCentered();
     assert(query('.benchmark-versions [aria-current="page"]')?.getAttribute('href').endsWith('?version=1'),'The 1.0 leaderboard button is not highlighted');
+    const more='#research-impact button[aria-controls="impact-more"]';
+    assert(query('#impact-more').hidden,'Institution list starts expanded');
+    click(more);
+    assert(!query('#impact-more').hidden&&query(more).getAttribute('aria-expanded')==='true','Missing expanded institution list');
     const affiliations=[...doc().querySelectorAll('#research-impact .impact-logos a')];
-    assert(affiliations.length===8&&affiliations.every(link=>link.href.includes('#bib.')), 'Missing citing papers');
+    assert(affiliations.length===80&&affiliations.every(link=>/#(bib\.|page=)/.test(link.href)), 'Missing citing papers');
     await waitFor(()=>affiliations.every(link=>link.querySelector('img')?.naturalWidth),'institution logos');
+    click(more);
     const comparison=query('#original-baselines');
     const rows=()=>[...comparison.querySelectorAll('tbody tr')];
     const checkBoard=async count=>{
@@ -101,20 +106,29 @@ const tests = [
       assert(rows().every(row=>row.querySelector('.model-link[href]')&&row.querySelector('.original-source[href]')), 'Missing model or score link');
       await waitFor(()=>rows().every(row=>row.querySelector('.model-link img')?.naturalWidth),'model logos');
     };
-    await checkBoard(13);
+    await checkBoard(22);
     click('[data-original-sort="Average"]');
     assert(parseFloat(rows()[0].querySelector('.average').textContent)<parseFloat(rows().at(-1).querySelector('.average').textContent),'Average order did not reverse');
     select('#original-baselines [name=origin]','Official');
     assert(rows().length===3&&rows().every(row=>row.querySelector('.original-source').textContent==='Official'),'Source filter failed');
     select('#original-baselines [name=origin]','');
     click('[data-protocol="P4"]');
-    await checkBoard(21);
+    await checkBoard(69);
+    for (let i=0;i<2;i++) {
+      click('[data-original-sort="Object"]');
+      assert(rows().at(-1).querySelector('.rank-column').textContent==='—','Unreported results were ranked');
+    }
     assert(!query('[data-original-sort="Environment"]'),'P4 includes environment');
     select('#original-baselines [name=type]','WAM');
     assert(rows().length>0&&rows().every(row=>row.querySelector('.type-tag').textContent==='WAM'),'Model type filter failed');
     select('#original-baselines [name=type]','');
     click('[data-protocol="P5"]');
-    assert(query('[data-original-sort="Environment"]')&&rows().length===13,'P5 did not recover');
+    assert(query('[data-original-sort="Environment"]')&&rows().length===22,'P5 did not recover');
+    click('[data-protocol="all"]');
+    assert(rows().length===138&&comparison.querySelectorAll('tbody li').length===392,'Incomplete evaluation list');
+    select('#original-baselines [name=coverage]','ST6');
+    assert(rows().length>0&&rows().every(row=>row.cells[1].textContent==='ST6'),'Protocol filter failed');
+    click('[data-protocol="P5"]');
     const details=[...doc().querySelectorAll('#additional-results > details')];
     assert(details.length===5&&details.every(section=>!section.open),'Detailed results should be collapsed on entry');
     assert(details.every(section=>section.children.length===1),'Collapsed detail tables were rendered eagerly');

@@ -125,14 +125,20 @@ function markImage(data, logo, label = '') {
     alt="${escapeHtml(label)}" title="${escapeHtml(mark.credit)}" width="28" height="28">`;
 }
 
-function researchImpact(data) {
-  const {count, date, url} = data.citations;
-  const institutions = data.institutions.map(({name, logo, paper, source}) => {
+const previewSize = 16;
+
+function institutionLinks(data, entries) {
+  return entries.map(({name, logo, paper, source}) => {
     const label = name + ' · ' + paper;
     return `<a href="${escapeHtml(source)}" target="_blank" rel="noopener" title="${escapeHtml(label)}"
       aria-label="${escapeHtml(label)} citation">
       ${markImage(data, logo)}<span>${escapeHtml(name)}</span></a>`;
   }).join('');
+}
+
+function researchImpact(data) {
+  const {count, date, url} = data.citations;
+  const {institutions} = data;
   return `<section class="section" id="research-impact">
     <div class="section-head"><h2>Research impact</h2>
       <div class="impact-links"><a class="text-link" href="report.html#research-index">Research</a>
@@ -141,9 +147,14 @@ function researchImpact(data) {
     <div class="impact-content">
       <a class="citation-total" href="${escapeHtml(url)}" target="_blank" rel="noopener">
         <strong>${count}</strong> citations<small>OpenAlex · ${escapeHtml(date)}</small></a>
-      <div class="impact-affiliations"><p>Authors from these institutions have cited LIBERO-PRO.</p>
-        <div class="impact-logos">${institutions}</div></div>
+      <div class="impact-affiliations">
+        <div class="impact-caption"><p>Selected affiliations of authors who cite LIBERO-PRO</p>
+          <button type="button" class="text-link" aria-expanded="false" aria-controls="impact-more">Show all ${institutions.length}</button>
+        </div>
+        <div class="impact-logos">${institutionLinks(data, institutions.slice(0, previewSize))}</div>
+      </div>
     </div>
+    <div class="impact-logos" id="impact-more" hidden></div>
   </section>`;
 }
 
@@ -159,19 +170,53 @@ function comparisonModels(data) {
   return [...official, ...data.comparison];
 }
 
-function comparisonControls(models) {
+function comparisonControls(models, works) {
   const tabs = ['P5', 'P4'].map(protocol => {
     const count = models.filter(model => model.protocol === protocol).length;
     return `<button type="button" class="tab${protocol === 'P5' ? ' active' : ''}"
       data-protocol="${protocol}" aria-pressed="${protocol === 'P5'}" title="${protocols[protocol]}">
       ${protocol === 'P5' ? 'Five perturbations' : 'Four perturbations'} <span class="count-label">${count}</span></button>`;
   }).join('');
-  return `<div class="controls"><div class="tabs" role="group" aria-label="Evaluation protocol">${tabs}</div>
+  return `<div class="controls"><div class="tabs" role="group" aria-label="Evaluation protocol">${tabs}
+      <button type="button" class="tab" data-protocol="all" aria-pressed="false">All evaluations <span class="count-label">${works.length}</span></button></div>
+    <label class="control work-filter" hidden>Protocol <select name="coverage">
+      <option value="">All protocols</option>${Object.entries(protocols).map(([id, name]) =>
+        `<option value="${id}">${id} · ${name}</option>`).join('')}
+    </select></label>
     <div class="original-filters">
       <label class="control">Source <select name="origin"><option value="">All sources</option>
         <option>Official</option><option>Authors</option><option>Third-party</option></select></label>
       <label class="control">Model type <select name="type"></select></label>
     </div></div>`;
+}
+
+function evaluationTable(data, coverage) {
+  const works = data.works.filter(work => !coverage || work.variants.some(v => v.protocol === coverage))
+    .sort((a, b) => a.name.localeCompare(b.name));
+  const rows = works.map(work => {
+    const variants = work.variants.filter(v => !coverage || v.protocol === coverage);
+    const logo = data.workLogos[work.id];
+    const scores = [...new Set(variants.map(variant => score(variant.score)))];
+    const preview = scores.slice(0, 3).join(', ') + (scores.length > 3 ? '…' : '');
+    const results = variants.map(variant => `<li><span title="${protocols[variant.protocol]}">${variant.protocol}</span>
+      <span>${escapeHtml(variant.label)}</span><strong>${score(variant.score)}${variant.computed ? '*' : ''}</strong>
+      ${variant.source ? sourceLink(variant.source) : ''}</li>`).join('');
+    return `<tr>
+      <th scope="row"><a class="model-link" href="${escapeHtml(work.source)}" target="_blank" rel="noopener">
+        ${logo ? markImage(data, logo) : ''}${escapeHtml(work.name)}</a></th>
+      <td>${[...new Set(variants.map(v => v.protocol))].join(' / ')}</td>
+      <td><details><summary>${variants.length} ${variants.length === 1 ? 'result' : 'results'} · ${preview}</summary>
+        <ul>${results}</ul><p>${escapeHtml(work.scope)}</p></details></td>
+      <td>${sourceLink(work.source)}</td>
+    </tr>`;
+  }).join('');
+  return `<p class="table-note">${works.length} studies · Open a result to see its evaluation settings. * Recalculated from published scores.</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Reported evaluations">
+      <table class="leaderboard-table work-table">
+        <thead>${columns(['Model or study', 'Protocol', 'Reported results', 'Source'])}</thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`;
 }
 
 function originalTable(data, models, protocol, sort, ascending) {
@@ -182,8 +227,13 @@ function originalTable(data, models, protocol, sort, ascending) {
     const order = selected ? `aria-sort="${ascending ? 'ascending' : 'descending'}"` : '';
     return `<th scope="col" ${order}><button type="button" data-original-sort="${name}" aria-label="Sort by ${name}">${name}${selected ? (ascending ? ' ↑' : ' ↓') : ''}</button></th>`;
   };
-  const ordered = [...models].sort((a, b) =>
-    (ascending ? value(a) - value(b) : value(b) - value(a)) || a.model.localeCompare(b.model));
+  const ordered = [...models].sort((a, b) => {
+    const left = value(a), right = value(b);
+    if (left === right) return a.model.localeCompare(b.model);
+    if (left === null) return 1;
+    if (right === null) return -1;
+    return ascending ? left - right : right - left;
+  });
   let rank = 0;
   const rows = ordered.map((entry, index) => {
     if (!index || value(entry) !== value(ordered[index - 1])) rank = index + 1;
@@ -192,12 +242,13 @@ function originalTable(data, models, protocol, sort, ascending) {
     const typeClass = {WAM: 'wam', Agent: 'robust', Policy: 'robust'}[entry.type] || 'vla';
     const rates = names.map((axis, i) => {
       const rate = entry.rates[i];
+      if (rate === null) return '<td class="missing-score" aria-label="Not reported">—</td>';
       return `<td class="score-cell"><a style="--heat:${(.04 + rate * .0022).toFixed(3)}"
         href="${source}" target="_blank" rel="noopener" aria-label="${name}, ${axis}, ${percent(rate)}, view source">${percent(rate)}</a></td>`;
     }).join('');
     const note = entry.computed ? '<sup title="Average recalculated from published perturbation scores">*</sup>' : '';
     const setting = entry.setting ? '<sup title="' + escapeHtml(entry.setting) + '">†</sup>' : '';
-    return `<tr><td class="rank-column">${leaderboardRank(rank)}</td>
+    return `<tr><td class="rank-column">${value(entry) === null ? "—" : leaderboardRank(rank)}</td>
       <th scope="row" class="model-cell"><a class="model-link" href="${escapeHtml(entry.project || entry.source)}" target="_blank" rel="noopener">
         ${markImage(data, entry.logo)}<span>${name}${setting}</span></a></th>
       <td class="team-cell"><span>${escapeHtml(entry.team)}</span></td>
@@ -206,9 +257,14 @@ function originalTable(data, models, protocol, sort, ascending) {
       <td><a class="original-source" href="${source}" target="_blank" rel="noopener"
         aria-label="${name} score source, ${entry.origin}">${entry.origin}</a></td></tr>`;
   }).join('');
-  const note = protocol === 'P5'
-    ? '† RageVLA uses perturbation training and regenerated environments.'
-    : '* Recalculated from the four perturbations, excluding unperturbed tasks.';
+  const settings = new Map();
+  for (const entry of models) {
+    if (!entry.setting) continue;
+    if (!settings.has(entry.setting)) settings.set(entry.setting, []);
+    settings.get(entry.setting).push(entry.model);
+  }
+  const context = [...settings].map(([setting, names]) =>
+    `<li><strong>${escapeHtml(names.join(', '))}</strong> · ${escapeHtml(setting)}</li>`).join('');
   return `<div class="table-scroll" tabindex="0" role="region" aria-label="${protocols[protocol]} leaderboard">
     <table class="leaderboard-table">
       <thead><tr><th scope="col">#</th><th scope="col">Model</th><th scope="col" class="team-cell">Team</th>
@@ -216,7 +272,8 @@ function originalTable(data, models, protocol, sort, ascending) {
       <tbody>${rows}</tbody>
     </table></div>
     <p class="table-note">${protocol} · ${protocols[protocol]}. Training and evaluation settings vary by source.
-      ${models.some(model => model.computed || model.setting) ? note : ''}</p>`;
+      A dash marks an unavailable score. ${models.some(model => model.computed) ? '* Recalculated from published scores.' : ''}</p>
+    ${context ? `<details class="comparison-context"><summary>† Evaluation settings</summary><ul>${context}</ul></details>` : ''}`;
 }
 
 function bindComparison(root, data) {
@@ -224,12 +281,29 @@ function bindComparison(root, data) {
   const models = comparisonModels(data);
   const type = section.querySelector('[name=type]');
   const origin = section.querySelector('[name=origin]');
+  const coverage = section.querySelector('[name=coverage]');
+  const impactButton = root.querySelector('[aria-controls="impact-more"]');
+  const more = root.querySelector('#impact-more');
+  function toggleImpact() {
+    if (!more.childElementCount) more.innerHTML = institutionLinks(data, data.institutions.slice(previewSize));
+    more.hidden = !more.hidden;
+    impactButton.setAttribute('aria-expanded', String(!more.hidden));
+    impactButton.textContent = more.hidden ? 'Show all ' + data.institutions.length : 'Show less';
+  }
   const results = section.querySelector('.comparison-results');
   let protocol = 'P5';
   let sort = 'Average';
   let ascending = false;
 
   function render() {
+    const showWorks = protocol === 'all';
+    section.querySelector('.original-filters').hidden = showWorks;
+    coverage.closest('label').hidden = !showWorks;
+    if (showWorks) {
+      results.innerHTML = evaluationTable(data, coverage.value);
+      section.querySelector('.comparison-status').textContent = results.querySelector('.table-note').textContent;
+      return;
+    }
     const entries = models.filter(model => model.protocol === protocol && (!origin.value || model.origin === origin.value));
     const previousType = type.value;
     const types = [...new Set(entries.map(entry => entry.type))].sort();
@@ -252,7 +326,7 @@ function bindComparison(root, data) {
       });
       sort = 'Average';
       ascending = false;
-      results.querySelector('.table-scroll').scrollLeft = 0;
+      results.replaceChildren();
     } else if (button) {
       ascending = sort === button.dataset.originalSort && !ascending;
       sort = button.dataset.originalSort;
@@ -260,9 +334,11 @@ function bindComparison(root, data) {
     render();
   }
   render();
+  impactButton.addEventListener('click', toggleImpact);
   section.addEventListener('click', handleClick);
   section.addEventListener('change', render);
   return () => {
+    impactButton.removeEventListener('click', toggleImpact);
     section.removeEventListener('click', handleClick);
     section.removeEventListener('change', render);
   };
@@ -395,7 +471,7 @@ export function originalLeaderboard(data, layout) {
   ];
   return layout(leaderboardHeader('1') + researchImpact(data) +
     '<section class="section original-results" id="original-baselines"><div class="section-head"><h2>Model comparison</h2></div>' +
-    comparisonControls([...data.baselines, ...data.comparison]) +
+    comparisonControls([...data.baselines, ...data.comparison], data.works) +
     '<div class="comparison-results"></div><div class="sr-only comparison-status" role="status"></div></section>' +
     '<section class="section original-results" id="additional-results"><div class="section-head"><h2>Detailed results</h2></div>' +
     details.map(([id, title]) =>
