@@ -22,7 +22,8 @@ body{background:var(--page-background)}
 @keyframes theme-reveal{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.theme-toggle svg{transition:none!important}}
 
-:root[data-theme=dark] :is(.site-nav,.skip,.catalogue-nav .tabs){background:var(--paper)}
+:root[data-theme=dark] :is(.skip,.catalogue-nav .tabs){background:var(--paper)}
+@media(max-width:1000px){:root[data-theme=dark] .site-nav{background:var(--paper)}}
 .site-header{background:var(--paper);box-shadow:0 4px 18px #18202812}
 :root[data-theme=dark] .site-header{--header-glass:rgb(18 22 25 / .78);box-shadow:0 3px 16px #0003}
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
