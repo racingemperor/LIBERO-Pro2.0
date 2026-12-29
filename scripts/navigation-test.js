@@ -90,14 +90,12 @@ const tests = [
     };
     assertLeaderboardCentered();
     assert(query('.benchmark-versions [aria-current="page"]')?.getAttribute('href').endsWith('?version=1'),'The 1.0 leaderboard button is not highlighted');
-    const more='#research-impact button[aria-controls="impact-more"]';
-    assert(query('#impact-more').hidden,'Institution list starts expanded');
-    click(more);
-    assert(!query('#impact-more').hidden&&query(more).getAttribute('aria-expanded')==='true','Missing expanded institution list');
     const affiliations=[...doc().querySelectorAll('#research-impact .impact-logos a')];
     assert(affiliations.length===80&&affiliations.every(link=>/#(bib\.|page=)/.test(link.href)), 'Missing citing papers');
     await waitFor(()=>affiliations.every(link=>link.querySelector('img')?.naturalWidth),'institution logos');
-    click(more);
+    assert(affiliations.every(link=>link.getClientRects().length),'All affiliations should be visible without expanding');
+    assert(affiliations[0].textContent.trim()==='NVIDIA'&&affiliations.at(-1).textContent.trim()==='Luma AI','Incorrect affiliation order');
+    assert(query('.impact-logos img[src*="uw.webp"]').naturalWidth>=200,'Missing high-resolution University of Washington logo');
     const comparison=query('#original-baselines');
     const rows=()=>[...comparison.querySelectorAll('tbody tr')];
     const checkBoard=async count=>{

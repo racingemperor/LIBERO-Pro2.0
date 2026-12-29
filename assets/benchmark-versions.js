@@ -121,14 +121,12 @@ const percent = value => comparisonFormat.format(value) + '%';
 
 function markImage(data, logo, label = '') {
   const mark = data.marks[logo];
-  return `<img class="logo" src="${escapeHtml(mark.path || 'assets/models/' + logo)}"
+  return `<img class="logo" src="${escapeHtml(mark.path || 'assets/models/' + logo)}${new URL(import.meta.url).search}"
     alt="${escapeHtml(label)}" title="${escapeHtml(mark.credit)}" width="28" height="28">`;
 }
 
-const previewSize = 16;
-
-function institutionLinks(data, entries) {
-  return entries.map(({name, logo, paper, source}) => {
+function institutionLinks(data) {
+  return data.institutions.map(({name, logo, paper, source}) => {
     const label = name + ' · ' + paper;
     return `<a href="${escapeHtml(source)}" target="_blank" rel="noopener" title="${escapeHtml(label)}"
       aria-label="${escapeHtml(label)} citation">
@@ -147,14 +145,9 @@ function researchImpact(data) {
     <div class="impact-content">
       <a class="citation-total" href="${escapeHtml(url)}" target="_blank" rel="noopener">
         <strong>${count}</strong> citations<small>OpenAlex · ${escapeHtml(date)}</small></a>
-      <div class="impact-affiliations">
-        <div class="impact-caption"><p>Selected affiliations of authors who cite LIBERO-PRO</p>
-          <button type="button" class="text-link" aria-expanded="false" aria-controls="impact-more">Show all ${institutions.length}</button>
-        </div>
-        <div class="impact-logos">${institutionLinks(data, institutions.slice(0, previewSize))}</div>
-      </div>
+      <p>Authors from ${institutions.length} institutions have cited LIBERO-PRO.</p>
     </div>
-    <div class="impact-logos" id="impact-more" hidden></div>
+    <div class="impact-logos">${institutionLinks(data)}</div>
   </section>`;
 }
 
@@ -282,14 +275,6 @@ function bindComparison(root, data) {
   const type = section.querySelector('[name=type]');
   const origin = section.querySelector('[name=origin]');
   const coverage = section.querySelector('[name=coverage]');
-  const impactButton = root.querySelector('[aria-controls="impact-more"]');
-  const more = root.querySelector('#impact-more');
-  function toggleImpact() {
-    if (!more.childElementCount) more.innerHTML = institutionLinks(data, data.institutions.slice(previewSize));
-    more.hidden = !more.hidden;
-    impactButton.setAttribute('aria-expanded', String(!more.hidden));
-    impactButton.textContent = more.hidden ? 'Show all ' + data.institutions.length : 'Show less';
-  }
   const results = section.querySelector('.comparison-results');
   let protocol = 'P5';
   let sort = 'Average';
@@ -334,11 +319,9 @@ function bindComparison(root, data) {
     render();
   }
   render();
-  impactButton.addEventListener('click', toggleImpact);
   section.addEventListener('click', handleClick);
   section.addEventListener('change', render);
   return () => {
-    impactButton.removeEventListener('click', toggleImpact);
     section.removeEventListener('click', handleClick);
     section.removeEventListener('change', render);
   };
