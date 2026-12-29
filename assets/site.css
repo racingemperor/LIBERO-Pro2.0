@@ -82,8 +82,13 @@ body[data-page=leaderboard] :is(.page-head,.section,.capability-foot,.capability
 body[data-page=leaderboard] :is(.leaderboard-table .model-cell,.perturbation-table .model-column){box-shadow:none}
 body:is([data-page=leaderboard],[data-page=report]) .toc a:not(.active){border-left-color:transparent}
 @media(width > 1100px){
-  body[data-page=leaderboard] #app.container{width:min(1545px,calc(100% - 64px))}
-  body[data-page=leaderboard] .page-layout{grid-template-columns:145px minmax(0,1fr) 145px}
+  body[data-page=leaderboard] #app.container,
+  body[data-page=report] .report-layout{width:calc(100% - 48px)}
+  body:is([data-page=leaderboard],[data-page=report]) .page-layout{
+    grid-template-columns:minmax(var(--sidebar-space),1fr) minmax(0,var(--content-width)) minmax(var(--sidebar-space),1fr);
+  }
+  body:is([data-page=leaderboard],[data-page=report]) .toc{width:var(--sidebar-width);justify-self:start}
+  body[data-page=leaderboard] .page-layout{--sidebar-space:153px;--sidebar-width:145px;--content-width:1175px}
 }
 
 /* Keep all Leaderboard tables dense without shrinking the score text. */
@@ -175,7 +180,7 @@ body[data-page=leaderboard] .capability-data th a{display:inline-flex;align-item
 /* Home: one continuous task wall, with a quiet foreground for the paper title. */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 body[data-page=index] #app{width:100%}
-.home-showcase{position:relative;isolation:isolate;display:grid;align-items:center;min-height:clamp(680px,100svh,960px);margin:-82px 0 0;overflow:hidden;background:var(--paper)}
+.home-showcase{position:relative;isolation:isolate;display:grid;align-items:center;min-height:clamp(680px,100svh,960px);margin:-82px 0 0;overflow:hidden;background:var(--page-background,var(--paper))}
 .hero-wall{position:absolute;z-index:-2;inset:-240px -110px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;transform:rotate(-12deg);pointer-events:none}
 .hero-wall-column{min-width:0;align-self:start}
 .hero-wall-track{animation:hero-wall-drift calc(115s + var(--column)*9s) linear infinite;animation-delay:calc(var(--column)*-19s);animation-play-state:paused;will-change:transform}
@@ -186,7 +191,7 @@ body[data-page=index] #app{width:100%}
 .hero-wall-tile video{display:block;width:100%;height:100%;object-fit:cover}
 .hero-shade{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .hero-shade:before,.hero-shade:after{content:'';position:absolute;inset:0;transition:opacity .32s ease;background:linear-gradient(0deg,rgba(var(--hero-rgb),1),rgba(var(--hero-rgb),0) 20%),linear-gradient(90deg,rgba(var(--hero-rgb),.96) 0%,rgba(var(--hero-rgb),.88) 27%,rgba(var(--hero-rgb),.68) 50%,rgba(var(--hero-rgb),.12) 82%),linear-gradient(180deg,rgba(var(--hero-rgb),.4),rgba(var(--hero-rgb),.08) 30%)}
-.hero-shade:before{--hero-rgb:255,255,255}
+.hero-shade:before{--hero-rgb:var(--light-page-rgb,255,255,255)}
 .hero-shade:after{--hero-rgb:18,22,25;opacity:0}
 .hero-content{width:min(1072px,calc(100% - 64px));margin:auto;padding:185px 0 120px}
 .hero-content h1{font-size:clamp(62px,7.5vw,108px);font-weight:800;line-height:1.06;letter-spacing:-.055em;white-space:nowrap;margin:0}
@@ -568,12 +573,9 @@ a.doc-perturbation-chip:focus-visible{outline:2px solid #215e52;outline-offset:3
 .site-links img{flex:none;object-fit:contain}
 .site-links a[aria-current=page]{color:var(--blue)}
 .site-links a[aria-current=page]:after{content:'';position:absolute;bottom:11px;left:0;right:0;height:2px;background:var(--blue)}
-body[data-page=report],body[data-page=community]{background:#f8fafc}
 .report-layout{width:min(1100px,calc(100% - 64px));margin:0 auto}
 @media(width > 1100px){
-  .report-layout{width:calc(100% - 36px)}
-  .report-layout .page-layout{grid-template-columns:minmax(132px,1fr) minmax(0,1100px) minmax(132px,1fr);column-gap:18px}
-  .report-layout .toc{width:132px;justify-self:end;margin-inline-end:12px}
+  .report-layout .page-layout{--sidebar-space:144px;--sidebar-width:132px;--content-width:1100px;column-gap:18px}
 }
 .report-page{min-height:calc(100vh - 225px);padding-bottom:80px}
 .community-page{width:min(920px,calc(100% - 64px));margin:0 auto;padding-bottom:64px}

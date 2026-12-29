@@ -1,6 +1,8 @@
 /* Shared palette. Scientific imagery and videos keep their original colors. */
-:root{color-scheme:light;--theme-hover:#f0f3f6;--theme-border:#c7cfd8}
+:root{color-scheme:light;--theme-hover:#f0f3f6;--theme-border:#c7cfd8;--light-page-rgb:248,250,252;--page-background:rgb(var(--light-page-rgb))}
 :root[data-theme=dark]{color-scheme:dark;--paper:#121619;--wash:#1c2227;--ink:#edf1f4;--muted:#abb6c0;--line:#333e47;--blue:#89b5ff;--static:#e0b166;--static-bg:#352b1d;--dynamic:#77cdbf;--dynamic-bg:#1c332f;--condition:#8eb4ed;--environment:#8fceb0;--observation:#c6a3d6;--execution:#dcb584;--robot:#e09aaf;--language:#87c8d3;--theme-hover:#242e36;--theme-border:#4b5a66;--support-ink:#a7dfcd;--support-bg:#1b302a;--support-line:#4c8776}
+:root[data-theme=dark]{--page-background:var(--paper)}
+body{background:var(--page-background)}
 .theme-toggle{position:relative;display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border-radius:50%;color:var(--ink)}
 .theme-toggle:hover{background:var(--theme-hover)}
 .theme-toggle svg{grid-area:1/1;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:opacity .25s ease,transform .32s ease}
@@ -102,7 +104,6 @@
 :root[data-theme=dark] .doc-content :is(h1,h2,h3,.design-facts dt){color:var(--ink)}
 :root[data-theme=dark] :is(.reading code,.doc-content :not(pre)>code,.goal-predicates){background:var(--wash)}
 :root[data-theme=dark] .goal-predicates code{background:none}
-:root[data-theme=dark] body:is([data-page=report],[data-page=community]){background:var(--paper)}
 :root[data-theme=dark] .publication-venue{background:#23364e;color:#a9c9ff}
 :root[data-theme=dark] .publication-venue.preprint{background:var(--wash);color:var(--muted)}
 :root[data-theme=dark] .publication-links a{border-color:var(--line);text-decoration-color:var(--theme-border)}

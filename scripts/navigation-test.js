@@ -821,6 +821,36 @@ const tests = [
     win().history.forward();
     await waitFor(() => win().location.href === finalSelection && query('#rollouts h2')?.textContent === 'Receiver planar pose');
   }],
+  ['Page background is shared and Report aligns with both Leaderboard sidebars', async () => {
+    const saved = localStorage.getItem('libero-theme');
+    const assertBackground = () => {
+      assert(win().getComputedStyle(doc().body).backgroundColor === 'rgb(248, 250, 252)', 'Page should use the Report background');
+    };
+    const assertSidebar = () => {
+      const sidebar = query('.toc').getBoundingClientRect();
+      const content = query('#content').getBoundingClientRect();
+      assert(Math.abs(sidebar.left - 24) < 1, 'Sidebar should start 24px from the viewport edge');
+      assert(sidebar.right < content.left, 'Sidebar overlaps the centered content');
+    };
+    try {
+      localStorage.setItem('libero-theme', 'light');
+      await load('report.html');
+      assertBackground();
+      assertSidebar();
+      await navigate(() => click('.site-nav a[href="leaderboard.html"]'), () => !!query('#rankings'));
+      assertBackground();
+      assertSidebar();
+      await navigate(() => click('.benchmark-versions a[href$="?version=1"]'), () => !!query('#original-baselines'));
+      assertSidebar();
+      for (const path of ['index.html', 'docs.html', 'community.html']) {
+        await load(path);
+        assertBackground();
+      }
+    } finally {
+      if (saved === null) localStorage.removeItem('libero-theme');
+      else localStorage.setItem('libero-theme', saved);
+    }
+  }],
   ['Report section navigation follows the Leaderboard layout', async () => {
     await load('report.html');
     const desktop = !win().matchMedia('(max-width:1100px)').matches;
