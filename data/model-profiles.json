@@ -153,7 +153,7 @@
   },
   "ncm-r0-1": {
     "name": "NCM R0.1",
-    "description": "NCM R0.1 is a 97-million-parameter robot policy from maqia. It plans ten actions at a time and refines the movement in four passes. For LIBERO-Pro 2.0, maqia also used runtime rules that are absent from the public release.",
+    "description": "NCM R0.1 is a 97-million-parameter robot policy from maqia. It plans ten actions at a time and refines the movement in four passes.",
     "source": "https://github.com/maqiaai-lab/NCM-R0.1",
     "team": "maqia",
     "teamSource": "https://maqia.ai/"
