@@ -57,12 +57,12 @@ body{background:var(--page-background)}
 
 /* Frame the two comparison tables without adding a grid between scores. */
 body[data-page=leaderboard] :is(#rankings,#perturbation-rankings){
-  --ranking-frame:#a4b2c2;
+  --ranking-frame:#b4c0ce;
   --ranking-header:#e6edf5;
   --ranking-header-ink:#101923;
 }
 :root[data-theme=dark] body[data-page=leaderboard] :is(#rankings,#perturbation-rankings){
-  --ranking-frame:#596b7d;
+  --ranking-frame:#4e5e6e;
   --ranking-header:#2b3743;
   --ranking-header-ink:#f6f8fc;
 }
