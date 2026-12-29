@@ -57,21 +57,19 @@ body{background:var(--page-background)}
 
 /* Frame the two comparison tables without adding a grid between scores. */
 body[data-page=leaderboard] :is(#rankings,#perturbation-rankings){
-  --ranking-frame:#b4c0ce;
   --ranking-header:#e6edf5;
   --ranking-header-ink:#101923;
 }
 :root[data-theme=dark] body[data-page=leaderboard] :is(#rankings,#perturbation-rankings){
-  --ranking-frame:#4e5e6e;
   --ranking-header:#2b3743;
   --ranking-header-ink:#f6f8fc;
 }
 body[data-page=leaderboard] :is(#rankings,#perturbation-rankings) .table-scroll{
-  border:1px solid var(--ranking-frame);
+  border:1px solid var(--theme-border);
   border-radius:8px;
 }
 body[data-page=leaderboard] :is(#rankings,#perturbation-rankings) .leaderboard-table thead th{
-  border-bottom:1px solid var(--ranking-frame);
+  border-bottom:1px solid var(--theme-border);
   font-weight:700;
 }
 body[data-page=leaderboard] :is(#rankings,#perturbation-rankings) .leaderboard-table thead th:not([aria-sort]){
