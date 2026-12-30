@@ -19,7 +19,7 @@ let params = new URLSearchParams(location.search);
 let defaultTitle = document.title;
 let router,releasePage=()=>{};
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const teamName = model => esc(modelProfiles[model.id].team);
+const teamName = model => esc(model.team ?? modelProfiles[model.id]?.team ?? "—");
 const pct = value => Number.isFinite(value) ? `${(value * 100).toFixed(1)}%` : '—';
 const mean = values => { const valid = values.filter(Number.isFinite); return valid.length ? valid.reduce((a,b)=>a+b,0)/valid.length : null; };
 const modeLabel = mode => mode === 'overall' ? 'Overall' : mode === 'dynamic' ? 'Dynamic' : 'Static';
@@ -49,7 +49,7 @@ const leaderboardModelName = model => model.evaluation?.independentlyRetested ==
   ? `<span>${esc(model.name)}<sup aria-hidden="true">*</sup><span class="sr-only">, pending independent retest</span></span>`
   : esc(model.name);
 const retestNote = '<p class="table-note">* Our team has yet to independently reproduce the listed results for these models due to closed-source access or other constraints.</p>';
-const tag = m => `<span class="type-tag ${typeClass(m.type)}">${esc(typeLabel(m.type))}</span>`;
+const tag = (m,label=typeLabel(m.type)) => `<span class="type-tag ${typeClass(m.type)}">${esc(label)}</span>`;
 const domainStyle = c => `style="--domain:var(--${c.id})"`;
 const pill = mode => `<span class="mode ${mode}">${modeLabel(mode)}</span>`;
 const directionRate = (m,p) => mean(m.cells.filter(c=>c.direction===p.id).map(c=>c.rate));
@@ -163,7 +163,7 @@ function leaderboardTable(mode,models,sort='average',ascending=false,agentic=fal
   return `<div class="table-scroll" tabindex="0" role="region" aria-label="${modeLabel(mode)} ${agentic?'Agentic Methods ':''}leaderboard, horizontally scrollable"><table class="leaderboard-table"><thead><tr><th scope="col">#</th><th scope="col">Model</th><th scope="col" class="team-cell">Team</th><th scope="col">Type</th><th scope="col" ${sort==='average'?`aria-sort="${ascending?'ascending':'descending'}"`:''}>${sortButton('average','Average')}</th>${domainHeaders}<th scope="col" ${sort==='base'?`aria-sort="${ascending?'ascending':'descending'}"`:''}>${sortButton('base','Base')}</th><th scope="col" ${sort==='delta'?`aria-sort="${ascending?'ascending':'descending'}"`:''}>${sortButton('delta','Δ (pp)')}</th><th scope="col">Details</th></tr></thead><tbody>${models.map((m,i)=>{
     const scores=rankingScores(m,mode);
     const delta=deltaScore(m,mode);
-    return `<tr data-href="${profile(m)}"><td class="rank-column">${leaderboardRank(i+1)}</td><th scope="row" class="model-cell"><a class="model-link" href="${profile(m)}">${agentic?'':logo(m)}${leaderboardModelName(m)}</a></th><td class="team-cell"><span>${agentic?'—':teamName(m)}</span></td><td>${tag(m)}</td><td class="average">${pct(scores.average)}</td>${catalogue.categories.map(c=>{
+    return `<tr data-href="${profile(m)}"><td class="rank-column">${leaderboardRank(i+1)}</td><th scope="row" class="model-cell"><a class="model-link" href="${profile(m)}">${agentic?'':logo(m)}${leaderboardModelName(m)}</a></th><td class="team-cell"><span>${teamName(m)}</span></td><td>${tag(m,agentic?m.method:undefined)}</td><td class="average">${pct(scores.average)}</td>${catalogue.categories.map(c=>{
       const v=scores.categories[c.id];
       return `<td class="score-cell"><a style="--heat:${Number.isFinite(v)?(.04+v*.22).toFixed(3):0}" href="${modelUrl(m,{mode:detailMode,category:c.id,perturbation:c[detailMode][0]},'rollouts')}" aria-label="${esc(m.name)}, ${c.name}, ${pct(v)}, view tasks">${pct(v)}</a></td>`;
     }).join('')}<td>${pct(baseScore(m))}</td><td class="delta">${delta===null?'—':`${delta>0?'+':''}${(delta*100).toFixed(1)}`}</td><td><a href="${profile(m)}" aria-label="View ${esc(m.name)} details">View</a></td></tr>`;
@@ -274,7 +274,7 @@ function modelPage() {
   const agentic=isAgentic(m);
   const leaderboardLink=agentic?'leaderboard.html?track=agentic#rankings':'leaderboard.html';
   const modelMeta=agentic
-    ? `<div class="detail-meta">${tag(m)}<span class="count-label">Developer-submitted results</span></div><p class="model-description">LLM-based agentic manipulation using GPT-6.3-Astra (high) and SAM 3, as reported by the developers.</p><p class="table-note">${m.evaluation.trialsPerInstance} trials per instance using seeds ${m.evaluation.seedStart}–${m.evaluation.seedEnd} and initial state ${m.evaluation.initialStateId}. Pending independent reproduction.</p>`
+    ? `<div class="detail-meta">${tag(m)}<a class="text-link" href="${esc(m.project)}" target="_blank" rel="noopener">Official project</a><span class="count-label">Developer-submitted results</span></div><p class="model-team"><span class="team-label">Team</span><span>${teamName(m)}</span></p><p class="model-description">LLM-based agentic manipulation using GPT-6.3-Astra (high) and SAM 3, as reported by the developers.</p>`
     : `<div class="detail-meta">${tag(m)}<a class="text-link" href="${esc(assets[m.id].project)}" target="_blank" rel="noopener">Official project</a><span class="count-label">Results: ${m.updated}</span></div><p class="model-team"><span class="team-label">Team</span><a href="${esc(modelProfiles[m.id].teamSource)}" target="_blank" rel="noopener">${teamName(m)}</a></p>${modelProfiles[m.id]?.description?`<p class="model-description">${esc(modelProfiles[m.id].description)}</p>`:''}`;
   return `<main id="content"><header class="page-head detail-head">${breadcrumb([['Leaderboard',leaderboardLink],[m.name]])}<div class="model-title">${agentic?'':logo(m,true)}<h1>${esc(m.name)}</h1></div>${modelMeta}<dl class="score-summary"><div><dt>Static success rate</dt><dd style="color:var(--static)">${pct(summaryScore(m,'static').average)}</dd></div><div><dt>Dynamic success rate</dt><dd style="color:var(--dynamic)">${pct(summaryScore(m,'dynamic').average)}</dd></div><div><dt>Nominal baseline</dt><dd>${pct(baseScore(m))}</dd></div></dl></header>
     <section class="model-breakdown" aria-label="${p.id==='BASE'?'Base success rates by suite':'Category success rates'}">${sectionHead(p.id==='BASE'?'Base success by suite':`${modeLabel(mode)} success by domain`)}${p.id==='BASE'?`<div class="category-scores base-scores">${baseSuites.map(s=>{const v=m.scores.baseSuites[s.id];return `<div class="category-score" data-suite="${s.id}" style="--domain:var(--${s.color})"><span class="name domain-name">${s.name}</span><strong>${pct(v)}</strong><span class="mini-track" aria-hidden="true"><i style="width:${(v??0)*100}%"></i></span></div>`;}).join('')}</div>`:`<div class="category-scores">${catalogue.categories.map(c=>{const v=summaryScore(m,mode).categories[c.id];return `<a class="category-score ${p.category===c.id?'selected':''}" ${domainStyle(c)} href="${modelUrl(m,{mode,category:c.id,perturbation:c[mode][0]},'rollouts')}"><span class="name domain-name">${c.name}</span><strong>${pct(v)}</strong><span class="mini-track" aria-hidden="true"><i style="width:${(v??0)*100}%"></i></span></a>`;}).join('')}</div>`}</section>
