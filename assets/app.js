@@ -6,7 +6,7 @@ import {updateView} from './navigation.js';
 import {createSiteRouter,siteRoute,isSiteLink} from './site-router.js?v=20261217-switch-performance';
 import {createCapabilities} from './capabilities.js?v=20261230-insightos-chart';
 import {bindRolloutPlayers} from './rollout-players.js';
-import {rolloutMediaPaths} from './rollout-media.js?v=20261229-ncm';
+import {rolloutMediaPaths} from './rollout-media.js?v=20261230-insightos-video';
 import {trainingGallery,bindTrainingGallery} from './training-media.js';
 import {bindReportLists} from './report-lists.js?v=20261216-report-previews';
 import {aboutOriginalLink,benchmarkVersion,bindOriginalResults,leaderboardHeader,leaderboardRank,originalDocument,originalLeaderboard} from './benchmark-versions.js?v=20261229-affiliations';
@@ -270,17 +270,10 @@ function catalogueNav(p,m=null) {
 }
 
 function modelSelect(m,p=null) {
-  return `<div class="selected-model"><label class="control">Model <select id="model-select" ${p?`data-perturbation="${p.id}"`:''}><option value="">Select a model</option>${(m&&isAgentic(m)?[...results.models,m]:results.models).map(x=>`<option value="${x.id}" ${m?.id===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>${m?`<a class="text-link" href="${modelUrl(m)}">View model profile</a>`:''}</div>`;
+  return `<div class="selected-model"><label class="control">Model <select id="model-select" ${p?`data-perturbation="${p.id}"`:''}><option value="">Select a model</option>${[...results.models,...agenticResults.models].map(x=>`<option value="${x.id}" ${m?.id===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>${m?`<a class="text-link" href="${modelUrl(m)}">View model profile</a>`:''}</div>`;
 }
 
 function rolloutPanel(p,m) {
-  if(m && isAgentic(m)){
-    return `<section class="rollout-content" id="rollouts"><div class="rollout-title"><div><h2>${p.id==='BASE'?'Base tasks':esc(p.id+' · '+p.name)}</h2></div><div class="direction-score">${pct(p.id==='BASE'?baseScore(m):directionRate(m,p))}<small>Success rate · suite average</small></div></div>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Per-task success rates"><table class="leaderboard-table"><thead><tr><th scope="col">Suite</th><th scope="col">Task</th><th scope="col">Success rate</th></tr></thead><tbody>${tasks.map(t=>{
-        const rate=m.taskRates.find(c=>c.task===t.id&&c.direction===p.id)?.rate;
-        return `<tr><td>LIBERO-${esc(t.suiteName)}</td><th scope="row">${esc(t.taskId+' · '+t.instruction)}</th><td>${rate===undefined?'N/A':pct(rate)}</td></tr>`;
-      }).join('')}</tbody></table></div></section>`;
-  }
   const videoNote=m?.evaluation?.separateVideoRun
     ? '<p class="table-note">The videos show separate runs with seed 142. Each task score comes from 30 trials and may differ from the outcome shown.</p>'
     : '';

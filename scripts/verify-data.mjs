@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {rolloutMediaPaths,hfMediaRoot,cloudroboMediaRoot,pi0MediaRoot,light3MediaRoot,paravlaMediaRoot,noeMediaRoot,fiMediaRoot,ncmMediaRoot,retestMediaRoot,oftPlusMediaRoot,completedMediaRoot,openvlaMediaRoot,noraMediaRoot,worldvlaMediaRoot,riptVlaMediaRoot,gcwmMediaRoot,cloudroboRetestMediaRoot} from '../assets/rollout-media.js';
+import {rolloutMediaPaths,hfMediaRoot,cloudroboMediaRoot,pi0MediaRoot,light3MediaRoot,paravlaMediaRoot,noeMediaRoot,fiMediaRoot,ncmMediaRoot,insightosMediaRoot,retestMediaRoot,oftPlusMediaRoot,completedMediaRoot,openvlaMediaRoot,noraMediaRoot,worldvlaMediaRoot,riptVlaMediaRoot,gcwmMediaRoot,cloudroboRetestMediaRoot} from '../assets/rollout-media.js';
 import {trainingMediaPaths} from '../assets/training-media.js';
 import {baseScore, summaryScore, deltaScore} from '../assets/scores.js';
 const read = name => JSON.parse(fs.readFileSync(new URL('../data/'+name+'.json',import.meta.url),'utf8'));
@@ -87,7 +87,7 @@ assert.deepEqual(Object.keys(trainingMedia).sort(),['base','perturbations']);
 assert.deepEqual(Object.keys(trainingMedia.base).sort(),training.tasks.map(t=>t.id).sort());
 assert.deepEqual(Object.keys(trainingMedia.perturbations).sort(),perturbations.map(p=>p.id).sort());
 const verifyHfMedia=file=>{
-  const root=[hfMediaRoot,cloudroboMediaRoot,pi0MediaRoot,light3MediaRoot,paravlaMediaRoot,noeMediaRoot,fiMediaRoot,ncmMediaRoot,retestMediaRoot,oftPlusMediaRoot,completedMediaRoot,openvlaMediaRoot,noraMediaRoot,worldvlaMediaRoot,riptVlaMediaRoot,gcwmMediaRoot,cloudroboRetestMediaRoot].find(root=>file.startsWith(root));
+  const root=[hfMediaRoot,cloudroboMediaRoot,pi0MediaRoot,light3MediaRoot,paravlaMediaRoot,noeMediaRoot,fiMediaRoot,ncmMediaRoot,insightosMediaRoot,retestMediaRoot,oftPlusMediaRoot,completedMediaRoot,openvlaMediaRoot,noraMediaRoot,worldvlaMediaRoot,riptVlaMediaRoot,gcwmMediaRoot,cloudroboRetestMediaRoot].find(root=>file.startsWith(root));
   assert(root,'Media must use a pinned public Hugging Face revision');
   const relative=file.slice(root.length);
   assert(/^assets\/[a-zA-Z0-9_./-]+\.(mp4|webp)$/.test(relative)&&!relative.split('/').includes('..'),'Invalid media path');
@@ -325,12 +325,13 @@ for(const model of upcoming.models){
   assert(fs.existsSync(new URL('../assets/models/'+assets[model.id].asset,import.meta.url)),'Missing upcoming model image');
 }
 const rollouts=read('model-rollouts');
+const galleryModels=[...models,...read('agentic-results').models];
 assert.deepEqual(Object.keys(rollouts),['models'],'Only public media mappings may be distributed');
 assert(Object.keys(rollouts.models).length>0,'Model gallery index is empty');
 const indexedMedia=[];
 let remoteMediaCount=0;
 for(const [model,gallery] of Object.entries(rollouts.models)){
-  assert(models.some(m=>m.id===model),'Unknown rollout model');
+  assert(galleryModels.some(m=>m.id===model),'Unknown rollout model');
   assert.deepEqual(Object.keys(gallery).sort(),tasks.map(t=>t.id).sort());
   const baseCount=tasks.filter(task=>gallery[task.id].BASE).length;
   assert(baseCount===8||(['openvla-oft-m','nora','worldvla','openvla','openvla-oft-w','openvla-oft-plus','univla','pi0-fast','fastwam','openvla-oft'].includes(model)&&baseCount===0),'Require all eight Base videos when supplied; perturbation-only releases must retain their actual coverage');
