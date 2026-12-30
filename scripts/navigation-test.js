@@ -494,7 +494,7 @@ const tests = [
     const chosen=()=>[...doc().querySelectorAll('[data-chart-model][aria-pressed="true"]')].map(el=>el.dataset.chartModel);
     assert(chosen().length===models.length,'Default comparison should contain every model');
     assert(!query('#capabilities select'),'Chart selection uses a dropdown');
-    assert(doc().querySelectorAll('[data-chart-model] img').length===original.models.length,'Model chips should use the available model images');
+    assert(doc().querySelectorAll('[data-chart-model] img').length===models.length,'Every model chip should have a logo');
     const chart=query('.capability-svg'),scroll=win().scrollY;
     query('[data-chart-model="pi0"]').focus({preventScroll:true});
     await change(()=>click('[data-chart-model="pi0"]'),()=>!chosen().includes('pi0'));

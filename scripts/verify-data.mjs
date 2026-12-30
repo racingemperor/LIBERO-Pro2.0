@@ -138,8 +138,6 @@ for(const m of models){
   assert(profiles[m.id]?.description&&/^https:\/\//.test(profiles[m.id].source),`Missing sourced model introduction ${m.id}`);
   assert(profiles[m.id].team?.trim(),`Missing model team ${m.id}`);
   assert.equal(new URL(profiles[m.id].teamSource).protocol,'https:',`Missing official team source ${m.id}`);
-  assert(assets[m.id],`Missing model image ${m.id}`);
-  assert(fs.existsSync(new URL('../assets/models/'+assets[m.id].asset,import.meta.url)));
   assert.equal(m.scores.static.cells,87);assert.equal(m.scores.dynamic.cells,80);
   assert.equal(new Set(m.cells.map(c=>c.suite+'/'+c.direction)).size,m.cells.length);
   assert(m.scores.base===null||(Number.isFinite(m.scores.base)&&m.scores.base>=0&&m.scores.base<=1));
@@ -326,6 +324,10 @@ for(const model of upcoming.models){
 }
 const rollouts=read('model-rollouts');
 const galleryModels=[...models,...read('agentic-results').models];
+for(const m of galleryModels){
+  assert(assets[m.id],`Missing model image ${m.id}`);
+  assert(fs.existsSync(new URL('../assets/models/'+assets[m.id].asset,import.meta.url)));
+}
 assert.deepEqual(Object.keys(rollouts),['models'],'Only public media mappings may be distributed');
 assert(Object.keys(rollouts.models).length>0,'Model gallery index is empty');
 const indexedMedia=[];
