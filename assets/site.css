@@ -134,7 +134,7 @@ body[data-page=leaderboard] .capability-data th a{display:inline-flex;align-item
 .capability-preview dl{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .capability-preview dt{color:var(--muted);font-size:11px}
 .capability-preview dd{margin:2px 0 0;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
-.leaderboard-table .team-cell,.capability-data .team-cell{text-align:left}
+.leaderboard-table .team-cell,.leaderboard-table .model-name-cell,.capability-data .team-cell{text-align:left}
 .team-cell>span{display:block;width:190px;white-space:nowrap;line-height:1.5}
 .model-team{display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}
 .model-team .team-label{font-size:12px;font-weight:600;color:var(--muted)}
