@@ -360,11 +360,11 @@ assert.equal(rolloutMediaPaths('nora','libero_spatial-0','S01?redirect=1'),null)
 const mediaRoot=new URL('../assets/rollouts/models/',import.meta.url);
 const actualMedia=fs.existsSync(mediaRoot)?fs.readdirSync(mediaRoot,{recursive:true,withFileTypes:true}).filter(entry=>entry.isFile()).map(entry=>path.relative(fileURLToPath(new URL('../',import.meta.url)),path.join(entry.parentPath||entry.path,entry.name)).replaceAll('\\','/')):[];
 assert.deepEqual(actualMedia.sort(),indexedMedia.sort(),'Unexpected or unindexed public media files');
-const publicFiles=['catalogue','home-rollouts','leaderboard-news','libero-pro-results','model-assets','model-profiles','model-rollouts','news','people','publication','results','task-designs','tasks','training-tasks','training-media','upcoming-models'];
+const publicFiles=['agentic-results','catalogue','home-rollouts','leaderboard-news','libero-pro-results','model-assets','model-profiles','model-rollouts','news','people','publication','results','task-designs','tasks','training-tasks','training-media','upcoming-models'];
 const dataFiles=fs.readdirSync(new URL('../data/',import.meta.url),{recursive:true,withFileTypes:true}).filter(entry=>entry.isFile());
 assert.deepEqual(dataFiles.map(entry=>entry.name).sort(),publicFiles.map(name=>name+'.json').sort(),'Only display data may be distributed');
 for(const file of publicFiles)assert(!JSON.stringify(read(file)).match(/(?:[CD]:\\|\/data[0-9]*\/|PRIVATE KEY|ghp_|docs\.google\.com\/spreadsheets)/i));
-assert(!/"(?:cases|successes|episodes|sourceRow|sourceColumn|seed|sourceSha256|outcome|archive)"\s*:/.test(JSON.stringify(read('results'))+JSON.stringify(read('home-rollouts'))),'Internal evaluation fields leaked');
+assert(!/"(?:cases|successes|episodes|sourceRow|sourceColumn|seed|sourceSha256|outcome|archive)"\s*:/.test(JSON.stringify(read('results'))+JSON.stringify(read('agentic-results'))+JSON.stringify(read('home-rollouts'))),'Internal evaluation fields leaked');
 for(const file of ['assets/app.js',...['index','docs','leaderboard','report','community','eval','findings','model','perturbation','task'].map(p=>p+'.html')]){
   const content=fs.readFileSync(new URL('../'+file,import.meta.url),'utf8');
   assert(!/href=["']data\/|\sdownload(?:[\s=>])/.test(content),`Data download link remains in ${file}`);

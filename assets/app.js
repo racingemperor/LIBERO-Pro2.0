@@ -27,7 +27,7 @@ const typeClass = type => type === 'World Action Models' ? 'wam' : type === 'Rob
 const displayType = type => type === 'World Action Models' ? 'WAM' : type;
 const filterTypeLabel = type => type === 'Mainstream VLA' ? 'VLA' : displayType(type);
 const typeLabel = type => type === 'Robustness-oriented' ? 'Robustness' : filterTypeLabel(type);
-let catalogue, results, tasks, assets, news, leaderboardNews, designs, people, publication, upcomingModels, modelProfiles, trainingData, trainingMedia;
+let catalogue, results, agenticResults, tasks, assets, news, leaderboardNews, designs, people, publication, upcomingModels, modelProfiles, trainingData, trainingMedia;
 let capabilities;
 let modelRollouts={models:{}};
 const baseRollout={id:'BASE',mode:'base',category:'all',name:'Base tasks'};
@@ -42,7 +42,8 @@ const modelUrl = (m, extra={}, hash='') => url('model',{id:m.id,...extra},hash);
 const directionUrl = (p, m=null) => m ? modelUrl(m,{perturbation:p.id,mode:p.mode,category:p.category},'rollouts') : url('perturbation',{id:p.id});
 const categoryFor = id => catalogue.categories.find(c=>c.id===id);
 const directionsFor = (mode, category='all') => catalogue.perturbations.filter(p=>p.mode===mode && (category==='all'||p.category===category));
-const modelById = id => results.models.find(m=>m.id===id);
+const modelById = id => results.models.find(m=>m.id===id) ?? agenticResults?.models.find(m=>m.id===id);
+const isAgentic = model => model.type === "Agentic";
 const logo = (m, large=false) => `<img class="logo${large?' large':''}" src="assets/models/${esc(assets[m.id].asset)}" alt="" title="${esc(assets[m.id].credit)}" width="${large?58:28}" height="${large?58:28}">`;
 const leaderboardModelName = model => model.evaluation?.independentlyRetested === false
   ? `<span>${esc(model.name)}<sup aria-hidden="true">*</sup><span class="sr-only">, pending independent retest</span></span>`
@@ -136,13 +137,13 @@ function rankingScores(model, mode) {
   return overallScores.get(model);
 }
 
-function rankedModels(mode, category='all', sort='average', ascending=false) {
+function rankedModels(mode, category='all', sort='average', ascending=false, models=results.models) {
   const perturbation=catalogue.perturbations.find(p=>p.id===sort&&p.mode===mode);
   const score=m=>{
     const scores=rankingScores(m,mode);
     return perturbation?directionRate(m,perturbation):sort==='base'?baseScore(m):sort==='delta'?deltaScore(m,mode):categoryFor(sort)?scores.categories[sort]:scores.average;
   };
-  return results.models.filter(m=>category==='all'||m.type===category).sort((a,b)=>{
+  return models.filter(m=>category==='all'||m.type===category).sort((a,b)=>{
     const x=score(a),y=score(b);if(!Number.isFinite(x))return !Number.isFinite(y)?a.name.localeCompare(b.name):1;if(!Number.isFinite(y))return -1;
     return (ascending?x-y:y-x)||a.name.localeCompare(b.name);
   });
@@ -153,32 +154,46 @@ function chart(mode,limit=14,models=null) {
   return `<div class="chart-panel ${mode}"><h3>${modeLabel(mode)} shifts</h3><div class="chart-axis" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></div><div class="bar-chart" aria-label="${modeLabel(mode)} success rates">${entries.map(m=>`<a class="bar-row" href="${modelUrl(m,{mode})}" aria-label="${esc(m.name)}, ${mode} success rate ${pct(summaryScore(m,mode).average)}"><span class="bar-name">${logo(m)}${esc(m.name)}</span><span class="bar-track" aria-hidden="true"><i class="bar-fill" style="width:${100*summaryScore(m,mode).average}%"></i></span><span class="bar-value">${(summaryScore(m,mode).average*100).toFixed(1)}</span></a>`).join('')}</div></div>`;
 }
 
-function leaderboardTable(mode,models,sort='average',ascending=false) {
+function leaderboardTable(mode,models,sort='average',ascending=false,agentic=false) {
   const sortButton=(key,label)=>`<button data-sort="${key}" aria-label="Sort by ${label}">${label}${sort===key?(ascending?' ↑':' ↓'):''}</button>`;
   const domainHeaders=catalogue.categories.map(c=>`<th scope="col" ${sort===c.id?`aria-sort="${ascending?'ascending':'descending'}"`:''}>${sortButton(c.id,c.name)}</th>`).join('');
   // Model details retain their two settings; Overall links open the model's default view.
   const detailMode=mode==='overall'?'static':mode;
   const profile=m=>modelUrl(m,mode==='overall'?{}:{mode});
-  return `<div class="table-scroll" tabindex="0" role="region" aria-label="${modeLabel(mode)} leaderboard, horizontally scrollable"><table class="leaderboard-table"><thead><tr><th scope="col">#</th><th scope="col">Model</th><th scope="col" class="team-cell">Team</th><th scope="col">Type</th><th scope="col" ${sort==='average'?`aria-sort="${ascending?'ascending':'descending'}"`:''}>${sortButton('average','Average')}</th>${domainHeaders}<th scope="col" ${sort==='base'?`aria-sort="${ascending?'ascending':'descending'}"`:''}>${sortButton('base','Base')}</th><th scope="col" ${sort==='delta'?`aria-sort="${ascending?'ascending':'descending'}"`:''}>${sortButton('delta','Δ (pp)')}</th><th scope="col">Details</th></tr></thead><tbody>${models.map((m,i)=>{
+  return `<div class="table-scroll" tabindex="0" role="region" aria-label="${modeLabel(mode)} ${agentic?'Agentic Methods ':''}leaderboard, horizontally scrollable"><table class="leaderboard-table"><thead><tr><th scope="col">#</th><th scope="col">Model</th><th scope="col" class="team-cell">Team</th><th scope="col">Type</th><th scope="col" ${sort==='average'?`aria-sort="${ascending?'ascending':'descending'}"`:''}>${sortButton('average','Average')}</th>${domainHeaders}<th scope="col" ${sort==='base'?`aria-sort="${ascending?'ascending':'descending'}"`:''}>${sortButton('base','Base')}</th><th scope="col" ${sort==='delta'?`aria-sort="${ascending?'ascending':'descending'}"`:''}>${sortButton('delta','Δ (pp)')}</th><th scope="col">Details</th></tr></thead><tbody>${models.map((m,i)=>{
     const scores=rankingScores(m,mode);
     const delta=deltaScore(m,mode);
-    return `<tr data-href="${profile(m)}"><td class="rank-column">${leaderboardRank(i+1)}</td><th scope="row" class="model-cell"><a class="model-link" href="${profile(m)}">${logo(m)}${leaderboardModelName(m)}</a></th><td class="team-cell"><span>${teamName(m)}</span></td><td>${tag(m)}</td><td class="average">${pct(scores.average)}</td>${catalogue.categories.map(c=>{
+    return `<tr data-href="${profile(m)}"><td class="rank-column">${leaderboardRank(i+1)}</td><th scope="row" class="model-cell"><a class="model-link" href="${profile(m)}">${agentic?'':logo(m)}${leaderboardModelName(m)}</a></th><td class="team-cell"><span>${agentic?'—':teamName(m)}</span></td><td>${tag(m)}</td><td class="average">${pct(scores.average)}</td>${catalogue.categories.map(c=>{
       const v=scores.categories[c.id];
       return `<td class="score-cell"><a style="--heat:${Number.isFinite(v)?(.04+v*.22).toFixed(3):0}" href="${modelUrl(m,{mode:detailMode,category:c.id,perturbation:c[detailMode][0]},'rollouts')}" aria-label="${esc(m.name)}, ${c.name}, ${pct(v)}, view tasks">${pct(v)}</a></td>`;
     }).join('')}<td>${pct(baseScore(m))}</td><td class="delta">${delta===null?'—':`${delta>0?'+':''}${(delta*100).toFixed(1)}`}</td><td><a href="${profile(m)}" aria-label="View ${esc(m.name)} details">View</a></td></tr>`;
   }).join('')}</tbody></table></div>`;
 }
 
-function leaderboardPage() {
+function modelComparison() {
+  const agentic=params.get('track')==='agentic';
   const mode=['static','dynamic'].includes(params.get('mode'))?params.get('mode'):'overall';
-  const type=['Mainstream VLA','World Action Models','Robustness-oriented'].includes(params.get('type'))?params.get('type'):'all';
+  const types=['Mainstream VLA','World Action Models','Robustness-oriented'];
+  const type=types.includes(params.get('type'))?params.get('type'):'all';
   const sort=['average','base','delta',...catalogue.categories.map(c=>c.id)].includes(params.get('sort'))?params.get('sort'):'average';
   const asc=params.get('order')==='asc';
-  const entries=rankedModels(mode,type,sort,asc);
+  const entries=rankedModels(mode,agentic?'all':type,sort,asc,agentic?agenticResults.models:results.models);
+  const trackLink=(value,label,active)=>`<a class="button secondary" href="${esc(url('leaderboard',{...Object.fromEntries(params),track:value},'rankings'))}" ${active?'aria-current="true"':''}>${label}</a>`;
+  const typeFilter=agentic?'':`<label class="control">Model type <select data-query="type" data-anchor="rankings"><option value="all">All models</option>${types.map(t=>`<option value="${t}" ${type===t?'selected':''}>${filterTypeLabel(t)}</option>`).join('')}</select></label>`;
+  return `${sectionHead('Model comparison')}
+    <nav class="comparison-tracks" aria-label="Leaderboard track">${trackLink(null,'Models',!agentic)}${trackLink('agentic','Agentic Methods',agentic)}</nav>
+    <div class="comparison-results">
+      <div class="controls">${tabs(mode,m=>url('leaderboard',{...Object.fromEntries(params),mode:m,type,sort,order:asc?'asc':'desc'},'rankings'),['overall','static','dynamic'])}${typeFilter}</div>
+      ${leaderboardTable(mode,entries,sort,asc,agentic)}
+      ${agentic?'<p class="table-note">* Results submitted by the developers and pending independent reproduction.</p>':retestNote}
+    </div>`;
+}
+
+function leaderboardPage() {
   return layout(`${leaderboardHeader('2')}
     ${homeNews(leaderboardNews.entries)}
     <section class="section" id="capabilities">${sectionHead('Model capabilities')}${capabilities.render(params)}</section>
-    <section class="section" id="rankings">${sectionHead('Model comparison')}<div class="controls">${tabs(mode,m=>url('leaderboard',{...Object.fromEntries(params),mode:m,type,sort,order:asc?'asc':'desc'},'rankings'),['overall','static','dynamic'])}<label class="control">Model type <select data-query="type" data-anchor="rankings"><option value="all">All models</option>${['Mainstream VLA','World Action Models','Robustness-oriented'].map(t=>`<option value="${t}" ${type===t?'selected':''}>${filterTypeLabel(t)}</option>`).join('')}</select></label></div>${leaderboardTable(mode,entries,sort,asc)}${retestNote}</section>
+    <section class="section" id="rankings">${modelComparison()}</section>
     ${perturbationRankings()}`,[['news','News'],['capabilities','Capabilities'],['rankings','Model comparison'],['perturbation-rankings','By perturbation']]);
 }
 
@@ -231,10 +246,17 @@ function catalogueNav(p,m=null) {
 }
 
 function modelSelect(m,p=null) {
-  return `<div class="selected-model"><label class="control">Model <select id="model-select" ${p?`data-perturbation="${p.id}"`:''}><option value="">Select a model</option>${results.models.map(x=>`<option value="${x.id}" ${m?.id===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>${m?`<a class="text-link" href="${modelUrl(m)}">View model profile</a>`:''}</div>`;
+  return `<div class="selected-model"><label class="control">Model <select id="model-select" ${p?`data-perturbation="${p.id}"`:''}><option value="">Select a model</option>${(m&&isAgentic(m)?[...results.models,m]:results.models).map(x=>`<option value="${x.id}" ${m?.id===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>${m?`<a class="text-link" href="${modelUrl(m)}">View model profile</a>`:''}</div>`;
 }
 
 function rolloutPanel(p,m) {
+  if(m && isAgentic(m)){
+    return `<section class="rollout-content" id="rollouts"><div class="rollout-title"><div><h2>${p.id==='BASE'?'Base tasks':esc(p.id+' · '+p.name)}</h2></div><div class="direction-score">${pct(p.id==='BASE'?baseScore(m):directionRate(m,p))}<small>Success rate · suite average</small></div></div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Per-task success rates"><table class="leaderboard-table"><thead><tr><th scope="col">Suite</th><th scope="col">Task</th><th scope="col">Success rate</th></tr></thead><tbody>${tasks.map(t=>{
+        const rate=m.taskRates.find(c=>c.task===t.id&&c.direction===p.id)?.rate;
+        return `<tr><td>LIBERO-${esc(t.suiteName)}</td><th scope="row">${esc(t.taskId+' · '+t.instruction)}</th><td>${rate===undefined?'N/A':pct(rate)}</td></tr>`;
+      }).join('')}</tbody></table></div></section>`;
+  }
   const videoNote=m?.evaluation?.separateVideoRun
     ? '<p class="table-note">The videos show separate runs with seed 142. Each task score comes from 30 trials and may differ from the outcome shown.</p>'
     : '';
@@ -249,7 +271,12 @@ function modelPage() {
   if(!p)p=directionsFor(selectedMode(),selectedCategory())[0];
   const mode=p.mode==='base'?'static':p.mode;
   document.title=`${m.name} · LIBERO-Pro`;
-  return `<main id="content"><header class="page-head detail-head">${breadcrumb([['Leaderboard','leaderboard.html'],[m.name]])}<div class="model-title">${logo(m,true)}<h1>${esc(m.name)}</h1></div><div class="detail-meta">${tag(m)}<a class="text-link" href="${esc(assets[m.id].project)}" target="_blank" rel="noopener">Official project</a><span class="count-label">Results: ${m.updated}</span></div><p class="model-team"><span class="team-label">Team</span><a href="${esc(modelProfiles[m.id].teamSource)}" target="_blank" rel="noopener">${teamName(m)}</a></p>${modelProfiles[m.id]?.description?`<p class="model-description">${esc(modelProfiles[m.id].description)}</p>`:''}<dl class="score-summary"><div><dt>Static success rate</dt><dd style="color:var(--static)">${pct(summaryScore(m,'static').average)}</dd></div><div><dt>Dynamic success rate</dt><dd style="color:var(--dynamic)">${pct(summaryScore(m,'dynamic').average)}</dd></div><div><dt>Nominal baseline</dt><dd>${pct(baseScore(m))}</dd></div></dl></header>
+  const agentic=isAgentic(m);
+  const leaderboardLink=agentic?'leaderboard.html?track=agentic#rankings':'leaderboard.html';
+  const modelMeta=agentic
+    ? `<div class="detail-meta">${tag(m)}<span class="count-label">Developer-submitted results</span></div><p class="model-description">LLM-based agentic manipulation using GPT-6.3-Astra (high) and SAM 3, as reported by the developers.</p><p class="table-note">${m.evaluation.trialsPerInstance} trials per instance using seeds ${m.evaluation.seedStart}–${m.evaluation.seedEnd} and initial state ${m.evaluation.initialStateId}. Pending independent reproduction.</p>`
+    : `<div class="detail-meta">${tag(m)}<a class="text-link" href="${esc(assets[m.id].project)}" target="_blank" rel="noopener">Official project</a><span class="count-label">Results: ${m.updated}</span></div><p class="model-team"><span class="team-label">Team</span><a href="${esc(modelProfiles[m.id].teamSource)}" target="_blank" rel="noopener">${teamName(m)}</a></p>${modelProfiles[m.id]?.description?`<p class="model-description">${esc(modelProfiles[m.id].description)}</p>`:''}`;
+  return `<main id="content"><header class="page-head detail-head">${breadcrumb([['Leaderboard',leaderboardLink],[m.name]])}<div class="model-title">${agentic?'':logo(m,true)}<h1>${esc(m.name)}</h1></div>${modelMeta}<dl class="score-summary"><div><dt>Static success rate</dt><dd style="color:var(--static)">${pct(summaryScore(m,'static').average)}</dd></div><div><dt>Dynamic success rate</dt><dd style="color:var(--dynamic)">${pct(summaryScore(m,'dynamic').average)}</dd></div><div><dt>Nominal baseline</dt><dd>${pct(baseScore(m))}</dd></div></dl></header>
     <section class="model-breakdown" aria-label="${p.id==='BASE'?'Base success rates by suite':'Category success rates'}">${sectionHead(p.id==='BASE'?'Base success by suite':`${modeLabel(mode)} success by domain`)}${p.id==='BASE'?`<div class="category-scores base-scores">${baseSuites.map(s=>{const v=m.scores.baseSuites[s.id];return `<div class="category-score" data-suite="${s.id}" style="--domain:var(--${s.color})"><span class="name domain-name">${s.name}</span><strong>${pct(v)}</strong><span class="mini-track" aria-hidden="true"><i style="width:${(v??0)*100}%"></i></span></div>`;}).join('')}</div>`:`<div class="category-scores">${catalogue.categories.map(c=>{const v=summaryScore(m,mode).categories[c.id];return `<a class="category-score ${p.category===c.id?'selected':''}" ${domainStyle(c)} href="${modelUrl(m,{mode,category:c.id,perturbation:c[mode][0]},'rollouts')}"><span class="name domain-name">${c.name}</span><strong>${pct(v)}</strong><span class="mini-track" aria-hidden="true"><i style="width:${(v??0)*100}%"></i></span></a>`;}).join('')}</div>`}</section>
     <div class="detail-layout">${catalogueNav(p,m)}${rolloutPanel(p,m)}</div></main>`;
 }
@@ -576,7 +603,18 @@ function updateCurrentView(next, {anchor=false, top=false, replace=true}={}) {
   const focused=document.activeElement;
   // A filter/task choice is state of this view, not another stop in Back history.
   if(replace)history.replaceState(history.state,'',siteRoute(next)?.url||next);
-  if(changed&&renderers[page]){
+  const currentTableParams=new URLSearchParams(params);
+  const nextTableParams=new URLSearchParams(next.searchParams);
+  currentTableParams.delete('track');
+  nextTableParams.delete('track');
+  if(changed&&page==='leaderboard'&&benchmarkVersion(next)==='2'&&currentTableParams.toString()===nextTableParams.toString()){
+    params=new URLSearchParams(next.search);
+    const section=document.querySelector('#rankings');
+    updateView(section,modelComparison());
+    const table=section.querySelector('.comparison-results');
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)table.animate?.([{opacity:0},{opacity:1}],{duration:250,easing:'ease-out'});
+    document.querySelector('#view-status').textContent=`${params.get('track')==='agentic'?'Agentic Methods':'Models'} leaderboard displayed.`;
+  }else if(changed&&renderers[page]){
     params=new URLSearchParams(next.search);
     document.title=defaultTitle;
     updateView(app,(renderers[page]||homePage)());
@@ -623,7 +661,7 @@ function bindInteractions() {
       const route=siteRoute(new URL(link.getAttribute('href'),link.baseURI));
       const next=route.url;
       event.preventDefault();
-      if(link.closest('.benchmark-versions')&&link.hasAttribute('aria-current')){
+      if(link.closest('.benchmark-versions,.comparison-tracks')&&link.hasAttribute('aria-current')){
         router.cancel();
         return;
       }
@@ -635,7 +673,7 @@ function bindInteractions() {
       }
       const changed=next.search!==location.search;
       updateCurrentView(next,{
-        anchor:!!next.hash&&!link.closest('.tabs,.catalogue-nav,.domain-filter')&&(!changed||page==='docs'||!!link.closest('.category-scores,.domain-list')),
+        anchor:!!next.hash&&!link.closest('.tabs,.catalogue-nav,.domain-filter,.comparison-tracks')&&(!changed||page==='docs'||!!link.closest('.category-scores,.domain-list')),
         top:!!link.closest('.site-nav,.brand')
       });
       return;
@@ -698,6 +736,7 @@ async function preparePage(route) {
   if(route.page==='docs')[trainingData,trainingMedia]=await Promise.all(['training-tasks','training-media'].map(loadData));
   if(route.page==='index')[upcomingModels,news]=await Promise.all(['upcoming-models','news'].map(loadData));
   if(['model','perturbation','task'].includes(route.page))modelRollouts=await loadData('model-rollouts');
+  if(['model','task','perturbation','leaderboard'].includes(route.page))agenticResults=await loadData('agentic-results');
   if(route.page==='model')modelProfiles=await loadData('model-profiles');
   if(route.page==='leaderboard')[modelProfiles,leaderboardNews]=await Promise.all(['model-profiles','leaderboard-news'].map(loadData));
   return template;

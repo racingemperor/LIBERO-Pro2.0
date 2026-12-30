@@ -693,11 +693,11 @@ a.doc-perturbation-chip:focus-visible{outline:2px solid #215e52;outline-offset:3
 
 /* Benchmark versions and original results */
 .benchmark-header p{font-size:14px}
-.benchmark-versions,.benchmark-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:14px}
-.benchmark-versions a.button[aria-current=page]{border-color:var(--blue);color:#fff;background:var(--blue)}
-.benchmark-versions a.button[aria-current=page]:hover{color:#fff;background:#1647ab}
-:root[data-theme=dark] .benchmark-versions a.button[aria-current=page]{border-color:#5586d4;color:#fff;background:#346dc8}
-:root[data-theme=dark] .benchmark-versions a.button[aria-current=page]:hover{color:#fff;background:#417bd5}
+.benchmark-versions,.benchmark-links,.comparison-tracks{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:14px}
+:is(.benchmark-versions,.comparison-tracks) a.button[aria-current]{border-color:var(--blue);color:#fff;background:var(--blue)}
+:is(.benchmark-versions,.comparison-tracks) a.button[aria-current]:hover{color:#fff;background:#1647ab}
+:root[data-theme=dark] :is(.benchmark-versions,.comparison-tracks) a.button[aria-current]{border-color:#5586d4;color:#fff;background:#346dc8}
+:root[data-theme=dark] :is(.benchmark-versions,.comparison-tracks) a.button[aria-current]:hover{color:#fff;background:#417bd5}
 .benchmark-version-docs{display:inline-block;margin-top:14px}
 
 .benchmark-header:has(+ #research-impact){margin-bottom:0;padding-bottom:24px}
