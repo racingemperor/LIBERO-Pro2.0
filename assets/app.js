@@ -154,16 +154,39 @@ function chart(mode,limit=14,models=null) {
   return `<div class="chart-panel ${mode}"><h3>${modeLabel(mode)} shifts</h3><div class="chart-axis" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></div><div class="bar-chart" aria-label="${modeLabel(mode)} success rates">${entries.map(m=>`<a class="bar-row" href="${modelUrl(m,{mode})}" aria-label="${esc(m.name)}, ${mode} success rate ${pct(summaryScore(m,mode).average)}"><span class="bar-name">${logo(m)}${esc(m.name)}</span><span class="bar-track" aria-hidden="true"><i class="bar-fill" style="width:${100*summaryScore(m,mode).average}%"></i></span><span class="bar-value">${(summaryScore(m,mode).average*100).toFixed(1)}</span></a>`).join('')}</div></div>`;
 }
 
+const comparisonTrackSections={track:'rankings',perturbationTrack:'perturbation-rankings'};
+const comparisonTypes=['Mainstream VLA','World Action Models','Robustness-oriented'];
+const agenticRetestNote='<p class="table-note">* Results submitted by the developers and pending independent reproduction.</p>';
+
+function comparisonTrackTabs(key,agentic) {
+  const section=comparisonTrackSections[key];
+  const label=key==='track'?'Model comparison track':'Perturbation comparison track';
+  const link=(value,name,active)=>`<a class="button secondary" href="${esc(url('leaderboard',{...Object.fromEntries(params),[key]:value},section))}" ${active?'aria-current="true"':''}>${name}</a>`;
+  return `<nav class="comparison-tracks" aria-label="${label}">${link(null,'Models',!agentic)}${link('agentic','Agentic Methods',agentic)}</nav>`;
+}
+
+function comparisonTypeFilter(type,key,section) {
+  return `<label class="control">Model type <select data-query="${key}" data-anchor="${section}"><option value="all">All models</option>${comparisonTypes.map(t=>`<option value="${t}" ${type===t?'selected':''}>${filterTypeLabel(t)}</option>`).join('')}</select></label>`;
+}
+
+function comparisonHeaders(agentic) {
+  return `<th scope="col" class="rank-column">#</th><th scope="col" class="model-column">${agentic?'Method':'Model'}</th>${agentic?'<th scope="col" class="model-name-cell">Model</th>':''}<th scope="col" class="team-cell">Team</th><th scope="col">Type</th>`;
+}
+
+function comparisonModelCells(m,rank,href,agentic) {
+  return `<td class="rank-column">${leaderboardRank(rank)}</td><th scope="row" class="model-cell model-column"><a class="model-link" href="${href}">${agentic?'':logo(m)}${leaderboardModelName(m)}</a></th>${agentic?`<td class="model-name-cell">${esc(m.model)}(${esc(m.reasoningLevel)})</td>`:''}<td class="team-cell"><span>${teamName(m)}</span></td><td>${tag(m,agentic?m.method:undefined)}</td>`;
+}
+
 function leaderboardTable(mode,models,sort='average',ascending=false,agentic=false) {
   const sortButton=(key,label)=>`<button data-sort="${key}" aria-label="Sort by ${label}">${label}${sort===key?(ascending?' ↑':' ↓'):''}</button>`;
   const domainHeaders=catalogue.categories.map(c=>`<th scope="col" ${sort===c.id?`aria-sort="${ascending?'ascending':'descending'}"`:''}>${sortButton(c.id,c.name)}</th>`).join('');
   // Model details retain their two settings; Overall links open the model's default view.
   const detailMode=mode==='overall'?'static':mode;
   const profile=m=>modelUrl(m,mode==='overall'?{}:{mode});
-  return `<div class="table-scroll" tabindex="0" role="region" aria-label="${modeLabel(mode)} ${agentic?'Agentic Methods ':''}leaderboard, horizontally scrollable"><table class="leaderboard-table"><thead><tr><th scope="col">#</th><th scope="col">${agentic?'Method':'Model'}</th>${agentic?'<th scope="col" class="model-name-cell">Model</th>':''}<th scope="col" class="team-cell">Team</th><th scope="col">Type</th><th scope="col" ${sort==='average'?`aria-sort="${ascending?'ascending':'descending'}"`:''}>${sortButton('average','Average')}</th>${domainHeaders}<th scope="col" ${sort==='base'?`aria-sort="${ascending?'ascending':'descending'}"`:''}>${sortButton('base','Base')}</th><th scope="col" ${sort==='delta'?`aria-sort="${ascending?'ascending':'descending'}"`:''}>${sortButton('delta','Δ (pp)')}</th><th scope="col">Details</th></tr></thead><tbody>${models.map((m,i)=>{
+  return `<div class="table-scroll" tabindex="0" role="region" aria-label="${modeLabel(mode)} ${agentic?'Agentic Methods ':''}leaderboard, horizontally scrollable"><table class="leaderboard-table"><thead><tr>${comparisonHeaders(agentic)}<th scope="col" ${sort==='average'?`aria-sort="${ascending?'ascending':'descending'}"`:''}>${sortButton('average','Average')}</th>${domainHeaders}<th scope="col" ${sort==='base'?`aria-sort="${ascending?'ascending':'descending'}"`:''}>${sortButton('base','Base')}</th><th scope="col" ${sort==='delta'?`aria-sort="${ascending?'ascending':'descending'}"`:''}>${sortButton('delta','Δ (pp)')}</th><th scope="col">Details</th></tr></thead><tbody>${models.map((m,i)=>{
     const scores=rankingScores(m,mode);
     const delta=deltaScore(m,mode);
-    return `<tr data-href="${profile(m)}"><td class="rank-column">${leaderboardRank(i+1)}</td><th scope="row" class="model-cell"><a class="model-link" href="${profile(m)}">${agentic?'':logo(m)}${leaderboardModelName(m)}</a></th>${agentic?`<td class="model-name-cell">${esc(m.model)}(${esc(m.reasoningLevel)})</td>`:''}<td class="team-cell"><span>${teamName(m)}</span></td><td>${tag(m,agentic?m.method:undefined)}</td><td class="average">${pct(scores.average)}</td>${catalogue.categories.map(c=>{
+    return `<tr data-href="${profile(m)}">${comparisonModelCells(m,i+1,profile(m),agentic)}<td class="average">${pct(scores.average)}</td>${catalogue.categories.map(c=>{
       const v=scores.categories[c.id];
       return `<td class="score-cell"><a style="--heat:${Number.isFinite(v)?(.04+v*.22).toFixed(3):0}" href="${modelUrl(m,{mode:detailMode,category:c.id,perturbation:c[detailMode][0]},'rollouts')}" aria-label="${esc(m.name)}, ${c.name}, ${pct(v)}, view tasks">${pct(v)}</a></td>`;
     }).join('')}<td>${pct(baseScore(m))}</td><td class="delta">${delta===null?'—':`${delta>0?'+':''}${(delta*100).toFixed(1)}`}</td><td><a href="${profile(m)}" aria-label="View ${esc(m.name)} details">View</a></td></tr>`;
@@ -173,19 +196,17 @@ function leaderboardTable(mode,models,sort='average',ascending=false,agentic=fal
 function modelComparison() {
   const agentic=params.get('track')==='agentic';
   const mode=['static','dynamic'].includes(params.get('mode'))?params.get('mode'):'overall';
-  const types=['Mainstream VLA','World Action Models','Robustness-oriented'];
-  const type=types.includes(params.get('type'))?params.get('type'):'all';
+  const type=comparisonTypes.includes(params.get('type'))?params.get('type'):'all';
   const sort=['average','base','delta',...catalogue.categories.map(c=>c.id)].includes(params.get('sort'))?params.get('sort'):'average';
   const asc=params.get('order')==='asc';
   const entries=rankedModels(mode,agentic?'all':type,sort,asc,agentic?agenticResults.models:results.models);
-  const trackLink=(value,label,active)=>`<a class="button secondary" href="${esc(url('leaderboard',{...Object.fromEntries(params),track:value},'rankings'))}" ${active?'aria-current="true"':''}>${label}</a>`;
-  const typeFilter=agentic?'':`<label class="control">Model type <select data-query="type" data-anchor="rankings"><option value="all">All models</option>${types.map(t=>`<option value="${t}" ${type===t?'selected':''}>${filterTypeLabel(t)}</option>`).join('')}</select></label>`;
+  const typeFilter=agentic?'':comparisonTypeFilter(type,'type','rankings');
   return `${sectionHead('Model comparison')}
-    <nav class="comparison-tracks" aria-label="Leaderboard track">${trackLink(null,'Models',!agentic)}${trackLink('agentic','Agentic Methods',agentic)}</nav>
+    ${comparisonTrackTabs('track',agentic)}
     <div class="comparison-results">
       <div class="controls">${tabs(mode,m=>url('leaderboard',{...Object.fromEntries(params),mode:m,type,sort,order:asc?'asc':'desc'},'rankings'),['overall','static','dynamic'])}${typeFilter}</div>
       ${leaderboardTable(mode,entries,sort,asc,agentic)}
-      ${agentic?'<p class="table-note">* Results submitted by the developers and pending independent reproduction.</p>':retestNote}
+      ${agentic?agenticRetestNote:retestNote}
     </div>`;
 }
 
@@ -194,35 +215,35 @@ function leaderboardPage() {
     ${homeNews(leaderboardNews.entries)}
     <section class="section" id="capabilities">${sectionHead('Model capabilities')}${capabilities.render(params)}</section>
     <section class="section" id="rankings">${modelComparison()}</section>
-    ${perturbationRankings()}`,[['news','News'],['capabilities','Capabilities'],['rankings','Model comparison'],['perturbation-rankings','By perturbation']]);
+    <section class="section" id="perturbation-rankings">${perturbationComparison()}</section>`,[['news','News'],['capabilities','Capabilities'],['rankings','Model comparison'],['perturbation-rankings','By perturbation']]);
 }
 
-function perturbationRankings() {
+function perturbationComparison() {
+  const agentic=params.get('perturbationTrack')==='agentic';
   const mode=params.get('perturbationMode')==='dynamic'?'dynamic':'static';
   const perturbations=directionsFor(mode);
   const selected=perturbations.find(p=>p.id===params.get('perturbationSort'));
   const sort=selected?.id||'average',asc=params.get('perturbationOrder')==='asc';
-  const types=['Mainstream VLA','World Action Models','Robustness-oriented'];
-  const type=types.includes(params.get('perturbationType'))?params.get('perturbationType'):'all';
-  const entries=rankedModels(mode,type,sort,asc);
+  const type=comparisonTypes.includes(params.get('perturbationType'))?params.get('perturbationType'):'all';
+  const entries=rankedModels(mode,agentic?'all':type,sort,asc,agentic?agenticResults.models:results.models);
+  const typeFilter=agentic?'':comparisonTypeFilter(type,'perturbationType','perturbation-rankings');
   const heading=(key,label,name=label)=>`<th scope="col" ${sort===key?`aria-sort="${asc?'ascending':'descending'}"`:''}><button data-perturbation-sort="${key}" title="${esc(name)}" aria-label="Sort by ${esc(name)}">${label}${sort===key?(asc?' ↑':' ↓'):''}</button></th>`;
   const profile=m=>selected?directionUrl(selected,m):modelUrl(m,{mode});
   const modeHref=nextMode=>url('leaderboard',{
     ...Object.fromEntries(params),perturbationMode:nextMode,perturbationType:type,
     perturbationSort:nextMode===mode?sort:'average',perturbationOrder:nextMode===mode?(asc?'asc':'desc'):'desc'
   },'perturbation-rankings');
-  return `<section class="section" id="perturbation-rankings">
-    ${sectionHead('Perturbation comparison')}
-    <div class="controls">${tabs(mode,modeHref)}
-      <label class="control">Model type <select data-query="perturbationType" data-anchor="perturbation-rankings"><option value="all">All models</option>${types.map(t=>`<option value="${t}" ${type===t?'selected':''}>${filterTypeLabel(t)}</option>`).join('')}</select></label>
-    </div>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="${modeLabel(mode)} perturbation leaderboard, horizontally scrollable"><table class="leaderboard-table perturbation-table">
-      <caption class="sr-only">${modeLabel(mode)} success rates by perturbation. Sorted by ${selected?esc(selected.id+' '+selected.name):'Average'}, ${asc?'ascending':'descending'}. Select a column heading to rank models or a score to view task details.</caption>
-      <thead><tr><th scope="col" class="rank-column">#</th><th scope="col" class="model-column">Model</th><th scope="col" class="team-cell">Team</th><th scope="col">Type</th>${heading('average','Average')}${perturbations.map(p=>heading(p.id,p.id,p.id+' · '+p.name)).join('')}<th scope="col">Details</th></tr></thead>
-      <tbody>${entries.map((m,i)=>`<tr data-model="${m.id}" data-href="${profile(m)}"><td class="rank-column">${leaderboardRank(i+1)}</td><th scope="row" class="model-cell model-column"><a class="model-link" href="${profile(m)}">${logo(m)}${leaderboardModelName(m)}</a></th><td class="team-cell"><span>${teamName(m)}</span></td><td>${tag(m)}</td><td class="average">${pct(summaryScore(m,mode).average)}</td>${perturbations.map(p=>{const v=directionRate(m,p);return `<td class="score-cell" data-perturbation="${p.id}"><a style="--heat:${v===null?0:(.04+v*.22).toFixed(3)}" href="${directionUrl(p,m)}" aria-label="${esc(m.name)}, ${p.id} ${esc(p.name)}, ${pct(v)}, view tasks">${pct(v)}</a></td>`;}).join('')}<td><a href="${profile(m)}" aria-label="View ${esc(m.name)} ${selected?selected.id:mode} details">View</a></td></tr>`).join('')}</tbody>
-    </table></div>
-    ${retestNote}
-  </section>`;
+  return `${sectionHead('Perturbation comparison')}
+    ${comparisonTrackTabs('perturbationTrack',agentic)}
+    <div class="comparison-results">
+      <div class="controls">${tabs(mode,modeHref)}${typeFilter}</div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="${modeLabel(mode)} ${agentic?'Agentic Methods ':''}perturbation leaderboard, horizontally scrollable"><table class="leaderboard-table perturbation-table">
+        <caption class="sr-only">${modeLabel(mode)} success rates by perturbation. Sorted by ${selected?esc(selected.id+' '+selected.name):'Average'}, ${asc?'ascending':'descending'}. Select a column heading to rank ${agentic?'methods':'models'} or a score to view task details.</caption>
+        <thead><tr>${comparisonHeaders(agentic)}${heading('average','Average')}${perturbations.map(p=>heading(p.id,p.id,p.id+' · '+p.name)).join('')}<th scope="col">Details</th></tr></thead>
+        <tbody>${entries.map((m,i)=>`<tr data-model="${m.id}" data-href="${profile(m)}">${comparisonModelCells(m,i+1,profile(m),agentic)}<td class="average">${pct(summaryScore(m,mode).average)}</td>${perturbations.map(p=>{const v=directionRate(m,p);return `<td class="score-cell" data-perturbation="${p.id}"><a style="--heat:${v===null?0:(.04+v*.22).toFixed(3)}" href="${directionUrl(p,m)}" aria-label="${esc(m.name)}, ${p.id} ${esc(p.name)}, ${pct(v)}, view tasks">${pct(v)}</a></td>`;}).join('')}<td><a href="${profile(m)}" aria-label="View ${esc(m.name)} ${selected?selected.id:mode} details">View</a></td></tr>`).join('')}</tbody>
+      </table></div>
+      ${agentic?agenticRetestNote:retestNote}
+    </div>`;
 }
 
 function mediaSlot(task,p,m=null) {
@@ -605,15 +626,27 @@ function updateCurrentView(next, {anchor=false, top=false, replace=true}={}) {
   if(replace)history.replaceState(history.state,'',siteRoute(next)?.url||next);
   const currentTableParams=new URLSearchParams(params);
   const nextTableParams=new URLSearchParams(next.searchParams);
-  currentTableParams.delete('track');
-  nextTableParams.delete('track');
-  if(changed&&page==='leaderboard'&&benchmarkVersion(next)==='2'&&currentTableParams.toString()===nextTableParams.toString()){
+  const trackKey=Object.keys(comparisonTrackSections).find(key=>params.get(key)!==next.searchParams.get(key));
+  if(trackKey){
+    currentTableParams.delete(trackKey);
+    nextTableParams.delete(trackKey);
+  }
+  if(changed&&page==='leaderboard'&&benchmarkVersion(next)==='2'&&trackKey&&currentTableParams.toString()===nextTableParams.toString()){
     params=new URLSearchParams(next.search);
-    const section=document.querySelector('#rankings');
-    updateView(section,modelComparison());
+    const section=document.getElementById(comparisonTrackSections[trackKey]);
+    const byPerturbation=trackKey==='perturbationTrack';
+    updateView(section,byPerturbation?perturbationComparison():modelComparison());
+    // Keep the other table's links current without replacing its controls or results.
+    const otherSection=document.getElementById(comparisonTrackSections[byPerturbation?'track':'perturbationTrack']);
+    for(const link of otherSection.querySelectorAll('.comparison-tracks a,.tabs a')){
+      const target=new URL(link.href);
+      if(params.has(trackKey))target.searchParams.set(trackKey,params.get(trackKey));
+      else target.searchParams.delete(trackKey);
+      link.search=target.search;
+    }
     const table=section.querySelector('.comparison-results');
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches)table.animate?.([{opacity:0},{opacity:1}],{duration:250,easing:'ease-out'});
-    document.querySelector('#view-status').textContent=`${params.get('track')==='agentic'?'Agentic Methods':'Models'} leaderboard displayed.`;
+    document.querySelector('#view-status').textContent=`${params.get(trackKey)==='agentic'?'Agentic Methods':'Models'} ${byPerturbation?'perturbation ':''}leaderboard displayed.`;
   }else if(changed&&renderers[page]){
     params=new URLSearchParams(next.search);
     document.title=defaultTitle;
