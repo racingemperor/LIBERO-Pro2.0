@@ -489,11 +489,12 @@ const tests = [
   }],
   ['Model chips toggle lines without reloads and retain selection through independent table changes', async () => {
     await load('leaderboard.html#capabilities');
-    const {models}=await (await fetch('../data/results.json')).json();
+    const [original,agentic]=await Promise.all(['results','agentic-results'].map(async name=>(await fetch('../data/'+name+'.json')).json()));
+    const models=[...original.models,...agentic.models];
     const chosen=()=>[...doc().querySelectorAll('[data-chart-model][aria-pressed="true"]')].map(el=>el.dataset.chartModel);
     assert(chosen().length===models.length,'Default comparison should contain every model');
     assert(!query('#capabilities select'),'Chart selection uses a dropdown');
-    assert(doc().querySelectorAll('[data-chart-model] img').length===models.length,'Every chip needs its model image');
+    assert(doc().querySelectorAll('[data-chart-model] img').length===original.models.length,'Model chips should use the available model images');
     const chart=query('.capability-svg'),scroll=win().scrollY;
     query('[data-chart-model="pi0"]').focus({preventScroll:true});
     await change(()=>click('[data-chart-model="pi0"]'),()=>!chosen().includes('pi0'));
@@ -517,7 +518,8 @@ const tests = [
   ['All chart points and accessible table scores match the original aggregate data', async () => {
     await load('leaderboard.html');
     click('[data-chart-select="all"]');
-    const {models}=await (await fetch('../data/results.json')).json();
+    const [original,agentic]=await Promise.all(['results','agentic-results'].map(async name=>(await fetch('../data/'+name+'.json')).json()));
+    const models=[...original.models,...agentic.models];
     const {baseScore,summaryScore}=await import('../assets/scores.js');
     const rows=[...doc().querySelectorAll('.capability-data tbody tr')];
     for(const m of models){
@@ -529,7 +531,7 @@ const tests = [
       const cells=m.cells.filter(c=>c.direction!=='BASE');
       assert(Math.abs(expected[1]-cells.reduce((s,c)=>s+c.rate,0)/cells.length)<1e-10,'Overall no longer averages available cells');
       const row=rows.find(r=>new URL(r.querySelector('a').href).searchParams.get('id')===m.id);
-      assert([...row.querySelectorAll('td')].map(c=>c.textContent).join(',')===expected.map(v=>Number.isFinite(v)?(v*100).toFixed(1)+'%':'—').join(','),'Accessible table differs from chart');
+      assert([...row.querySelectorAll('td:not(.team-cell)')].map(c=>c.textContent).join(',')===expected.map(v=>Number.isFinite(v)?(v*100).toFixed(1)+'%':'—').join(','),'Accessible table differs from chart');
     }
     const grid=query('.capability-grid').textContent;
     assert(grid.includes('100%')&&grid.includes('0'),'Shared success-rate scale is missing');

@@ -9,15 +9,15 @@ const colors = {
   'anchor-align':'#ac5a00', 'openvla-oft-w':'#537b7f', 'ript-vla':'#a03949', 'pi0':'#586371',
   'openvla':'#824394', 'nora':'#397849', 'univla':'#4966bd', 'pi0-fast':'#97694c',
   'cloudrobo-wm':'#643dc9', 'simvla':'#a44a1f', 'paravla':'#387b83', 'noe-0-preview':'#2872a1',
-  'gcwm-tcam':'#dc741a', 'fi-1-preview':'#c91156', 'ncm-r0-1':'#08758a'
+  'gcwm-tcam':'#dc741a', 'fi-1-preview':'#c91156', 'ncm-r0-1':'#08758a', 'insightos':'#197544'
 };
 
-export function createCapabilities(models, assets, profiles, {esc, pct, modelUrl, updateView, displayType}) {
+export function createCapabilities(models, assets, profiles, {esc, pct, modelUrl, updateView, displayType, teamName, modelDescription}) {
   const ordered = [...models].sort((a,b)=>(b.scores.overall??-1)-(a.scores.overall??-1));
   const defaults = ordered.map(m=>m.id);
   let selected = new Set(defaults), width = 960, active = null, hideTimer;
   let position = {left:12,top:60}, release=()=>{};
-  const mark = m => `<img src="assets/models/${esc(assets[m.id].asset)}" width="24" height="24" alt="">`;
+  const mark = m => assets[m.id]?.asset ? `<img src="assets/models/${esc(assets[m.id].asset)}" width="24" height="24" alt="">` : '';
   const scoreText = m => values(m).map((v,i)=>`${metrics[i]} ${pct(v)}`).join(', ');
 
   function svg() {
@@ -37,11 +37,12 @@ export function createCapabilities(models, assets, profiles, {esc, pct, modelUrl
       ${ordered.map((m,index)=>{
         const vs=values(m),visible=selected.has(m.id),path=vs.map((v,i)=>Number.isFinite(v)?`${i&&Number.isFinite(vs[i-1])?'L':'M'}${x[i]},${y(v)}`:'').join(' ');
         const labelY=labelPositions.get(m.id)??y(vs[last]),dash=index<7?'':index<11?'8 4':'2 5';
+        const asset=assets[m.id]?.asset;
         return `<a class="capability-series${active&&active!==m.id?' muted':''}${active===m.id?' highlighted':''}" href="${modelUrl(m)}" data-series="${m.id}" style="--series-base:${colors[m.id]}" ${visible?'':'hidden'} tabindex="${visible?0:-1}" aria-label="${esc(m.name)}, ${scoreText(m)}. View model results." ${active===m.id?'aria-describedby="capability-preview"':''}>
           <path class="capability-line" d="${path}" stroke-dasharray="${dash}"/>
           <path class="capability-hit" d="${path}"/>
           ${vs.map((v,i)=>Number.isFinite(v)?`<circle class="capability-point" data-metric="${metrics[i].toLowerCase()}" data-value="${v}" cx="${x[i]}" cy="${y(v)}" r="5"/><text class="capability-value" x="${x[i]}" y="${y(v)-14}" text-anchor="${compact?(i===0?'start':i===last?'end':'middle'):'middle'}" aria-hidden="true">${pct(v)}</text>`:'').join('')}
-          ${!compact&&Number.isFinite(vs[last])?`<g class="capability-end-label" aria-hidden="true"><path class="capability-connector" d="M${right+8},${y(vs[last])} L${right+24},${labelY} H${right+31}"/><image href="assets/models/${esc(assets[m.id].asset)}" x="${right+36}" y="${labelY-9}" width="18" height="18"/><text x="${right+62}" y="${labelY+4}">${esc(m.name)}</text></g>`:''}
+          ${!compact&&Number.isFinite(vs[last])?`<g class="capability-end-label" aria-hidden="true"><path class="capability-connector" d="M${right+8},${y(vs[last])} L${right+24},${labelY} H${right+31}"/>${asset?`<image href="assets/models/${esc(asset)}" x="${right+36}" y="${labelY-9}" width="18" height="18"/>`:''}<text x="${right+(asset?62:36)}" y="${labelY+4}">${esc(m.name)}</text></g>`:''}
         </a>`;
       }).join('')}
     </svg>`;
@@ -50,9 +51,10 @@ export function createCapabilities(models, assets, profiles, {esc, pct, modelUrl
   function previewContent() {
     const m=ordered.find(m=>m.id===active);
     if(!m)return '';
-    return `<div class="capability-preview-head">${mark(m)}<div><strong>${esc(profiles[m.id]?.name||m.name)}</strong><span>${esc(displayType(m.type))}</span></div></div>
-      <p class="model-team"><span class="team-label">Team</span><span>${esc(profiles[m.id].team)}</span></p>
-      <p>${esc(profiles[m.id]?.description||displayType(m.type))}</p>
+    return `<div class="capability-preview-head">${mark(m)}<div><strong>${esc(profiles[m.id]?.name||m.name)}</strong><span>${esc(m.method?`Agentic · ${m.method}`:displayType(m.type))}</span></div></div>
+      <p class="model-team"><span class="team-label">Team</span><span>${teamName(m)}</span></p>
+      <p>${esc(modelDescription(m)||displayType(m.type))}</p>
+      ${m.method&&m.evaluation?.independentlyRetested===false?'<p>Developer-submitted results pending independent reproduction.</p>':''}
       <dl>${values(m).map((v,i)=>`<div><dt>${metrics[i]}</dt><dd>${pct(v)}</dd></div>`).join('')}</dl>`;
   }
 
@@ -64,7 +66,7 @@ export function createCapabilities(models, assets, profiles, {esc, pct, modelUrl
         <aside id="capability-preview" class="capability-preview" role="tooltip" aria-label="Model introduction" style="left:${position.left}px;top:${position.top}px" ${active?'':'hidden'}>${previewContent()}</aside>
       </div>
       <p class="sr-only" id="capability-help">Hover or focus a line to preview the model. Click or press Enter to open its results.</p>
-      <div class="capability-foot"><details class="capability-data"><summary>View source as a table</summary><div class="table-scroll"><table><caption class="sr-only">Selected models, success rates (%)</caption><thead><tr><th scope="col">Model</th><th scope="col" class="team-cell">Team</th>${metrics.map(t=>`<th scope="col">${t}</th>`).join('')}</tr></thead><tbody>${ordered.filter(m=>selected.has(m.id)).map(m=>`<tr><th scope="row"><a href="${modelUrl(m)}">${esc(m.name)}</a></th><td class="team-cell"><span>${esc(profiles[m.id].team)}</span></td>${values(m).map(v=>`<td>${pct(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details></div>
+      <div class="capability-foot"><details class="capability-data"><summary>View source as a table</summary><div class="table-scroll"><table><caption class="sr-only">Selected models, success rates (%)</caption><thead><tr><th scope="col">Model</th><th scope="col" class="team-cell">Team</th>${metrics.map(t=>`<th scope="col">${t}</th>`).join('')}</tr></thead><tbody>${ordered.filter(m=>selected.has(m.id)).map(m=>`<tr><th scope="row"><a href="${modelUrl(m)}">${esc(m.name)}</a></th><td class="team-cell"><span>${teamName(m)}</span></td>${values(m).map(v=>`<td>${pct(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details></div>
       `;
   }
 

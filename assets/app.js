@@ -4,7 +4,7 @@ import {homeShowcase, homeGallery, homeModels, homeNews, homeFilm, perturbationC
 import {taxonomyFigure, bindTaxonomy} from './taxonomy.js';
 import {updateView} from './navigation.js';
 import {createSiteRouter,siteRoute,isSiteLink} from './site-router.js?v=20261217-switch-performance';
-import {createCapabilities} from './capabilities.js?v=20261229-ncm';
+import {createCapabilities} from './capabilities.js?v=20261230-insightos-chart';
 import {bindRolloutPlayers} from './rollout-players.js';
 import {rolloutMediaPaths} from './rollout-media.js?v=20261229-ncm';
 import {trainingGallery,bindTrainingGallery} from './training-media.js';
@@ -44,6 +44,9 @@ const categoryFor = id => catalogue.categories.find(c=>c.id===id);
 const directionsFor = (mode, category='all') => catalogue.perturbations.filter(p=>p.mode===mode && (category==='all'||p.category===category));
 const modelById = id => results.models.find(m=>m.id===id) ?? agenticResults?.models.find(m=>m.id===id);
 const isAgentic = model => model.type === "Agentic";
+const modelDescription = m => isAgentic(m)
+  ? `LLM-based agentic manipulation using ${m.model} (${m.reasoningLevel}) and SAM 3, as reported by the developers.`
+  : modelProfiles[m.id]?.description;
 const logo = (m, large=false) => `<img class="logo${large?' large':''}" src="assets/models/${esc(assets[m.id].asset)}" alt="" title="${esc(assets[m.id].credit)}" width="${large?58:28}" height="${large?58:28}">`;
 const leaderboardModelName = model => model.evaluation?.independentlyRetested === false
   ? `<span>${esc(model.name)}<sup aria-hidden="true">*</sup><span class="sr-only">, pending independent retest</span></span>`
@@ -295,7 +298,7 @@ function modelPage() {
   const agentic=isAgentic(m);
   const leaderboardLink=agentic?'leaderboard.html?track=agentic#rankings':'leaderboard.html';
   const modelMeta=agentic
-    ? `<div class="detail-meta">${tag(m)}<a class="text-link" href="${esc(m.project)}" target="_blank" rel="noopener">Official project</a><span class="count-label">Developer-submitted results</span></div><p class="model-team"><span class="team-label">Team</span><span>${teamName(m)}</span></p><p class="model-description">LLM-based agentic manipulation using ${esc(m.model)} (${esc(m.reasoningLevel)}) and SAM 3, as reported by the developers.</p>`
+    ? `<div class="detail-meta">${tag(m)}<a class="text-link" href="${esc(m.project)}" target="_blank" rel="noopener">Official project</a><span class="count-label">Developer-submitted results</span></div><p class="model-team"><span class="team-label">Team</span><span>${teamName(m)}</span></p><p class="model-description">${esc(modelDescription(m))}</p>`
     : `<div class="detail-meta">${tag(m)}<a class="text-link" href="${esc(assets[m.id].project)}" target="_blank" rel="noopener">Official project</a><span class="count-label">Results: ${m.updated}</span></div><p class="model-team"><span class="team-label">Team</span><a href="${esc(modelProfiles[m.id].teamSource)}" target="_blank" rel="noopener">${teamName(m)}</a></p>${modelProfiles[m.id]?.description?`<p class="model-description">${esc(modelProfiles[m.id].description)}</p>`:''}`;
   return `<main id="content"><header class="page-head detail-head">${breadcrumb([['Leaderboard',leaderboardLink],[m.name]])}<div class="model-title">${agentic?'':logo(m,true)}<h1>${esc(m.name)}</h1></div>${modelMeta}<dl class="score-summary"><div><dt>Static success rate</dt><dd style="color:var(--static)">${pct(summaryScore(m,'static').average)}</dd></div><div><dt>Dynamic success rate</dt><dd style="color:var(--dynamic)">${pct(summaryScore(m,'dynamic').average)}</dd></div><div><dt>Nominal baseline</dt><dd>${pct(baseScore(m))}</dd></div></dl></header>
     <section class="model-breakdown" aria-label="${p.id==='BASE'?'Base success rates by suite':'Category success rates'}">${sectionHead(p.id==='BASE'?'Base success by suite':`${modeLabel(mode)} success by domain`)}${p.id==='BASE'?`<div class="category-scores base-scores">${baseSuites.map(s=>{const v=m.scores.baseSuites[s.id];return `<div class="category-score" data-suite="${s.id}" style="--domain:var(--${s.color})"><span class="name domain-name">${s.name}</span><strong>${pct(v)}</strong><span class="mini-track" aria-hidden="true"><i style="width:${(v??0)*100}%"></i></span></div>`;}).join('')}</div>`:`<div class="category-scores">${catalogue.categories.map(c=>{const v=summaryScore(m,mode).categories[c.id];return `<a class="category-score ${p.category===c.id?'selected':''}" ${domainStyle(c)} href="${modelUrl(m,{mode,category:c.id,perturbation:c[mode][0]},'rollouts')}"><span class="name domain-name">${c.name}</span><strong>${pct(v)}</strong><span class="mini-track" aria-hidden="true"><i style="width:${(v??0)*100}%"></i></span></a>`;}).join('')}</div>`}</section>
@@ -793,7 +796,7 @@ function mountPage(route,template) {
   app.className=['report','community'].includes(page)?'':'container';
   const version=routeVersion(route);
   if(page==='leaderboard'&&version==='2'){
-    capabilities=createCapabilities(results.models,assets,modelProfiles,{esc,pct,modelUrl,updateView,displayType});
+    capabilities=createCapabilities([...results.models,...agenticResults.models],assets,modelProfiles,{esc,pct,modelUrl,updateView,displayType,teamName,modelDescription});
   }
   if(version==='1'){
     app.innerHTML=page==='docs'

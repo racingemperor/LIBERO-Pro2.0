@@ -1,6 +1,14 @@
 {
   "entries": [
     {
+      "date": "2026-12-30",
+      "text": "We now support the InsightOS agent and its harness.",
+      "link": {
+        "label": "Explore InsightOS",
+        "url": "https://racingemperor.github.io/LIBERO-Pro2.0/model.html?id=insightos"
+      }
+    },
+    {
       "date": "2026-12-29",
       "text": "We now support NCM R0.1.",
       "link": {
