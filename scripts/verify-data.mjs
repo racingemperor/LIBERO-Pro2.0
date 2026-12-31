@@ -323,10 +323,11 @@ for(const model of upcoming.models){
   assert(fs.existsSync(new URL('../assets/models/'+assets[model.id].asset,import.meta.url)),'Missing upcoming model image');
 }
 const rollouts=read('model-rollouts');
-const galleryModels=[...models,...read('agentic-results').models];
-for(const m of galleryModels){
-  assert(assets[m.id],`Missing model image ${m.id}`);
-  assert(fs.existsSync(new URL('../assets/models/'+assets[m.id].asset,import.meta.url)));
+const methods=read('agentic-results').models;
+const galleryModels=[...models,...methods];
+for(const id of [...galleryModels.map(m=>m.id),...methods.map(m=>m.modelProvider)]){
+  assert(assets[id]?.asset,`Missing model image ${id}`);
+  assert(fs.existsSync(new URL('../assets/models/'+assets[id].asset,import.meta.url)));
 }
 assert.deepEqual(Object.keys(rollouts),['models'],'Only public media mappings may be distributed');
 assert(Object.keys(rollouts.models).length>0,'Model gallery index is empty');

@@ -501,7 +501,7 @@ const tests = [
     assert(doc().activeElement===query('[data-chart-model="pi0"]'),'Toggle lost keyboard focus');
     assert(query('.capability-svg')===chart&&Math.abs(win().scrollY-scroll)<2,'Chart or scroll reset');
     const selection=chosen().join(',');
-    await change(()=>select('[data-query="type"]','World Action Models'),()=>doc().querySelectorAll('#rankings tbody tr').length===models.filter(m=>m.type==='World Action Models').length);
+    await change(()=>select('[data-query="type"]','World Action Models'),()=>doc().querySelectorAll('#rankings table:first-of-type tbody tr').length===models.filter(m=>m.type==='World Action Models').length);
     await change(()=>click('#perturbation-rankings .tab[href*="perturbationMode=dynamic"]'),()=>!!query('[data-perturbation-sort="D20"]'));
     assert(chosen().join(',')===selection&&new URL(win().location).searchParams.get('compare')===selection,'Table controls changed chart selection');
     await load(win().location.href);
@@ -627,12 +627,32 @@ const tests = [
     await change(() => click('.catalogue-nav a[href*="mode=dynamic"]'), () => query('.nav-item.active')?.textContent.includes('D01'));
     assert(query('[aria-label="Category success rates"] h2').textContent.startsWith('Dynamic'), 'Category scores did not switch');
   }],
+  ['Agent scores appear in both comparisons without taking a model rank', async () => {
+    await load('leaderboard.html#rankings');
+    for(const section of ['#rankings','#perturbation-rankings']){
+      const tables=query(section).querySelectorAll('table');
+      assert(tables.length===2,'Expected model and method tables in each comparison');
+      const row=tables[0].querySelector('[data-model="insightos"]');
+      const method=tables[1].querySelector('[data-model="insightos"]');
+      assert(!row.cells[0].innerHTML && row.cells[1].textContent.includes('GPT-6.3-Astra(high)'),'Agent rank or model is incorrect');
+      assert(row.cells[2].textContent==='InsightOS' && row.cells[3].textContent==='agent','Missing harness or agent type');
+      assert(method.cells[1].textContent.includes('InsightOS') && method.cells[3].textContent==='Jushi Intelligence','Incorrect method attribution');
+      assert(row.cells[1].querySelector('img').src===method.cells[2].querySelector('img').src,'Model logos differ');
+      assert(row.cells[2].querySelector('img').src===method.cells[1].querySelector('img').src,'Harness logos differ');
+      const scores=entry=>[...entry.cells].slice(entry.querySelector('.average').cellIndex).map(cell=>cell.textContent);
+      assert(JSON.stringify(scores(row))===JSON.stringify(scores(method)),'Scores differ between the two tables');
+      const ranked=[...tables[0].tBodies[0].rows].filter(entry=>entry!==row);
+      assert(ranked.every((entry,i)=>Number(entry.cells[0].querySelector('img')?.alt||entry.cells[0].textContent)===i+1),'Agent changed model ranks');
+    }
+    await change(()=>click('#rankings [data-toggle-agents]'),()=>!query('.comparison-results [data-model="insightos"]'));
+    await change(()=>click('#rankings [data-toggle-agents]'),()=>doc().querySelectorAll('.comparison-results [data-model="insightos"]').length===4);
+  }],
   ['Leaderboard filters and sorting update in place and keep their state', async () => {
     await load('leaderboard.html');
     const {models}=await (await fetch('../data/results.json')).json();
     win().scrollTo(0, query('#rankings').offsetTop - 120);
     const charts = query('#capabilities'), scroll = win().scrollY;
-    await change(() => select('[data-query="type"]', 'World Action Models'), () => doc().querySelectorAll('#rankings tbody tr').length === models.filter(m=>m.type==='World Action Models').length);
+    await change(() => select('[data-query="type"]', 'World Action Models'), () => doc().querySelectorAll('#rankings table:first-of-type tbody tr').length === models.filter(m=>m.type==='World Action Models').length);
     await change(() => click('[data-sort="environment"]'), () => query('[data-sort="environment"]').closest('th').getAttribute('aria-sort') === 'descending');
     const tableScroll = query('#rankings .table-scroll');
     tableScroll.scrollLeft = 80;
@@ -651,7 +671,8 @@ const tests = [
     assert(query('#rankings .tab.active').textContent.includes('Overall') && query('[data-query="type"]').value === 'World Action Models', 'Deep link did not restore filters');
   }],
   ['All perturbation scores and detail links match the published suite results', async () => {
-    const [{models},{perturbations}]=await Promise.all(['results','catalogue'].map(async name=>(await fetch('../data/'+name+'.json')).json()));
+    const [original,agentic,{perturbations}]=await Promise.all(['results','agentic-results','catalogue'].map(async name=>(await fetch('../data/'+name+'.json')).json()));
+    const models=[...original.models,...agentic.models];
     for(const mode of ['static','dynamic']){
       await load('leaderboard.html?perturbationMode='+mode+'#perturbation-rankings');
       const directions=perturbations.filter(p=>p.mode===mode);
@@ -681,13 +702,13 @@ const tests = [
     const position=win().scrollY;
     await change(()=>click('[data-perturbation-sort="S22"]'),()=>query('[data-perturbation-sort="S22"]').closest('th').getAttribute('aria-sort')==='descending');
     assert(tableScroll.scrollLeft>0, 'Selected far column was not revealed');
-    const values=()=>[...doc().querySelectorAll('#perturbation-rankings [data-perturbation="S22"]')].map(el=>parseFloat(el.textContent));
+    const values=()=>[...doc().querySelectorAll('#perturbation-rankings table:first-of-type [data-perturbation="S22"]')].map(el=>parseFloat(el.textContent));
     const descending=values();
     assert(descending.every((v,i)=>!i||v<=descending[i-1]), 'Scores are not ranked descending');
     await change(()=>click('[data-perturbation-sort="S22"]'),()=>query('[data-perturbation-sort="S22"]').closest('th').getAttribute('aria-sort')==='ascending');
     const ascending=values();
     assert(ascending.every((v,i)=>!i||v>=ascending[i-1]), 'Scores are not ranked ascending');
-    await change(()=>select('[data-query="perturbationType"]','Robustness-oriented'),()=>doc().querySelectorAll('#perturbation-rankings tbody tr').length===2);
+    await change(()=>select('[data-query="perturbationType"]','Robustness-oriented'),()=>doc().querySelectorAll('#perturbation-rankings table:first-of-type tbody tr').length===2);
     await change(()=>click('#perturbation-rankings .tab[href*="perturbationMode=dynamic"]'),()=>!!query('[data-perturbation-sort="D20"]'));
     assert(query('#rankings .leaderboard-table').innerHTML===original&&query('[data-query="type"]').value==='World Action Models'&&query('#rankings .tab.active').textContent.includes('Dynamic'), 'Perturbation controls changed the domain table');
     assert(!query('[data-perturbation-sort="S22"]'), 'Static column survived in dynamic mode');

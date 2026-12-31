@@ -7,6 +7,7 @@
       "team": "Jushi Intelligence",
       "method": "harness",
       "model": "GPT-6.3-Astra",
+      "modelProvider": "openai",
       "reasoningLevel": "high",
       "project": "https://github.com/insightos-community/Semantic-Framework",
       "granularity": "task",
