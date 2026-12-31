@@ -152,6 +152,8 @@ body[data-page=leaderboard] .comparison-tables .leaderboard-table .model-column{
 .comparison-tables th:has([data-sort=delta]),.comparison-tables thead th:last-child{width:56px}
 .comparison-tables .method-table{border-top:1px solid var(--ranking-frame)}
 .comparison-tables .model-cell{z-index:2}
+body[data-page=leaderboard] .comparison-tables .type-tag{width:100%;padding-inline:4px;text-align:center}
+.comparison-tables .type-tag.vla{text-transform:uppercase}
 .agent-reference:not(:hover,:focus-within) :is(td:not(.rank-column),.model-link){opacity:.55}
 @media(max-width:520px){
   .comparison-filters{width:100%;justify-content:space-between;gap:8px}
