@@ -158,7 +158,17 @@ function chart(mode,limit=14,models=null) {
 }
 
 const comparisonTypes=['Mainstream VLA','World Action Models','Robustness-oriented'];
-const showAgents=()=>params.get('agents')!=='hide';
+const showAgents=key=>params.get(key)!=='hide';
+
+function comparisonFilters(type,byPerturbation=false) {
+  const section=byPerturbation?'perturbation-rankings':'rankings';
+  const key=byPerturbation?'perturbationAgents':'agents';
+  const visible=showAgents(key);
+  return `<div class="comparison-filters">
+    <button type="button" class="button${visible?'':' secondary'}" data-toggle-agents="${key}" aria-controls="${section}" aria-expanded="${visible}">${visible?'Hide agents':'Show agents'}</button>
+    ${comparisonTypeFilter(type,byPerturbation?'perturbationType':'type',section)}
+  </div>`;
+}
 
 function comparisonTypeFilter(type,key,section) {
   return `<label class="control">Model type <select data-query="${key}" data-anchor="${section}"><option value="all">All models</option>${comparisonTypes.map(t=>`<option value="${t}" ${type===t?'selected':''}>${filterTypeLabel(t)}</option>`).join('')}</select></label>`;
@@ -184,7 +194,7 @@ function comparisonModelCells(m,rank,href,methods) {
 }
 
 function comparisonTables({mode,type,sort,asc,headings,profile,scoreCells,perturbations}) {
-  const entries=showAgents()?[...results.models,...agenticResults.models]:results.models;
+  const entries=showAgents(perturbations?'perturbationAgents':'agents')?[...results.models,...agenticResults.models]:results.models;
   const sorted=rankedModels(mode,sort,asc,entries);
   const models=sorted.filter(m=>type==='all'||m.type===type);
   const methods=sorted.filter(isAgentic);
@@ -235,10 +245,7 @@ function modelComparison() {
     <div class="comparison-results">
       <div class="controls">
         ${tabs(mode,modeHref,['overall','static','dynamic'])}
-        <div class="comparison-filters">
-          <button type="button" class="button secondary" data-toggle-agents aria-controls="rankings perturbation-rankings">${showAgents()?'Hide agents':'Show agents'}</button>
-          ${comparisonTypeFilter(type,'type','rankings')}
-        </div>
+        ${comparisonFilters(type)}
       </div>
       ${comparisonTables({mode,type,sort,asc,headings,profile,scoreCells})}
     </div>`;
@@ -274,7 +281,7 @@ function perturbationComparison() {
   };
   return `${sectionHead('Perturbation comparison')}
     <div class="comparison-results">
-      <div class="controls">${tabs(mode,modeHref)}${comparisonTypeFilter(type,'perturbationType','perturbation-rankings')}</div>
+      <div class="controls">${tabs(mode,modeHref)}${comparisonFilters(type,true)}</div>
       ${comparisonTables({mode,type,sort,asc,headings,profile,scoreCells,perturbations})}
     </div>`;
 }
@@ -714,11 +721,13 @@ function bindInteractions() {
       });
       return;
     }
-    if(event.target.closest('[data-toggle-agents]')){
+    const toggle=event.target.closest('[data-toggle-agents]');
+    if(toggle){
       const next=new URL(location.href);
-      if(showAgents())next.searchParams.set('agents','hide');
-      else next.searchParams.delete('agents');
-      next.hash='rankings';
+      const key=toggle.dataset.toggleAgents;
+      if(showAgents(key))next.searchParams.set(key,'hide');
+      else next.searchParams.delete(key);
+      next.hash=toggle.getAttribute('aria-controls');
       updateCurrentView(next);
       return;
     }

@@ -644,8 +644,15 @@ const tests = [
       const ranked=[...tables[0].tBodies[0].rows].filter(entry=>entry!==row);
       assert(ranked.every((entry,i)=>Number(entry.cells[0].querySelector('img')?.alt||entry.cells[0].textContent)===i+1),'Agent changed model ranks');
     }
-    await change(()=>click('#rankings [data-toggle-agents]'),()=>!query('.comparison-results [data-model="insightos"]'));
-    await change(()=>click('#rankings [data-toggle-agents]'),()=>doc().querySelectorAll('.comparison-results [data-model="insightos"]').length===4);
+    for(const section of ['#rankings','#perturbation-rankings']){
+      const button=section+' [data-toggle-agents]';
+      const agentRows=()=>doc().querySelectorAll(section+' [data-model="insightos"]').length;
+      assert(query(button).textContent==='Hide agents','Agents should start visible');
+      await change(()=>click(button),()=>agentRows()===0);
+      assert(query(button).textContent==='Show agents','Hidden agents need a show button');
+      assert(doc().querySelectorAll('.comparison-results [data-model="insightos"]').length===2,'Toggle changed both tables');
+      await change(()=>click(button),()=>agentRows()===2);
+    }
   }],
   ['Leaderboard filters and sorting update in place and keep their state', async () => {
     await load('leaderboard.html');
