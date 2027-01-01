@@ -134,8 +134,93 @@ body[data-page=leaderboard] .capability-data th a{display:inline-flex;align-item
 .capability-preview dl{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .capability-preview dt{color:var(--muted);font-size:11px}
 .capability-preview dd{margin:2px 0 0;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
-.comparison-filters{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.comparison-filters .button{min-height:36px;padding:6px 12px;font-size:13px;min-width:110px}
+/* Keep the controls in the table frame, outside the horizontal scroll area. */
+.comparison-results{container-type:inline-size}
+.comparison-header{
+  padding:16px 18px 14px;
+  border:1px solid var(--ranking-frame);
+  border-bottom:0;
+  border-radius:8px 8px 0 0;
+  background:var(--paper);
+}
+body[data-page=leaderboard] :is(#rankings,#perturbation-rankings) .comparison-header + .table-scroll{border-radius:0 0 8px 8px}
+.comparison-header h2{font-size:21px;line-height:1.3;letter-spacing:-.025em;margin:0 0 12px}
+.comparison-filters{display:flex;align-items:center;gap:12px 28px;flex-wrap:wrap}
+.comparison-filter{display:flex;align-items:center;gap:10px;min-width:0}
+.filter-label{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.comparison-filter .tabs,.comparison-filter select{
+  height:36px;
+  border:1px solid var(--ranking-frame);
+  border-radius:24px;
+  background:var(--paper);
+  font-size:13px;
+  font-weight:600;
+}
+.comparison-filter .tabs{
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  grid-auto-flow:column;
+  grid-auto-columns:1fr;
+  padding:3px;
+  gap:0;
+}
+.comparison-filter:first-child .tabs{width:294px}
+.comparison-filter .tabs::before{
+  content:"";
+  position:absolute;
+  inset:3px auto 3px 3px;
+  width:calc((100% - 6px) / 2);
+  background:color-mix(in srgb,var(--blue) 12%,var(--paper));
+  border-radius:20px;
+  z-index:-1;
+  transition:transform .2s ease;
+}
+.comparison-filter .tabs:has(a:nth-child(3))::before{width:calc((100% - 6px) / 3)}
+.comparison-filter .tabs:has(a:nth-child(2)[aria-current])::before{transform:translateX(100%)}
+.comparison-filter .tabs:has(a:nth-child(3)[aria-current])::before{transform:translateX(200%)}
+.comparison-filter .tabs a{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  padding:0 13px;
+  min-height:0;
+  border:0;
+  border-radius:20px;
+  font:inherit;
+  color:var(--muted);
+  white-space:nowrap;
+}
+.comparison-filter .tabs a:is(:hover,[aria-current]){color:var(--blue);text-decoration:none}
+.comparison-filter .count-label{font-size:11px;color:inherit;font-variant-numeric:tabular-nums}
+.comparison-filter select{padding:0 12px;cursor:pointer;color:var(--ink);min-height:0}
+.comparison-filter select:hover{border-color:var(--blue)}
+@media(prefers-reduced-motion:reduce){
+  .comparison-filter .tabs::before{transition:none}
+}
+@container (max-width:850px){
+  .comparison-filters{column-gap:16px}
+  .comparison-filter{gap:7px}
+  .comparison-filter:first-child .tabs{width:254px}
+  .comparison-filter .tabs a{padding:0 7px}
+}
+@container (max-width:750px){
+  .comparison-header{padding:14px}
+  .comparison-header h2{font-size:19px}
+  .comparison-filter .tabs,.comparison-filter select{height:42px}
+  .comparison-filter:first-child .tabs{width:100%}
+  .comparison-filters{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+  .comparison-filter{display:grid;gap:4px}
+  .comparison-filter:first-child{grid-column:1/-1}
+  .comparison-filter .tabs a{padding:0 4px}
+  .comparison-filter select{width:100%;padding:0 8px}
+}
+@container (max-width:350px){
+  .comparison-header{padding:12px 10px}
+  .comparison-filter .tabs a{font-size:12px;padding:0 2px;gap:3px}
+  .comparison-filter select{font-size:12px}
+}
 .comparison-tables{min-width:1250px;--team-width:282px}
 .comparison-tables:has(.perturbation-table){min-width:calc(684px + var(--directions) * 64px)}
 .comparison-tables .leaderboard-table{width:100%;table-layout:fixed;border-spacing:0;border-collapse:separate}
@@ -155,11 +240,6 @@ body[data-page=leaderboard] .comparison-tables .leaderboard-table .model-column{
 body[data-page=leaderboard] .comparison-tables .type-tag{width:100%;padding-inline:4px;text-align:center}
 .comparison-tables .type-tag.vla{text-transform:uppercase}
 .agent-reference:not(:hover,:focus-within) :is(td:not(.rank-column),.model-link){opacity:.55}
-@media(max-width:520px){
-  .comparison-filters{width:100%;justify-content:space-between;gap:8px}
-  .comparison-filters .button{min-height:44px;min-width:102px;padding-inline:8px}
-  .comparison-filters select{width:clamp(120px,calc(100vw - 240px),178px)}
-}
 .leaderboard-table .team-cell,.leaderboard-table .model-name-cell,.capability-data .team-cell{text-align:left}
 .team-cell>span{display:block;width:190px;white-space:nowrap;line-height:1.5}
 .model-team{display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}

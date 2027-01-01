@@ -645,13 +645,14 @@ const tests = [
       assert(ranked.every((entry,i)=>Number(entry.cells[0].querySelector('img')?.alt||entry.cells[0].textContent)===i+1),'Agent changed model ranks');
     }
     for(const section of ['#rankings','#perturbation-rankings']){
-      const button=section+' [data-toggle-agents]';
+      const show=section+' .agent-options a:first-child';
+      const hide=section+' .agent-options a:last-child';
       const agentRows=()=>doc().querySelectorAll(section+' [data-model="insightos"]').length;
-      assert(query(button).textContent==='Hide agents','Agents should start visible');
-      await change(()=>click(button),()=>agentRows()===0);
-      assert(query(button).textContent==='Show agents','Hidden agents need a show button');
+      assert(query(show).getAttribute('aria-current')==='true','Agents should start visible');
+      await change(()=>click(hide),()=>agentRows()===0);
+      assert(query(hide).getAttribute('aria-current')==='true','Hide must indicate the current selection');
       assert(doc().querySelectorAll('.comparison-results [data-model="insightos"]').length===2,'Toggle changed both tables');
-      await change(()=>click(button),()=>agentRows()===2);
+      await change(()=>click(show),()=>agentRows()===2);
     }
   }],
   ['Leaderboard filters and sorting update in place and keep their state', async () => {

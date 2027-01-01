@@ -160,18 +160,37 @@ function chart(mode,limit=14,models=null) {
 const comparisonTypes=['Mainstream VLA','World Action Models','Robustness-oriented'];
 const showAgents=key=>params.get(key)!=='hide';
 
-function comparisonFilters(type,byPerturbation=false) {
+function comparisonHeader(mode,modeHref,type,byPerturbation=false) {
   const section=byPerturbation?'perturbation-rankings':'rankings';
-  const key=byPerturbation?'perturbationAgents':'agents';
-  const visible=showAgents(key);
-  return `<div class="comparison-filters">
-    <button type="button" class="button${visible?'':' secondary'}" data-toggle-agents="${key}" aria-controls="${section}" aria-expanded="${visible}">${visible?'Hide agents':'Show agents'}</button>
-    ${comparisonTypeFilter(type,byPerturbation?'perturbationType':'type',section)}
-  </div>`;
-}
-
-function comparisonTypeFilter(type,key,section) {
-  return `<label class="control">Model type <select data-query="${key}" data-anchor="${section}"><option value="all">All models</option>${comparisonTypes.map(t=>`<option value="${t}" ${type===t?'selected':''}>${filterTypeLabel(t)}</option>`).join('')}</select></label>`;
+  const agentKey=byPerturbation?'perturbationAgents':'agents';
+  const typeKey=byPerturbation?'perturbationType':'type';
+  const modes=byPerturbation?['static','dynamic']:['overall','static','dynamic'];
+  const agentOption=(show,label)=>{
+    const href=url('leaderboard',{...Object.fromEntries(params),[agentKey]:show?null:'hide'},section);
+    return `<a href="${esc(href)}" ${showAgents(agentKey)===show?'aria-current="true"':''}>${label}</a>`;
+  };
+  return `<header class="comparison-header">
+    <h2>${byPerturbation?'Perturbation':'Model'} comparison</h2>
+    <div class="comparison-filters">
+      <div class="comparison-filter">
+        <span class="filter-label">Mode</span>
+        ${tabs(mode,modeHref,modes)}
+      </div>
+      <div class="comparison-filter">
+        <span class="filter-label">Agent</span>
+        <div class="tabs agent-options" role="group" aria-label="Agent visibility">
+          ${agentOption(true,'Show')}${agentOption(false,'Hide')}
+        </div>
+      </div>
+      <label class="comparison-filter">
+        <span class="filter-label">Model type</span>
+        <select data-query="${typeKey}" data-anchor="${section}">
+          <option value="all">All models</option>
+          ${comparisonTypes.map(t=>`<option value="${t}" ${type===t?'selected':''}>${filterTypeLabel(t)}</option>`).join('')}
+        </select>
+      </label>
+    </div>
+  </header>`;
 }
 
 function comparisonHeaders(methods) {
@@ -241,12 +260,8 @@ function modelComparison() {
     return `<td class="average">${pct(scores.average)}</td>${categories}<td>${pct(baseScore(m))}</td><td class="delta">${delta===null?'—':`${delta>0?'+':''}${(delta*100).toFixed(1)}`}</td>`;
   };
   const modeHref=m=>url('leaderboard',{...Object.fromEntries(params),mode:m,type,sort,order:asc?'asc':'desc'},'rankings');
-  return `${sectionHead('Model comparison')}
-    <div class="comparison-results">
-      <div class="controls">
-        ${tabs(mode,modeHref,['overall','static','dynamic'])}
-        ${comparisonFilters(type)}
-      </div>
+  return `<div class="comparison-results">
+      ${comparisonHeader(mode,modeHref,type)}
       ${comparisonTables({mode,type,sort,asc,headings,profile,scoreCells})}
     </div>`;
 }
@@ -279,9 +294,8 @@ function perturbationComparison() {
     }).join('');
     return `<td class="average">${pct(summaryScore(m,mode).average)}</td>${directions}`;
   };
-  return `${sectionHead('Perturbation comparison')}
-    <div class="comparison-results">
-      <div class="controls">${tabs(mode,modeHref)}${comparisonFilters(type,true)}</div>
+  return `<div class="comparison-results">
+      ${comparisonHeader(mode,modeHref,type,true)}
       ${comparisonTables({mode,type,sort,asc,headings,profile,scoreCells,perturbations})}
     </div>`;
 }
@@ -704,7 +718,7 @@ function bindInteractions() {
       const route=siteRoute(new URL(link.getAttribute('href'),link.baseURI));
       const next=route.url;
       event.preventDefault();
-      if(link.closest('.benchmark-versions')&&link.hasAttribute('aria-current')){
+      if(link.closest('.benchmark-versions,.comparison-filter .tabs')&&link.hasAttribute('aria-current')){
         router.cancel();
         return;
       }
@@ -719,16 +733,6 @@ function bindInteractions() {
         anchor:!!next.hash&&!link.closest('.tabs,.catalogue-nav,.domain-filter')&&(!changed||page==='docs'||!!link.closest('.category-scores,.domain-list')),
         top:!!link.closest('.site-nav,.brand')
       });
-      return;
-    }
-    const toggle=event.target.closest('[data-toggle-agents]');
-    if(toggle){
-      const next=new URL(location.href);
-      const key=toggle.dataset.toggleAgents;
-      if(showAgents(key))next.searchParams.set(key,'hide');
-      else next.searchParams.delete(key);
-      next.hash=toggle.getAttribute('aria-controls');
-      updateCurrentView(next);
       return;
     }
     const perturbationSort=event.target.closest('[data-perturbation-sort]');
