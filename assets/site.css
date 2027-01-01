@@ -143,7 +143,7 @@ body[data-page=leaderboard] .capability-data th a{display:inline-flex;align-item
   border-radius:8px 8px 0 0;
   background:var(--ranking-header);
 }
-body[data-page=leaderboard] :is(#rankings,#perturbation-rankings) .comparison-header + .table-scroll{border-radius:0 0 8px 8px}
+body[data-page=leaderboard] :is(#rankings,#perturbation-rankings,#original-baselines) .comparison-results .table-scroll{border-radius:0 0 8px 8px}
 .comparison-header h2{font-size:21px;line-height:1.3;letter-spacing:-.025em;margin:0 0 12px}
 .comparison-filters{display:flex;align-items:center;gap:12px 28px;flex-wrap:wrap}
 .comparison-filter{display:flex;align-items:center;gap:10px;min-width:0}
@@ -176,10 +176,10 @@ body[data-page=leaderboard] :is(#rankings,#perturbation-rankings) .comparison-he
   z-index:-1;
   transition:transform .2s ease;
 }
-.comparison-filter .tabs:has(a:nth-child(3))::before{width:calc((100% - 6px) / 3)}
-.comparison-filter .tabs:has(a:nth-child(2)[aria-current])::before{transform:translateX(100%)}
-.comparison-filter .tabs:has(a:nth-child(3)[aria-current])::before{transform:translateX(200%)}
-.comparison-filter .tabs a{
+.comparison-filter .tabs:has(:nth-child(3))::before{width:calc((100% - 6px) / 3)}
+.comparison-filter .tabs:has(:nth-child(2):is([aria-current],[aria-pressed=true]))::before{transform:translateX(100%)}
+.comparison-filter .tabs:has(:nth-child(3):is([aria-current],[aria-pressed=true]))::before{transform:translateX(200%)}
+.comparison-filter .tabs :is(a,button){
   display:flex;
   align-items:center;
   justify-content:center;
@@ -192,7 +192,7 @@ body[data-page=leaderboard] :is(#rankings,#perturbation-rankings) .comparison-he
   color:var(--muted);
   white-space:nowrap;
 }
-.comparison-filter .tabs a:is(:hover,[aria-current]){color:var(--blue);text-decoration:none}
+.comparison-filter .tabs :is(a,button):is(:hover,[aria-current],[aria-pressed=true]){color:var(--blue);text-decoration:none}
 .comparison-filter .count-label{font-size:11px;color:inherit;font-variant-numeric:tabular-nums}
 .comparison-filter select{padding:0 12px;cursor:pointer;color:var(--ink);min-height:0}
 .comparison-filter select:hover{border-color:var(--blue)}
@@ -203,7 +203,7 @@ body[data-page=leaderboard] :is(#rankings,#perturbation-rankings) .comparison-he
   .comparison-filters{column-gap:16px}
   .comparison-filter{gap:7px}
   .comparison-filter:first-child .tabs{width:254px}
-  .comparison-filter .tabs a{padding:0 7px}
+  .comparison-filter .tabs :is(a,button){padding:0 7px}
 }
 @container (max-width:980px){
   .comparison-header{padding:14px}
@@ -212,7 +212,7 @@ body[data-page=leaderboard] :is(#rankings,#perturbation-rankings) .comparison-he
   .comparison-filter:first-child .tabs{width:100%}
   .comparison-filters{display:grid;grid-template-columns:2fr 1fr 1fr 1.2fr;gap:10px 12px}
   .comparison-filter{display:grid;gap:4px}
-  .comparison-filter .tabs a{padding:0 4px}
+  .comparison-filter .tabs :is(a,button){padding:0 4px}
   .comparison-filter select{width:100%;padding:0 8px}
 }
 @container (max-width:690px){
@@ -221,12 +221,12 @@ body[data-page=leaderboard] :is(#rankings,#perturbation-rankings) .comparison-he
 }
 @container (max-width:455px){
   .comparison-filters{grid-template-columns:1fr 1fr}
-  .comparison-filter:last-child{grid-column:1/-1;display:flex;justify-content:space-between}
+  .comparison-filter:has(select:is([name=type],[name=coverage],[data-query])){grid-column:1/-1;display:flex;justify-content:space-between}
   .comparison-filter select{width:60%}
 }
 @container (max-width:350px){
   .comparison-header{padding:12px 10px}
-  .comparison-filter .tabs a{font-size:12px;padding:0 2px;gap:3px}
+  .comparison-filter .tabs :is(a,button){font-size:12px;padding:0 2px;gap:3px}
   .comparison-filter select{font-size:12px}
 }
 .comparison-tables{min-width:1250px;--team-width:282px}
@@ -245,8 +245,8 @@ body[data-page=leaderboard] .comparison-tables .leaderboard-table .model-column{
 .comparison-tables th:has([data-sort=delta]),.comparison-tables thead th:last-child{width:56px}
 .comparison-tables .method-table{border-top:1px solid var(--ranking-frame)}
 .comparison-tables .model-cell{z-index:2}
-body[data-page=leaderboard] .comparison-tables .type-tag{width:100%;padding-inline:4px;text-align:center}
-.comparison-tables .type-tag.vla{text-transform:uppercase}
+body[data-page=leaderboard] .comparison-results .type-tag{width:60px;padding-inline:4px;text-align:center}
+.comparison-tables .type-tag.vla,#original-baselines .type-tag{text-transform:uppercase}
 .agent-reference:not(:hover,:focus-within) :is(td:not(.rank-column),.model-link){opacity:.55}
 .leaderboard-table .team-cell,.leaderboard-table .model-name-cell,.capability-data .team-cell{text-align:left}
 .team-cell>span{display:block;width:190px;white-space:nowrap;line-height:1.5}
@@ -818,17 +818,24 @@ a.doc-perturbation-chip:focus-visible{outline:2px solid #215e52;outline-offset:3
 #research-impact{padding-block:12px 24px}
 #research-impact .section-head{margin-bottom:16px}
 #original-baselines{padding-block:22px 0}
-.impact-links,.original-filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
+.impact-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
 .impact-content{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px;margin-bottom:22px}
 .impact-content p{font-size:14px}
 .citation-total{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;font-weight:600}
 .citation-total strong{font-size:32px;line-height:1.2;letter-spacing:-.035em;color:var(--blue)}
 .citation-total small{font-size:12px;font-weight:400;margin-left:6px;color:var(--muted)}
 #original-baselines [hidden]{display:none}
-#original-baselines .tabs{flex-wrap:wrap;row-gap:2px}
-#original-baselines .controls{column-gap:14px;row-gap:12px}
-.work-filter{max-width:100%}
+#original-baselines .type-cell{width:72px}
 .work-filter select{min-width:0;max-width:340px}
+@container (max-width:980px){
+  .comparison-filter.work-filter{grid-column:2/-1}
+}
+@container (max-width:690px){
+  .comparison-filter.work-filter{grid-column:1/-1}
+}
+@container (max-width:455px){
+  .comparison-filter select[name=origin]{width:100%}
+}
 #original-baselines .work-table{min-width:720px;table-layout:fixed;white-space:normal}
 #original-baselines .work-table :is(th,td){text-align:left;padding:6px 10px}
 .work-table th:nth-child(1){width:36%}
@@ -858,9 +865,6 @@ a.doc-perturbation-chip:focus-visible{outline:2px solid #215e52;outline-offset:3
   .impact-logos{gap:14px 8px;grid-template-columns:repeat(4,minmax(0,1fr))}
   .impact-logos a{font-size:11px}
   .impact-logos .logo{height:34px}
-  .original-filters{gap:10px 16px}
-  #original-baselines .tabs{gap:12px}
-  #original-baselines .tab{font-size:13px;gap:5px}
 }
 .original-results .table-note{margin-bottom:12px}
 .original-results .table-scroll+p{margin-top:12px}

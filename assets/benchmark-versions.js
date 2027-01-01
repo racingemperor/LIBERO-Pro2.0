@@ -166,21 +166,45 @@ function comparisonModels(data) {
 function comparisonControls(models, works) {
   const tabs = ['P5', 'P4'].map(protocol => {
     const count = models.filter(model => model.protocol === protocol).length;
-    return `<button type="button" class="tab${protocol === 'P5' ? ' active' : ''}"
-      data-protocol="${protocol}" aria-pressed="${protocol === 'P5'}" title="${protocols[protocol]}">
-      ${protocol === 'P5' ? 'Five perturbations' : 'Four perturbations'} <span class="count-label">${count}</span></button>`;
+    return `<button type="button" data-protocol="${protocol}" aria-pressed="${protocol === 'P5'}"
+      title="${protocols[protocol]}">${protocol} <span class="count-label">${count}</span></button>`;
   }).join('');
-  return `<div class="controls"><div class="tabs" role="group" aria-label="Evaluation protocol">${tabs}
-      <button type="button" class="tab" data-protocol="all" aria-pressed="false">All evaluations <span class="count-label">${works.length}</span></button></div>
-    <label class="control work-filter" hidden>Protocol <select name="coverage">
-      <option value="">All protocols</option>${Object.entries(protocols).map(([id, name]) =>
-        `<option value="${id}">${id} · ${name}</option>`).join('')}
-    </select></label>
-    <div class="original-filters">
-      <label class="control">Source <select name="origin"><option value="">All sources</option>
-        <option>Official</option><option>Authors</option><option>Third-party</option></select></label>
-      <label class="control">Model type <select name="type"></select></label>
-    </div></div>`;
+  return `<header class="comparison-header">
+    <h2>Model comparison</h2>
+    <div class="comparison-filters">
+      <div class="comparison-filter">
+        <span class="filter-label">Mode</span>
+        <div class="tabs" role="group" aria-label="Evaluation protocol">
+          ${tabs}
+          <button type="button" data-protocol="all" aria-pressed="false" title="All evaluations">Studies <span class="count-label">${works.length}</span></button>
+        </div>
+      </div>
+      <div class="comparison-filter" data-ranked-only>
+        <span class="filter-label">View</span>
+        <div class="tabs view-options" role="group" aria-label="View">
+          <button type="button" data-view="all" aria-pressed="true">All</button>
+          <button type="button" data-view="top10" aria-pressed="false">Top 10</button>
+        </div>
+      </div>
+      <label class="comparison-filter" data-ranked-only>
+        <span class="filter-label">Source</span>
+        <select name="origin"><option value="">All sources</option>
+          <option>Official</option><option>Authors</option><option>Third-party</option>
+        </select>
+      </label>
+      <label class="comparison-filter" data-ranked-only>
+        <span class="filter-label">Model type</span>
+        <select name="type"></select>
+      </label>
+      <label class="comparison-filter work-filter" hidden>
+        <span class="filter-label">Protocol</span>
+        <select name="coverage">
+          <option value="">All protocols</option>${Object.entries(protocols).map(([id, name]) =>
+            `<option value="${id}">${id} · ${name}</option>`).join('')}
+        </select>
+      </label>
+    </div>
+  </header>`;
 }
 
 function evaluationTable(data, coverage) {
@@ -203,16 +227,16 @@ function evaluationTable(data, coverage) {
       <td>${sourceLink(work.source)}</td>
     </tr>`;
   }).join('');
-  return `<p class="table-note">${works.length} studies · Open a result to see its evaluation settings. * Recalculated from published scores.</p>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="Reported evaluations">
+  return `<div class="table-scroll" tabindex="0" role="region" aria-label="Reported evaluations">
       <table class="leaderboard-table work-table">
         <thead>${columns(['Model or study', 'Protocol', 'Reported results', 'Source'])}</thead>
         <tbody>${rows}</tbody>
       </table>
-    </div>`;
+    </div>
+    <p class="table-note">${works.length} studies · Open a result to see its evaluation settings. * Recalculated from published scores.</p>`;
 }
 
-function originalTable(data, models, protocol, sort, ascending) {
+function originalTable(data, models, protocol, sort, ascending, topTen) {
   const names = axisNames.slice(0, protocol === 'P5' ? 5 : 4);
   const value = model => sort === 'Average' ? model.total : model.rates[names.indexOf(sort)];
   const heading = name => {
@@ -227,9 +251,10 @@ function originalTable(data, models, protocol, sort, ascending) {
     if (right === null) return -1;
     return ascending ? left - right : right - left;
   });
+  const displayed = topTen ? ordered.slice(0, 10).filter(entry => value(entry) !== null) : ordered;
   let rank = 0;
-  const rows = ordered.map((entry, index) => {
-    if (!index || value(entry) !== value(ordered[index - 1])) rank = index + 1;
+  const rows = displayed.map((entry, index) => {
+    if (!index || value(entry) !== value(displayed[index - 1])) rank = index + 1;
     const name = escapeHtml(entry.model);
     const source = escapeHtml(entry.source);
     const typeClass = {WAM: 'wam', Agent: 'robust', Policy: 'robust'}[entry.type] || 'vla';
@@ -251,7 +276,7 @@ function originalTable(data, models, protocol, sort, ascending) {
         aria-label="${name} score source, ${entry.origin}">${entry.origin}</a></td></tr>`;
   }).join('');
   const settings = new Map();
-  for (const entry of models) {
+  for (const entry of displayed) {
     if (!entry.setting) continue;
     if (!settings.has(entry.setting)) settings.set(entry.setting, []);
     settings.get(entry.setting).push(entry.model);
@@ -261,11 +286,11 @@ function originalTable(data, models, protocol, sort, ascending) {
   return `<div class="table-scroll" tabindex="0" role="region" aria-label="${protocols[protocol]} leaderboard">
     <table class="leaderboard-table">
       <thead><tr><th scope="col">#</th><th scope="col">Model</th><th scope="col" class="team-cell">Team</th>
-        <th scope="col">Type</th>${heading('Average')}${names.map(heading).join('')}<th scope="col">Source</th></tr></thead>
+        <th scope="col" class="type-cell">Type</th>${heading('Average')}${names.map(heading).join('')}<th scope="col">Source</th></tr></thead>
       <tbody>${rows}</tbody>
     </table></div>
     <p class="table-note">${protocol} · ${protocols[protocol]}. Training and evaluation settings vary by source.
-      A dash marks an unavailable score. ${models.some(model => model.computed) ? '* Recalculated from published scores.' : ''}</p>
+      A dash marks an unavailable score. ${displayed.some(model => model.computed) ? '* Recalculated from published scores.' : ''}</p>
     ${context ? `<details class="comparison-context"><summary>† Evaluation settings</summary><ul>${context}</ul></details>` : ''}`;
 }
 
@@ -275,14 +300,15 @@ function bindComparison(root, data) {
   const type = section.querySelector('[name=type]');
   const origin = section.querySelector('[name=origin]');
   const coverage = section.querySelector('[name=coverage]');
-  const results = section.querySelector('.comparison-results');
+  const results = section.querySelector('.original-output');
+  let topTen = false;
   let protocol = 'P5';
   let sort = 'Average';
   let ascending = false;
 
   function render() {
     const showWorks = protocol === 'all';
-    section.querySelector('.original-filters').hidden = showWorks;
+    section.querySelectorAll('[data-ranked-only]').forEach(control => { control.hidden = showWorks; });
     coverage.closest('label').hidden = !showWorks;
     if (showWorks) {
       results.innerHTML = evaluationTable(data, coverage.value);
@@ -295,23 +321,27 @@ function bindComparison(root, data) {
     type.replaceChildren(new Option('All models', ''), ...types.map(label => new Option(label, label)));
     if (types.includes(previousType)) type.value = previousType;
     const filtered = type.value ? entries.filter(entry => entry.type === type.value) : entries;
-    updateView(results, originalTable(data, filtered, protocol, sort, ascending));
+    updateView(results, originalTable(data, filtered, protocol, sort, ascending, topTen));
     section.querySelector('.comparison-status').textContent =
-      `${filtered.length} models sorted by ${sort}, ${ascending ? 'ascending' : 'descending'}.`;
+      `${results.querySelectorAll("tbody tr").length} models sorted by ${sort}, ${ascending ? 'ascending' : 'descending'}.`;
   }
 
   function handleClick(event) {
-    const tab = event.target.closest('[data-protocol]');
+    const tab = event.target.closest('[data-protocol], [data-view]');
     const button = event.target.closest('[data-original-sort]');
-    if (tab && protocol !== tab.dataset.protocol) {
-      protocol = tab.dataset.protocol;
-      section.querySelectorAll('[data-protocol]').forEach(item => {
-        item.classList.toggle('active', item === tab);
-        item.setAttribute('aria-pressed', String(item === tab));
-      });
-      sort = 'Average';
-      ascending = false;
-      results.replaceChildren();
+    if (tab) {
+      if (tab.getAttribute('aria-pressed') === 'true') return;
+      for (const option of tab.parentElement.children) {
+        option.setAttribute('aria-pressed', String(option === tab));
+      }
+      if (tab.dataset.protocol) {
+        protocol = tab.dataset.protocol;
+        sort = 'Average';
+        ascending = false;
+        results.replaceChildren();
+      } else {
+        topTen = tab.dataset.view === 'top10';
+      }
     } else if (button) {
       ascending = sort === button.dataset.originalSort && !ascending;
       sort = button.dataset.originalSort;
@@ -453,9 +483,9 @@ export function originalLeaderboard(data, layout) {
     ['mark-sources', 'Logo and illustration sources']
   ];
   return layout(leaderboardHeader('1') + researchImpact(data) +
-    '<section class="section original-results" id="original-baselines"><div class="section-head"><h2>Model comparison</h2></div>' +
+    '<section class="section original-results" id="original-baselines"><div class="comparison-results">' +
     comparisonControls([...data.baselines, ...data.comparison], data.works) +
-    '<div class="comparison-results"></div><div class="sr-only comparison-status" role="status"></div></section>' +
+    '<div class="original-output"></div></div><div class="sr-only comparison-status" role="status"></div></section>' +
     '<section class="section original-results" id="additional-results"><div class="section-head"><h2>Detailed results</h2></div>' +
     details.map(([id, title]) =>
       '<details class="original-result-group" id="' + id + '" data-original-results="' + id + '"><summary>' + title + '</summary></details>'
