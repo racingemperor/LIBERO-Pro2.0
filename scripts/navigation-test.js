@@ -655,6 +655,19 @@ const tests = [
       await change(()=>click(show),()=>agentRows()===2);
     }
   }],
+  ['Top 10 counts ranked models independently in each comparison', async () => {
+    await load('leaderboard.html#rankings');
+    for(const section of ['#rankings','#perturbation-rankings']){
+      const ranked=()=>[...query(section+' table').querySelectorAll('tbody tr:not(.agent-reference)')].map(row=>row.dataset.model);
+      const all=ranked();
+      assert(all.length>10 && query(section+' .view-options [aria-current]').textContent==='All','Default view should show all models');
+      await change(()=>click(section+' .view-options a:last-child'),()=>ranked().length===10);
+      assert(ranked().join()===all.slice(0,10).join(),'Top 10 lost a ranked model');
+      assert(query(section+' .agent-reference') && query(section+' .method-table'),'Top 10 should keep agent results');
+      assert(doc().querySelectorAll('.view-options a:last-child[aria-current]').length===1,'View changed both comparisons');
+      await change(()=>click(section+' .view-options a:first-child'),()=>ranked().length===all.length);
+    }
+  }],
   ['Leaderboard filters and sorting update in place and keep their state', async () => {
     await load('leaderboard.html');
     const {models}=await (await fetch('../data/results.json')).json();

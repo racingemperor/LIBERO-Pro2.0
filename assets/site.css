@@ -199,22 +199,30 @@ body[data-page=leaderboard] :is(#rankings,#perturbation-rankings) .comparison-he
 @media(prefers-reduced-motion:reduce){
   .comparison-filter .tabs::before{transition:none}
 }
-@container (max-width:850px){
+@container (max-width:1100px){
   .comparison-filters{column-gap:16px}
   .comparison-filter{gap:7px}
   .comparison-filter:first-child .tabs{width:254px}
   .comparison-filter .tabs a{padding:0 7px}
 }
-@container (max-width:750px){
+@container (max-width:980px){
   .comparison-header{padding:14px}
   .comparison-header h2{font-size:19px}
   .comparison-filter .tabs,.comparison-filter select{height:42px}
   .comparison-filter:first-child .tabs{width:100%}
-  .comparison-filters{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+  .comparison-filters{display:grid;grid-template-columns:2fr 1fr 1fr 1.2fr;gap:10px 12px}
   .comparison-filter{display:grid;gap:4px}
-  .comparison-filter:first-child{grid-column:1/-1}
   .comparison-filter .tabs a{padding:0 4px}
   .comparison-filter select{width:100%;padding:0 8px}
+}
+@container (max-width:690px){
+  .comparison-filters{grid-template-columns:1fr 1fr 1.2fr}
+  .comparison-filter:first-child{grid-column:1/-1}
+}
+@container (max-width:455px){
+  .comparison-filters{grid-template-columns:1fr 1fr}
+  .comparison-filter:last-child{grid-column:1/-1;display:flex;justify-content:space-between}
+  .comparison-filter select{width:60%}
 }
 @container (max-width:350px){
   .comparison-header{padding:12px 10px}

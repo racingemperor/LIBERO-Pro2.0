@@ -159,16 +159,20 @@ function chart(mode,limit=14,models=null) {
 
 const comparisonTypes=['Mainstream VLA','World Action Models','Robustness-oriented'];
 const showAgents=key=>params.get(key)!=='hide';
+const viewKey=byPerturbation=>byPerturbation?'perturbationView':'view';
 
 function comparisonHeader(mode,modeHref,type,byPerturbation=false) {
   const section=byPerturbation?'perturbation-rankings':'rankings';
   const agentKey=byPerturbation?'perturbationAgents':'agents';
   const typeKey=byPerturbation?'perturbationType':'type';
   const modes=byPerturbation?['static','dynamic']:['overall','static','dynamic'];
-  const agentOption=(show,label)=>{
-    const href=url('leaderboard',{...Object.fromEntries(params),[agentKey]:show?null:'hide'},section);
-    return `<a href="${esc(href)}" ${showAgents(agentKey)===show?'aria-current="true"':''}>${label}</a>`;
+  const choice=(key,value,label,active)=>{
+    const href=url('leaderboard',{...Object.fromEntries(params),[key]:value},section);
+    return `<a href="${esc(href)}" ${active?'aria-current="true"':''}>${label}</a>`;
   };
+  const view=viewKey(byPerturbation);
+  const topTen=params.get(view)==='top10';
+  const agents=showAgents(agentKey);
   return `<header class="comparison-header">
     <h2>${byPerturbation?'Perturbation':'Model'} comparison</h2>
     <div class="comparison-filters">
@@ -177,9 +181,15 @@ function comparisonHeader(mode,modeHref,type,byPerturbation=false) {
         ${tabs(mode,modeHref,modes)}
       </div>
       <div class="comparison-filter">
+        <span class="filter-label">View</span>
+        <div class="tabs view-options" role="group" aria-label="View">
+          ${choice(view,null,'All',!topTen)}${choice(view,'top10','Top 10',topTen)}
+        </div>
+      </div>
+      <div class="comparison-filter">
         <span class="filter-label">Agent</span>
         <div class="tabs agent-options" role="group" aria-label="Agent visibility">
-          ${agentOption(true,'Show')}${agentOption(false,'Hide')}
+          ${choice(agentKey,null,'Show',agents)}${choice(agentKey,'hide','Hide',!agents)}
         </div>
       </div>
       <label class="comparison-filter">
@@ -215,6 +225,7 @@ function comparisonModelCells(m,rank,href,methods) {
 function comparisonTables({mode,type,sort,asc,headings,profile,scoreCells,perturbations}) {
   const entries=showAgents(perturbations?'perturbationAgents':'agents')?[...results.models,...agenticResults.models]:results.models;
   const sorted=rankedModels(mode,sort,asc,entries);
+  const topTen=params.get(viewKey(perturbations))==='top10';
   const models=sorted.filter(m=>type==='all'||m.type===type);
   const methods=sorted.filter(isAgentic);
   const title=modeLabel(mode)+(perturbations?' perturbation':'');
@@ -224,6 +235,7 @@ function comparisonTables({mode,type,sort,asc,headings,profile,scoreCells,pertur
     const body=rows.map(m=>{
       const reference=!methodTable&&isAgentic(m);
       if(!reference)rank++;
+      if(topTen&&!reference&&rank>10)return '';
       const href=profile(m);
       return `<tr data-model="${m.id}" data-href="${href}"${reference?' class="agent-reference"':''}>
         ${comparisonModelCells(m,reference?null:rank,href,methodTable)}${scoreCells(m)}
