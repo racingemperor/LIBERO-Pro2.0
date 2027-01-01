@@ -634,7 +634,7 @@ const tests = [
       assert(tables.length===2,'Expected model and method tables in each comparison');
       const row=tables[0].querySelector('[data-model="insightos"]');
       const method=tables[1].querySelector('[data-model="insightos"]');
-      assert(!row.cells[0].innerHTML && row.cells[1].textContent.includes('GPT-6.3-Astra(high)'),'Agent rank or model is incorrect');
+      assert(row.cells[0].textContent==='\u2014' && row.cells[1].textContent.includes('GPT-6.3-Astra(high)'),'Agent rank or model is incorrect');
       assert(row.cells[2].textContent==='InsightOS' && row.cells[3].textContent==='agent','Missing harness or agent type');
       assert(method.cells[1].textContent.includes('InsightOS') && method.cells[3].textContent==='Jushi Intelligence','Incorrect method attribution');
       assert(row.cells[1].querySelector('img').src===method.cells[2].querySelector('img').src,'Model logos differ');

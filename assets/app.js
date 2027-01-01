@@ -206,7 +206,7 @@ function comparisonModelCells(m,rank,href,methods) {
   const modelLogo=isAgentic(m)?logo({id:m.modelProvider}):logo(m);
   const label=leaderboardModelName(m,methods?m.name:modelName);
   const team=reference?`<span class="harness-name">${logo(m)}${esc(m.name)}</span>`:`<span>${teamName(m)}</span>`;
-  return `<td class="rank-column">${reference?'':leaderboardRank(rank)}</td>
+  return `<td class="rank-column">${reference?'<span aria-label="Unranked" title="Unranked">&mdash;</span>':leaderboardRank(rank)}</td>
     <th scope="row" class="model-cell model-column"><a class="model-link" href="${href}">${methods?logo(m):modelLogo}${label}</a></th>
     ${methods?`<td class="model-name-cell"><span>${modelLogo}${esc(modelName)}</span></td>`:''}
     <td class="team-cell">${team}</td><td>${tag(m,reference?'agent':m.method)}</td>`;
